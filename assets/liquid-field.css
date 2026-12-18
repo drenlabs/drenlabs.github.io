@@ -1,0 +1,40 @@
+body { isolation: isolate; }
+
+.liquid-field {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  background: linear-gradient(130deg, #260b56, #190937 42%, #0e0722 74%, #060312);
+}
+.liquid-field > div { position: absolute; pointer-events: none; }
+.field-a {
+  inset: -15% 25% 12% -24%;
+  background: radial-gradient(ellipse at 44% 37%, #a117e65c 0, #c52ba526 33%, transparent 67%);
+  animation: rose-drift 32s cubic-bezier(.4, 0, .55, 1) -8s infinite alternate;
+}
+.field-b {
+  inset: -35% -26% -5% 15%;
+  background: radial-gradient(ellipse at 42% 48%, #6d26ef52 0, #5424d21c 40%, transparent 68%);
+  animation: blue-drift 46s ease-in-out -18s infinite alternate;
+}
+@keyframes rose-drift {
+  from { transform: translate(-3%, -4%); }
+  to { transform: translate(9%, 6%); }
+}
+@keyframes blue-drift {
+  from { transform: translate(3%, 1%) scale(1.01); }
+  to { transform: translate(-6%, 5%) scale(1.07); }
+}
+.height-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-field > div { animation: none; }
+}
