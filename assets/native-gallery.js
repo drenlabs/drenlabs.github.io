@@ -1,7 +1,7 @@
 const gallery = document.querySelector(".gallery");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-const cards = [...gallery.querySelectorAll(".demo")].map(element => ({
+const cards = [...gallery.querySelectorAll(".demo[data-film]")].map(element => ({
   name: element.querySelector("h2").textContent,
   container: element.querySelector(".media"),
   video: element.querySelector("video"),
