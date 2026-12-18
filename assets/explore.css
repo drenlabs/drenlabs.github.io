@@ -2,12 +2,12 @@
 .demo figcaption {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 10px;
+  column-gap: 5px;
   align-items: center;
 }
 .demo figcaption p { grid-column: 1 / -1; }
 .demo-action {
-  font: 530 clamp(13px,1.12vw,16px)/1.1 "Bricolage Grotesque",sans-serif;
+  font: 530 clamp(13px,4cqi,16px)/1.1 "Bricolage Grotesque",sans-serif;
   background: none;
   border: 0;
   color: #ffc8ed;
@@ -289,8 +289,7 @@
   .target-grid { row-gap:.94em; font-size:.94em; }
   .dren-app textarea { font-size:3.7cqi; }
 }
-@media (width < 540px) {
-  .demo figcaption h2 { font-size:clamp(19px,5.35vw,23px); }
+@container (width < 335px) {
   .demo-action { font-size:13px; gap:4px; }
   .demo-action[aria-expanded=true] { font-size:12px; }
 }

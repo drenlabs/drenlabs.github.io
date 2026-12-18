@@ -113,32 +113,6 @@ function attachFrameSurface(card) {
   video.addEventListener("playing", () => { paint(); schedule(); });
   video.addEventListener("pause", stop);
   video.addEventListener("ended", stop);
-  return canvas;
-}
-
-// Video sources are selected at load time. Re-select on a layout change,
-// keeping the visitor's place and any manual pause.
-function watchLayout(card, surface) {
-  const video = card.video;
-  const wideSource = video.querySelector("source[media]");
-  if (!wideSource) return;
-  const wide = matchMedia(wideSource.media);
-  const portraitPoster = video.poster;
-  function updatePoster() {
-    video.poster = wide.matches ? video.dataset.widePoster : portraitPoster;
-    if (surface) surface.style.backgroundImage = 'url("' + video.poster + '")';
-  }
-  updatePoster();
-  wide.addEventListener("change", () => {
-    if (card.failed) return;
-    const time = video.currentTime;
-    pauseCard(card);
-    updatePoster();
-    if (surface) surface.getContext("2d").clearRect(0, 0, surface.width, surface.height);
-    video.load();
-    if (time > 0) video.currentTime = time;
-    updateCard(card);
-  });
 }
 
 // The film keeps its place underneath the working controls. Changing a setting
@@ -220,6 +194,15 @@ function installDemo(card) {
   video.addEventListener('click', e => {
     if (!e.defaultPrevented) open(e.detail ? 'touch' : 'keyboard');
   });
+  // Reveal the whole panel when keyboard focus moves into the clipped part of the row.
+  figure.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    const rect = figure.getBoundingClientRect();
+    const rail = gallery.getBoundingClientRect();
+    if (rect.left < rail.left || rect.right > rail.right) {
+      figure.scrollIntoView({block:'nearest', inline:'start'});
+    }
+  });
   figure.addEventListener('keydown', e => {
     if (e.key === 'Escape' && card.exploring) {
       e.preventDefault();
@@ -242,8 +225,7 @@ document.addEventListener('pointerdown', e => {
 }, true);
 
 for (const card of cards) {
-  const surface = attachFrameSurface(card);
-  watchLayout(card, surface);
+  attachFrameSurface(card);
   card.video.tabIndex = 0;
   card.video.setAttribute("role", "button");
   card.video.removeAttribute("aria-labelledby");

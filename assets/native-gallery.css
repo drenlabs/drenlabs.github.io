@@ -19,7 +19,7 @@
   --glass-end: #090426;
   --glass-rim: linear-gradient(132deg, #f3d6ffb5, #dca1ff84 22%, #aa8aff78 68%, #e8c8ff96);
   --muted: #ded2f4;
-  --gutter: clamp(22px, 5vw, 90px);
+  --gutter: clamp(16px, 2.6vw, 48px);
   font-family: "Bricolage Grotesque", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -32,9 +32,9 @@ body {
 }
 main {
   position: relative;
-  width: min(calc(100% - 2 * var(--gutter)), clamp(720px, 105svh, 1080px));
+  width: min(100%, 1840px);
   margin: auto;
-  padding: clamp(20px, 3.4svh, 46px) 0 clamp(35px, 6svh, 80px);
+  padding-top: clamp(20px, 3.4svh, 46px);
 }
 .intro {
   container-type: inline-size;
@@ -70,6 +70,7 @@ h1 {
 .wordmark img { width: 1.15em; height: 1.15em; margin-left: -.1em; margin-right: -.018em; }
 .wordmark span { padding: 0 .04em .04em 0; }
 .welcome {
+  padding-inline: var(--gutter);
   text-align: center;
   text-wrap: balance;
   margin: 0 auto clamp(24px, 3.8svh, 44px);
@@ -95,9 +96,33 @@ h1 {
     to { opacity: 1; filter: blur(0); transform: none; }
   }
 }
-.gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(26px, 4.6svh, 52px); }
+/* One row at every width. Allow the next film to peek in on small screens. */
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(14px, 1.4vw, 26px);
+  padding: 3px var(--gutter) 36px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-color: #ddafff91 transparent;
+  scrollbar-width: thin;
+}
+@media (width < 1200px) {
+  .gallery { grid-auto-columns: clamp(288px, 30vw, 354px); }
+}
+@media (width < 680px) {
+  .gallery { grid-auto-columns: min(92%, 388px); }
+}
+@media (pointer: coarse) {
+  .gallery { scrollbar-width: none; }
+}
 .demo {
-  --pad: clamp(6px, .55vw, 9px);
+  --pad: 6px;
+  scroll-snap-align: start;
+  container-type: inline-size;
   --corner: 20px;
   position: relative;
   isolation: isolate;
@@ -142,7 +167,7 @@ h1 {
 .media {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: calc(var(--corner) - var(--pad));
   background: #0c0433;
@@ -194,13 +219,14 @@ h1 {
   pointer-events: none;
 }
 :focus-visible { outline: 2px solid #ffc6eb; outline-offset: 3px; }
-figcaption { padding: clamp(16px, 2.3svh, 24px) clamp(12px, 1.45vw, 24px); }
+figcaption { padding: clamp(13px, 4.3cqi, 19px) 2.8cqi; }
+.demo figcaption h2 { font-size: clamp(16px, 6.1cqi, 25px); }
 h2 { margin: 0; font-size: clamp(23px, 2.1vw, 33px); font-weight: 610; line-height: 1.05; letter-spacing: -.051em; }
 figcaption p {
   max-width: 78ch;
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: clamp(14px, 1.12vw, 16px);
+  font-size: clamp(13px, 4.15cqi, 16px);
   font-weight: 410;
   line-height: 1.4;
   letter-spacing: -.015em;
@@ -210,13 +236,9 @@ figcaption p {
 
 @media (width < 680px) {
   :root { --gutter: clamp(16px, 5vw, 24px); }
-  main { width: min(calc(100% - 2 * var(--gutter)), 490px); padding-bottom: 32px; }
   .intro { max-width: min(47vw, 190px); }
   .welcome h2 { font-size: clamp(42px, 11.9vw, 58px); }
   .welcome p { font-size: clamp(16px, 4.7vw, 21px); line-height: 1.25; }
-  .gallery { gap: 20px; }
-  .media { aspect-ratio: 4 / 5; }
-  figcaption { padding: 14px 8px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .labs, .demo::after { animation: none; }
