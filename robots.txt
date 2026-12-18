@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dren-ai.github.io/sitemap.xml
+Sitemap: https://drenlabs.github.io/sitemap.xml
