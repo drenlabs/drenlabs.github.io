@@ -37,14 +37,24 @@ main {
   margin: auto;
   padding: clamp(30px, 5.2svh, 72px) 0 clamp(35px, 6svh, 80px);
 }
-.intro { margin-bottom: clamp(19px, 2.8svh, 35px); }
-h1 { display: inline-flex; align-items: center; gap: .14em; margin: 0; font-size: clamp(66px, min(9.8vw, 11.5svh), 125px); line-height: 1; }
-.meet {
+.intro { container-type: inline-size; margin-bottom: clamp(19px, 2.8svh, 35px); }
+h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .14em;
+  margin: 0;
+  font-size: 20cqi;
+  line-height: 1;
+  white-space: nowrap;
+  background: radial-gradient(ellipse 25% 50% at 75% 50%, #18074891 40%, transparent);
+}
+.labs {
   color: #ffe8f6;
-  font-size: .82em;
-  font-weight: 335;
-  letter-spacing: -.084em;
-  padding: 0 .035em .048em 0;
+  font-size: .81em;
+  font-weight: 525;
+  letter-spacing: -.045em;
+  padding: .18em .04em .02em 0;
   background: linear-gradient(100deg, #ffe2ef 7%, #fcf7ff 36%, #dfc2ff 53%, #ffc2e5 72%, #fff3fa 94%);
   background-size: 220% 100%;
   background-clip: text;
@@ -173,14 +183,13 @@ figcaption p {
   :root { --gutter: clamp(16px, 5vw, 24px); --gap: 13px; }
   main { width: min(calc(100% - 2 * var(--gutter)), 490px); padding: clamp(28px, 6svh, 53px) 0 32px; }
   .intro { margin-bottom: 17px; }
-  h1 { font-size: clamp(43px, 12vw, 76px); gap: .13em; }
   figcaption { padding: 14px 8px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .meet, .demo::after { animation: none; }
+  .labs, .demo::after { animation: none; }
   .glass-lens { transition: none; }
 }
 @media (forced-colors: active) {
-  .meet { -webkit-text-fill-color: CanvasText; }
+  .labs { -webkit-text-fill-color: CanvasText; }
   .demo, .media, .glass-lens { border: 1px solid CanvasText; }
 }
