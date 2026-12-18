@@ -1,5 +1,5 @@
 // These workspaces use local, read-only checkpoint metadata. No runtime or model download.
-const createDrenDemo = (() => {
+const {createDrenDemo, glassSelector} = (() => {
   const number = n => n.toLocaleString('en-US');
   const MiB = 2 ** 20, GiB = 2 ** 30;
   function size(bytes) {
@@ -349,7 +349,7 @@ const createDrenDemo = (() => {
   }
 
   const builders = {workspaces: inspector, memory, tensors, tune};
-  return (film, container, label) => {
+  function createDrenDemo(film, container, label) {
     const app = document.createElement('div');
     app.className = 'dren-app app-' + film;
     app.id = 'try-' + film;
@@ -359,5 +359,6 @@ const createDrenDemo = (() => {
     container.append(app);
     builders[film](app);
     return app;
-  };
+  }
+  return {createDrenDemo, glassSelector};
 })();

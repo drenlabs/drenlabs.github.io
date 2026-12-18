@@ -106,7 +106,7 @@ h1 {
   letter-spacing: -.025em;
   anchor-name: --intro-links;
 }
-.intro-links button, .intro-links a, .intro-panel button {
+.intro-links button, .intro-panel button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -141,10 +141,7 @@ h1 {
     linear-gradient(146deg, #ffb7e6 -6%, #ffecfc 31%, #f1e5ff 65%, #c59aff 106%);
   box-shadow: 0 3px 10px #0f023754, 0 3px 24px #cf44f83d, inset 0 1px 1px #fff, inset 0 -3px 3px #9965bb44;
 }
-.intro-links .more { text-decoration: none; }
-.intro-links .more svg { width: .9em; opacity: .85; }
 .intro-links .download:hover { filter: brightness(1.06); }
-.intro-links .more:hover { color: #ffd0f0; }
 .intro-panel {
   width: min(430px, 100% - 32px);
   max-height: calc(100dvh - 32px);
@@ -165,7 +162,7 @@ h1 {
   @media (height >= 560px) {
     .intro-panel {
       position-anchor: --intro-links;
-      inset: calc(anchor(bottom) + 12px) 0 auto;
+      inset: max(16px, anchor(bottom) + 12px) 0 auto;
       margin: 0 auto;
       max-height: 55dvh;
     }
@@ -177,13 +174,10 @@ h1 {
 }
 @media (width < 490px) {
   .intro-links .download { padding: .78em 1em; }
-  .intro-links .more { gap: .2em; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .intro-links .download, .intro-links .more svg { transition: transform .22s ease, filter .22s ease; }
+  .intro-links .download { transition: transform .22s ease, filter .22s ease; }
   .intro-links .download:active { transform: scale(.96); }
-  .intro-links .more:is(:hover, :focus-visible) svg { transform: translateY(3px); }
   .intro-panel:popover-open { animation: reveal-info .24s cubic-bezier(.2,.75,.2,1); }
   @keyframes reveal-info {
     from { opacity: 0; transform: translateY(-7px) scale(.98); }
@@ -203,18 +197,6 @@ h1 {
   scroll-padding-inline: var(--gutter);
   scrollbar-color: #ddafff91 transparent;
   scrollbar-width: thin;
-}
-/* Give the jump a visible destination even when all four demos already fit. */
-.gallery:focus-visible { outline-offset: -2px; }
-.gallery:focus .demo::before { filter: brightness(1.55); }
-@media (prefers-reduced-motion: no-preference) {
-  .gallery:focus .demo { animation: demo-focus .65s ease-out; }
-  .gallery:focus .demo:nth-child(2) { animation-delay: .08s; }
-  .gallery:focus .demo:nth-child(3) { animation-delay: .16s; }
-  .gallery:focus .demo:nth-child(4) { animation-delay: .24s; }
-  @keyframes demo-focus {
-    40% { box-shadow: 0 6px 24px -6px #d37cff85, inset 0 0 16px #f6caff44; }
-  }
 }
 @media (width < 1200px) {
   .gallery { grid-auto-columns: clamp(288px, 30vw, 354px); }
