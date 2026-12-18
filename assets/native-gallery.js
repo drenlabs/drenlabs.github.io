@@ -5,6 +5,8 @@ const cards = [...gallery.querySelectorAll(".demo")].map(element => ({
   name: element.querySelector("h2").textContent,
   container: element.querySelector(".media"),
   video: element.querySelector("video"),
+  film: element.dataset.film,
+  exploring: false,
   preference: "auto",
   playRequest: 0,
   pendingPlay: false,
@@ -17,7 +19,7 @@ let pageActive = true;
 
 function syncCard(card) {
   const playing = !card.video.paused && !card.video.ended;
-  const expectsPlayback = wantsPlayback(card) && !card.blocked;
+  const expectsPlayback = wantsPlayback(card) && !card.blocked && !card.exploring;
   const pausedState = expectsPlayback ? "loading" : "idle";
   card.container.dataset.state = card.failed ? "failed" : playing ? "playing" : pausedState;
   card.video.setAttribute("aria-pressed", String(playing));
@@ -37,7 +39,7 @@ function pauseCard(card) {
 }
 
 function updateCard(card) {
-  if (!galleryVisible || !pageActive || document.hidden || card.failed || !wantsPlayback(card)) {
+  if (!galleryVisible || !pageActive || document.hidden || card.failed || card.exploring || !wantsPlayback(card)) {
     pauseCard(card);
     return;
   }
@@ -139,20 +141,124 @@ function watchLayout(card, surface) {
   });
 }
 
+// The film keeps its place underneath the working controls. Changing a setting
+// only affects this demo, and leaving it never restarts a manually paused film.
+let activeDemo;
+function installDemo(card) {
+  const {container, video, name, film} = card;
+  const figure = container.closest('figure');
+  const app = createDrenDemo(film, container, name);
+  const action = document.createElement('button');
+  action.type = 'button';
+  action.className = 'demo-action';
+  action.setAttribute('aria-controls', app.id);
+  figure.querySelector('h2').after(action);
+  let mode = '';
+  let ignoreHover = false;
+  let leaveTimer;
+  function label() {
+    action.textContent = card.exploring ? 'Back to video' : 'Try it';
+    action.setAttribute('aria-expanded', String(card.exploring));
+    action.setAttribute('aria-label', card.exploring ? 'Back to video' : 'Try ' + name);
+  }
+  function close(focus = false) {
+    clearTimeout(leaveTimer);
+    if (!card.exploring) return;
+    if (focus) ignoreHover = true;
+    activeDemo = null;
+    mode = '';
+    card.exploring = false;
+    app.querySelectorAll('.glass-rail').forEach(rail => rail.dispatchEvent(new Event('demoexit')));
+    app.inert = true;
+    container.removeAttribute('data-interactive');
+    container.removeAttribute('data-preview');
+    video.tabIndex = card.failed ? -1 : 0;
+    label();
+    if (focus && !card.failed) video.focus({preventScroll:true});
+    updateCard(card);
+  }
+  function open(reason) {
+    clearTimeout(leaveTimer);
+    if (card.exploring) return;
+    activeDemo?.close();
+    mode = reason;
+    activeDemo = {figure, close};
+    card.exploring = true;
+    pauseCard(card);
+    video.tabIndex = -1;
+    app.inert = false;
+    container.dataset.interactive = '';
+    label();
+    if (reason === 'hover') container.dataset.preview = '';
+    if (reason === 'keyboard') {
+      const fields = app.querySelectorAll('button[tabindex="0"],input,select,textarea');
+      [...fields].find(field => field.getClientRects().length)?.focus({preventScroll:true});
+    }
+  }
+  function leave() {
+    if (mode !== 'hover') return;
+    clearTimeout(leaveTimer);
+    leaveTimer = setTimeout(() => {
+      if (mode === 'hover' && !container.matches(':hover') && !action.matches(':hover')) close();
+    }, 120);
+  }
+  container.addEventListener('pointermove', e => {
+    if (!ignoreHover && !e.buttons && (e.pointerType === 'mouse' || e.pointerType === 'pen')) open('hover');
+  });
+  container.addEventListener('pointerleave', () => { ignoreHover = false; leave(); });
+  app.addEventListener('pointerdown', () => container.removeAttribute('data-preview'));
+  app.addEventListener('focusin', event => {
+    container.removeAttribute('data-preview');
+    if (event.target.matches('input, textarea, select, [role=listbox]')) mode = 'keyboard';
+  });
+  action.addEventListener('pointerleave', leave);
+  action.addEventListener('click', () => {
+    if (card.exploring) close(true);
+    else open('keyboard');
+  });
+  video.addEventListener('click', e => {
+    if (!e.defaultPrevented) open(e.detail ? 'touch' : 'keyboard');
+  });
+  figure.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && card.exploring) {
+      e.preventDefault();
+      close(true);
+    } else if (e.target === video && e.key === 'Enter') {
+      e.preventDefault();
+      if (!e.repeat) open('keyboard');
+    } else if (card.exploring && e.key === 'Tab') mode = 'keyboard';
+  });
+  figure.addEventListener('focusout', e => {
+    if (mode === 'keyboard' && e.relatedTarget && !figure.contains(e.relatedTarget)) close();
+  });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && card.exploring) close();
+  }).observe(container);
+  label();
+}
+document.addEventListener('pointerdown', e => {
+  if (activeDemo && !activeDemo.figure.contains(e.target)) activeDemo.close();
+}, true);
+
 for (const card of cards) {
   const surface = attachFrameSurface(card);
   watchLayout(card, surface);
   card.video.tabIndex = 0;
   card.video.setAttribute("role", "button");
   card.video.removeAttribute("aria-labelledby");
-  card.video.setAttribute("aria-label", card.name + " playback");
-  card.video.addEventListener("click", event => {
-    if (!event.defaultPrevented) toggleCard(card);
-  });
+  card.video.setAttribute("aria-keyshortcuts", "Enter Space");
+  if (typeof createDrenDemo === 'function' && (card.film !== 'tensors' || typeof drenTensors !== 'undefined')) {
+    card.video.setAttribute("aria-label", 'Try ' + card.name + '. Space toggles playback.');
+    installDemo(card);
+  } else {
+    card.video.setAttribute("aria-label", card.name + ' playback');
+    card.video.addEventListener('click', () => toggleCard(card));
+    card.video.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.repeat) toggleCard(card);
+    });
+  }
   card.video.addEventListener("keydown", event => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    if (!event.repeat && event.key === "Enter") toggleCard(card);
+    if (event.key === " ") event.preventDefault();
   });
   card.video.addEventListener("keyup", event => {
     if (event.key === " ") {
@@ -182,7 +288,7 @@ for (const card of cards) {
   syncCard(card);
 }
 
-// Both recordings keep their clocks running as the visitor scrolls between them.
+// The other recordings continue playing throughout the gallery.
 const view = new IntersectionObserver(([entry]) => {
   galleryVisible = entry.isIntersecting && entry.intersectionRatio > 0;
   updateCards();
