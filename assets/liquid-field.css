@@ -10,41 +10,13 @@ body { isolation: isolate; }
     radial-gradient(ellipse 52% 74% at 51% -5%, #54228b73, transparent 88%),
     linear-gradient(154deg, #22083f, #13082a 46%, #0b0526 75%, #090419);
 }
-/* Each band has a broad falloff and a narrow illuminated edge.
-   Only the transforms move, leaving the foreground and dot lattice stable. */
-.liquid-field > div { position:absolute; inset:-18%; pointer-events:none; }
-.field-a {
-  background:
-    radial-gradient(ellipse 46% 75% at 3% 99%, transparent 51%, #f42ae623 61%, #ff5cda5e 67.5%, #ffc3f42b 69%, transparent 72%),
-    radial-gradient(ellipse 46% 75% at 3% 99%, #16093600 38%, #6418e349 54%, #b50db58f 65%, #d516ab4a 74%, #cb17751a 85%, transparent 95%),
-    radial-gradient(ellipse 38% 39% at 12% 29%, #ee319f82 0%, #b12cfa61 39%, transparent 83%);
-  animation: rose-drift 47s cubic-bezier(.41,0,.56,1) -13s infinite alternate;
-}
-.field-b {
-  background:
-    radial-gradient(ellipse 40% 70% at 92% 0, transparent 53%, #dd7cff12 68%, #d97aff69 72%, #cd89ff2b 73.8%, transparent 81%),
-    radial-gradient(ellipse 42% 73% at 93% 1%, #b933ce21 41%, #9c34dc45 51%, #6922eead 67%, #5620ff55 80%, transparent 92%),
-    radial-gradient(ellipse 40% 46% at 91% 83%, #431eef91, #6315ee4a 44%, transparent 85%);
-  animation: violet-drift 59s cubic-bezier(.44,0,.6,1) -29s infinite alternate;
-}
 .liquid-field::after {
   content:"";
   position:absolute;
   inset:0;
   background: radial-gradient(ellipse 40% 32% at 50% 16%, #17062c70 14%, #18093340 58%, transparent);
 }
-@keyframes rose-drift {
-  from { transform: translate(-3%, -5%) rotate(-6deg) scale(1.02); }
-  to { transform: translate(6%, 4%) rotate(6deg) scale(1.1); }
-}
-@keyframes violet-drift {
-  from { transform: translate(4%, 6%) rotate(7deg) scale(1.1); }
-  to { transform: translate(-6%, -5%) rotate(-6deg) scale(1.02); }
-}
 .height-field { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 @media (width < 680px) {
   .liquid-field::after { background: radial-gradient(ellipse 66% 27% at 50% 13%,#18063391 12%, #18063364 57%,transparent); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .liquid-field > div { animation: none; }
 }
