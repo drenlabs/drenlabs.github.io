@@ -87,13 +87,21 @@
   <link rel="stylesheet" href="assets/liquid-field.css?v=46692608">
   <link rel="stylesheet" href="assets/native-gallery.css?v=edb09130">
   <link rel="stylesheet" href="assets/explore.css?v=15aabb65">
-  <link rel="stylesheet" href="assets/inside.css?v=b2c25abd">
+  <link rel="stylesheet" href="assets/inside.css?v=bc3001f7">
+  <link rel="stylesheet" href="assets/harness.css?v=dc37a6cc">
+  <link rel="stylesheet" href="assets/swarm.css?v=99cf36bb">
+  <link rel="stylesheet" href="assets/model-insights.css?v=84300ce3">
+  <link rel="stylesheet" href="assets/experiments.css?v=f2c193c0">
   <script defer src="assets/tensor-data.js?v=5da4870c"></script>
   <script defer src="assets/explore.js?v=d9567147"></script>
   <script defer src="assets/height-field.js?v=45e62131"></script>
   <script defer src="assets/native-gallery.js?v=b4faaaed"></script>
   <script defer src="assets/glass-controls.js?v=c637a9c2"></script>
-  <script defer src="assets/inside.js?v=3eeb24e7"></script>
+  <script defer src="assets/harness.js?v=4f01754b"></script>
+  <script defer src="assets/swarm.js?v=6b2fb807"></script>
+  <script defer src="assets/model-insights.js?v=28e841e4"></script>
+  <script defer src="assets/experiments.js?v=ec6abbd0"></script>
+  <script defer src="assets/inside.js?v=7dab7747"></script>
   <script defer src="assets/dot-mark.js?v=a4607b4f"></script>
 </head>
 <body>
@@ -200,75 +208,33 @@
       <article id="harness">
         <div class="explanation">
           <h3>Agent harness</h3>
-          <p>Choose which tools a model can use in each conversation, from searching your documents to checking a training dataset.</p>
+          <p>Choose which tools a model can use. Try a dataset split, then inspect the training and validation samples or open the JSON.</p>
         </div>
-        <div class="stage" role="group" aria-label="Tool permissions example" hidden>
-          <div class="instrument tools">
-            <div class="instrument-head"><strong>Tool permissions</strong><span class="tool-count"></span></div>
-            <label class="finder">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
-              <input type="search" placeholder="Find a tool" aria-label="Find a tool" autocomplete="off" spellcheck="false">
-            </label>
-            <div class="tool-list"></div>
-          </div>
-        </div>
+        <div class="stage" role="group" aria-label="Tool permissions example" hidden></div>
       </article>
 
       <article id="swarm">
         <div class="explanation">
           <h3>Agent Swarm</h3>
-          <p>Have one agent review another’s draft, or let two agents work independently. An editor reads both responses and writes the final answer.</p>
+          <p>Follow a benchmark review through three workflows. Select an agent to see its assignment, the evidence it received and its reply.</p>
         </div>
-        <div class="stage" role="group" aria-label="Explore agent workflows" hidden>
-          <div class="instrument team">
-            <div class="glass-rail" role="group" aria-label="Agent workflow"></div>
-            <div class="workflow">
-              <svg viewBox="0 0 480 190" preserveAspectRatio="none" aria-hidden="true">
-                <g class="parallel">
-                  <path d="M0 95H20C93 95 44 42 127 42H156M0 95H20C93 95 44 148 127 148H156"/>
-                  <path d="M156 42H214C305 42 241 95 335 95H480M156 148H214C305 148 241 95 335 95H480"/>
-                </g>
-                <g class="serial"><path d="M0 95H480"/><path d="M82 95C82 5 393 5 398 95"/></g>
-              </svg>
-            </div>
-            <div class="role-detail"></div>
-          </div>
-        </div>
+        <div class="stage" role="group" aria-label="Explore agent workflows" hidden></div>
       </article>
 
       <article id="model-insights">
         <div class="explanation">
           <h3>Model insights</h3>
-          <p>Explore Qwen3-4B’s 36 layers. Compare the shapes of its attention matrices and see how the scale of its normalization weights changes with depth.</p>
+          <p>Explore all 36 layers of Qwen3-4B. Select an attention or feed-forward projection to see where its largest weights are concentrated.</p>
         </div>
-        <div class="stage" role="group" aria-label="Qwen3-4B layer inspector" hidden>
-          <div class="instrument model">
-            <div class="layer-stack" aria-hidden="true"></div>
-            <div class="layer-panel">
-              <strong>Qwen3-4B</strong>
-              <div class="layer-picker">
-                <button type="button" aria-label="Previous layer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-                <span></span>
-                <button type="button" aria-label="Next layer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-              </div>
-              <dl class="shapes"></dl>
-            </div>
-          </div>
-        </div>
+        <div class="stage" data-measurements="assets/projection-data.js?v=4a7dc412" role="group" aria-label="Qwen3-4B layer inspector" hidden></div>
       </article>
 
       <article id="experiments">
         <div class="explanation">
           <h3>Experiments</h3>
-          <p>Test a fine-tuned model on examples it hasn’t seen. In this run, we trained a Qwen3-4B adapter on nine synthetic greenhouse notes and set three aside for validation.</p>
+          <p>We trained a Qwen3-4B adapter on nine synthetic greenhouse notes and reserved three for validation. Compare the four runs down to each optimizer step.</p>
         </div>
-        <div class="stage" role="group" aria-label="Recorded QLoRA experiment" hidden>
-          <div class="instrument experiment">
-            <div class="glass-rail" role="group" aria-label="Loss series"></div>
-            <div class="instrument-head"><strong class="loss-reading"></strong><span class="step-reading"></span></div>
-            <div class="loss-plot"></div>
-          </div>
-        </div>
+        <div class="stage" role="group" aria-label="Recorded QLoRA experiment" hidden></div>
       </article>
     </section>
   </main>
