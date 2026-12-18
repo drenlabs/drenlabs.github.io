@@ -149,7 +149,8 @@
   reduced.addEventListener('change', update);
   document.addEventListener('visibilitychange', update);
   new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry]) => {
+  new IntersectionObserver(entries => {
+    const entry = entries[entries.length - 1];
     visible = entry.isIntersecting;
     update();
   }).observe(canvas);

@@ -44,7 +44,8 @@
     stage.querySelector('.tool-list')?.addEventListener('scroll', claim, {once:true, passive:true});
     calm.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
-    new IntersectionObserver(([entry]) => {
+    new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
       visible = entry.intersectionRatio >= .36;
       sync();
     }, {threshold:[0,.36]}).observe(stage);

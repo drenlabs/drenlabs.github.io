@@ -215,7 +215,8 @@ function installDemo(card) {
   figure.addEventListener('focusout', e => {
     if (mode === 'keyboard' && e.relatedTarget && !figure.contains(e.relatedTarget)) close();
   });
-  new IntersectionObserver(([entry]) => {
+  new IntersectionObserver(entries => {
+    const entry = entries[entries.length - 1];
     if (!entry.isIntersecting && card.exploring) close();
   }).observe(container);
   label();
@@ -271,8 +272,10 @@ for (const card of cards) {
   syncCard(card);
 }
 
-// The other recordings continue playing throughout the gallery.
-const view = new IntersectionObserver(([entry]) => {
+// A deep link or a fast scroll can deliver several visibility changes together.
+// This observer watches one element, so only its last entry is current.
+const view = new IntersectionObserver(entries => {
+  const entry = entries[entries.length - 1];
   galleryVisible = entry.isIntersecting && entry.intersectionRatio > 0;
   updateCards();
 }, {threshold:[0, .001]});
