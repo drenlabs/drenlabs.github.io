@@ -1,0 +1,231 @@
+.instrument.experiments-view {
+  display:flex;
+  flex-direction:column;
+  gap:clamp(12px,2.2cqi,20px);
+  padding:clamp(12px,3cqi,28px);
+  color:#fff5ff;
+  font-size:clamp(14px,2.1cqi,17px);
+  font-variant-numeric:tabular-nums;
+  --xp-line:#d8bcff33;
+  --xp-soft:#d6c7f5;
+  --xp-pink:#ffb1e1;
+  --xp-height:clamp(345px,48cqi,412px);
+}
+.experiments-view .exp-head,
+.experiments-view .exp-reading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.3em;
+}
+.experiments-view .exp-head strong { font-size:1.4em; }
+.experiments-view .exp-head span { display:block; color:var(--xp-soft); margin-top:.16em; font-size:.86em; }
+.experiments-view select {
+  min-width:0;
+  max-width:55%;
+  border:1px solid #d7a4ff52;
+  border-radius:.85em;
+  background:#200c50;
+  color:inherit;
+  cursor:pointer;
+  font:inherit;
+  font-size:.94em;
+  padding:.6em .7em;
+  box-shadow:inset 0 1px 2px #e8baff1c;
+}
+.experiments-view .glass-rail button { min-width:0; flex:1 1 0; }
+.experiments-view .glass-rail button span:last-child { display:none; }
+.experiments-view .exp-content {
+  height:var(--xp-height);
+  background:linear-gradient(119deg,#1f0c4861,#100732a1);
+  border:1px solid var(--xp-line);
+  border-radius:1.1em;
+  box-shadow:inset 0 5px 17px #14062930,0 1px 2px #fff1;
+  overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#dcc2ff67 transparent;
+}
+.experiments-view .loss-view {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 37%;
+  min-height:100%;
+}
+.experiments-view .exp-series {
+  display:flex;
+  flex-direction:column;
+  padding:1.3em 1.6em 1.1em 1.25em;
+  min-width:0;
+}
+.experiments-view .exp-reading strong { font-size:1.47em; color:#fff1ff; }
+.experiments-view .exp-reading span { color:var(--xp-pink); font-weight:550; }
+.experiments-view .loss-plot {
+  position:relative;
+  margin:1.25em .4em 3.1em 2.65em;
+  flex:1;
+  min-height:140px;
+}
+.experiments-view .loss-plot svg { width:100%; height:100%; position:absolute; inset:0; overflow:visible; }
+.experiments-view .run-line { filter:drop-shadow(0 0 6px #f484ff9c); }
+.experiments-view .loss-plot .grid-line {
+  position:absolute;
+  width:100%;
+  height:1px;
+  background:#d9b8ff30;
+}
+.experiments-view .grid-line span {
+  position:absolute;
+  transform:translateY(-50%);
+  right:calc(100% + .68em);
+  color:var(--xp-soft);
+  font-size:.82em;
+}
+.experiments-view .step-probe {
+  position:absolute;
+  height:100%;
+  border-left:1px dashed #facdff99;
+}
+.experiments-view .loss-plot button {
+  position:absolute;
+  top:0;
+  height:100%;
+  width:min(18.8%, 44px);
+  margin:0;
+  padding:0;
+  transform:translateX(-50%);
+  background:none;
+  border:none;
+  color:var(--xp-soft);
+  font-size:.88em;
+}
+.experiments-view .loss-plot button::before { content:none; }
+.experiments-view .loss-plot button span {
+  position:absolute;
+  left:50%;
+  top:100%;
+  display:block;
+  transform:translateX(-50%);
+  padding:.35em;
+}
+.experiments-view .loss-plot button i {
+  position:absolute;
+  left:50%;
+  width:.7em;
+  height:.7em;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:#d682ff;
+  border:1.5px solid #fff;
+}
+.experiments-view .loss-plot button[aria-pressed=true] { color:#fff; font-weight:650; }
+.experiments-view .loss-plot button[aria-pressed=true] i {
+  background:#fff;
+  box-shadow:0 0 0 5px #ff8bdd66,0 0 21px 5px #fc87eb99;
+  transform:translate(-50%,-50%) scale(1.45);
+}
+.experiments-view .loss-summary { font-size:.92em; color:var(--xp-soft); }
+.experiments-view .loss-summary b { color:#fff4ff; font-weight:560; margin-left:.3em; }
+.experiments-view dl, .experiments-view dd { margin:0; }
+.experiments-view .exp-log,
+.experiments-view .eval-data {
+  display:grid;
+  padding:.9em .65em;
+  background:#0b032836;
+  border-left:1px solid var(--xp-line);
+  font-size:clamp(13px,1.86cqi,16px);
+}
+.experiments-view .exp-log { grid-template-rows:2.4em repeat(6,1fr); }
+.experiments-view .exp-log > *,
+.experiments-view .trial-bars button {
+  display:grid;
+  grid-template-columns:.47fr 1fr 1.12fr;
+  align-items:center;
+  text-align:right;
+  background:none;
+  color:inherit;
+  padding:.4em .49em;
+  border:1px solid transparent;
+  border-radius:.7em;
+  gap:.4em;
+}
+.experiments-view .exp-log > div { color:var(--xp-soft); }
+.experiments-view .exp-log span:first-child { text-align:center; }
+.experiments-view .exp-log button:not([aria-pressed=true]) .fell { color:#84eddc; }
+.experiments-view .exp-log button:not([aria-pressed=true]) span:last-child:not(.fell) { color:var(--xp-pink); }
+.experiments-view :is(.exp-log,.trial-bars) button:hover { background:#ecd5ff15; }
+.experiments-view :is(.exp-log,.trial-bars) button[aria-pressed=true] {
+  border-color:#f6acff8f;
+  background:linear-gradient(115deg,#e850ce40,#8964f84a);
+  box-shadow:inset 0 1px 2px #ffe9ff30;
+}
+.experiments-view .eval-data div, .experiments-view .recipe-grid dl div {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5em;
+  border-bottom:1px solid #e3bcff24;
+}
+.experiments-view .eval-data div { padding:0 .6em; }
+.experiments-view .eval-data div:nth-child(3) dd { color:#84eddc; }
+.experiments-view dt { color:var(--xp-soft); }
+.experiments-view .run-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.experiments-view .run-stats div { border-left:1px solid var(--xp-line); text-align:center; }
+.experiments-view .run-stats div:first-child { border:none; }
+.experiments-view .run-stats dt { font-size:.87em; }
+.experiments-view .run-stats dd { color:#fff7ff; font-size:1.21em; font-weight:545; letter-spacing:-.04em; margin-top:.22em; }
+.experiments-view .run-comparison { padding:1.15em; display:flex; flex-direction:column; min-height:100%; gap:.8em; }
+.experiments-view .trial-bars { flex:1; display:grid; grid-template-rows:repeat(4,minmax(2.9em,1fr)); }
+.experiments-view .trial-bars button { grid-template-columns:8.5em 1fr 4em; padding:.52em .75em; }
+.experiments-view .trial-bars button span:first-child { text-align:left; }
+.experiments-view .time-track { display:block; }
+.experiments-view .time-track i, .experiments-view .time-track i span { display:block; height:.9em; border-radius:1em; }
+.experiments-view .time-track i { background:linear-gradient(90deg,#5c35bc,#a17bfc); box-shadow:inset 0 1px 2px #ffffff4a; }
+.experiments-view .time-track i span { background:linear-gradient(90deg,#ed61cb,#ffb9e6); box-shadow:0 0 15px #ff8aff55; border-radius:1em 0 0 1em; }
+.experiments-view .bar-key { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1em; font-size:.88em; }
+.experiments-view .bar-key span::before {
+  content:"";display:inline-block; width:.69em;height:.69em; background:#ff98db; border-radius:50%; margin-right:.4em;
+}
+.experiments-view .bar-key span:last-child::before { background:#a17bfc; }
+.experiments-view .compare-summary { font-size:.9em; color:var(--xp-soft); line-height:1.4; }
+.experiments-view .recipe-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4em 2em; padding:1.25em; font-size:.92em; }
+.experiments-view .recipe-grid strong { font-size:1.15em; color:var(--xp-pink); }
+.experiments-view .recipe-grid dl div { padding:.48em 0; }
+.experiments-view .recipe-grid dd { text-align:right; }
+.experiments-view .run-json { margin:0; color:#f6e4ff; font:clamp(12px,1.75cqi,15px)/1.65 monospace; padding:1.3em; overflow-wrap:anywhere; white-space:pre-wrap; }
+.experiments-view :is(button,select,pre):focus-visible { outline:2px solid white; outline-offset:-2px; }
+@container (width >= 665px) {
+  .experiments-view .recipe-grid {
+    font-size:clamp(13px,1.8cqi,15px);
+    gap:.7em 2em;
+    padding:.8em 1.18em;
+    min-height:100%;
+  }
+  .experiments-view .recipe-grid dl div { padding:.15em 0; }
+}
+@container (width < 665px) {
+  .instrument.experiments-view { --xp-height:526px; }
+  .experiments-view .loss-view { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
+  .experiments-view .exp-series { padding:1em 1.05em; }
+  .experiments-view .exp-log, .experiments-view .eval-data { padding:.4em .7em; border-left:0; border-top:1px solid var(--xp-line); }
+  .experiments-view .exp-log { grid-template-rows:2em repeat(6,minmax(32px,1fr)); }
+  .experiments-view .exp-log > * { grid-template-columns: .5fr 1fr 1fr; }
+  .experiments-view .trial-bars button { grid-template-columns:1fr 4em; font-size:.97em; }
+  .experiments-view .time-track { grid-column:1 / -1; grid-row:2; }
+  .experiments-view .recipe-grid { grid-template-columns:1fr; }
+}
+@container (width < 495px) {
+  .instrument.experiments-view { --xp-height:542px; }
+  .experiments-view .exp-head strong { font-size:1.18em; }
+  .experiments-view .exp-head span { font-size:.8em; }
+  .experiments-view .glass-rail button span:first-child { display:none; }
+  .experiments-view .glass-rail button span:last-child { display:block; }
+  .experiments-view .run-stats { grid-template-columns:repeat(2,1fr); gap:.92em 0; }
+  .experiments-view .run-stats div:nth-child(3) { border:none; }
+  .experiments-view select { padding:.55em .24em; font-size:.85em; }
+  .experiments-view .exp-reading strong { font-size:1.26em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .experiments-view .step-probe { transition:left .22s ease-out; }
+  .experiments-view .loss-plot button i { transition:box-shadow .22s,transform .22s; }
+  .experiments-view .time-track i { transform-origin:left; animation:exp-width .54s cubic-bezier(.2,.72,.24,1); }
+  @keyframes exp-width { from { transform:scaleX(0); } }
+}
