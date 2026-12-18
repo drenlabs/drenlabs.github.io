@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#16066b">
+  <title>DREN | Local AI Model Insights and LoRA Fine-Tuning</title>
+  <meta name="description" content="Explore local AI models with DREN. Watch the desktop app show model size and parameter counts, validate a training dataset and configure LoRA fine-tuning.">
+  <link rel="canonical" href="https://dren-ai.github.io/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DREN">
+  <meta property="og:title" content="DREN | Local AI Model Insights and LoRA Fine-Tuning">
+  <meta property="og:description" content="See how DREN inspects a local language model and prepares a dataset for LoRA fine-tuning.">
+  <meta property="og:url" content="https://dren-ai.github.io/">
+  <meta property="og:image" content="https://dren-ai.github.io/assets/native/workspaces.webp">
+  <meta property="og:image:alt" content="DREN desktop workspace selector and Model insights">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://dren-ai.github.io/#website",
+        "name": "DREN",
+        "url": "https://dren-ai.github.io/"
+      },
+      {
+        "@type": "WebPage",
+        "url": "https://dren-ai.github.io/",
+        "name": "DREN | Local AI Model Insights and LoRA Fine-Tuning",
+        "isPartOf": {"@id": "https://dren-ai.github.io/#website"},
+        "video": [
+          {
+            "@type": "VideoObject",
+            "name": "DREN workspaces and local AI model insights",
+            "description": "Switch from Chat to Model insights to inspect the size and parameter count of a local language model.",
+            "thumbnailUrl": "https://dren-ai.github.io/assets/native/workspaces-card.webp",
+            "contentUrl": "https://dren-ai.github.io/assets/native/workspaces-card.mp4",
+            "uploadDate": "2026-12-17",
+            "duration": "PT9.6S"
+          },
+          {
+            "@type": "VideoObject",
+            "name": "Preparing a LoRA fine-tuning run in DREN",
+            "description": "Validate a sample dataset and change the LoRA rank to see the estimated number of adapter parameters.",
+            "thumbnailUrl": "https://dren-ai.github.io/assets/native/tune-card.webp",
+            "contentUrl": "https://dren-ai.github.io/assets/native/tune-card.mp4",
+            "uploadDate": "2026-12-17",
+            "duration": "PT9.6S"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
+  <link rel="stylesheet" href="assets/liquid-field.css">
+  <link rel="stylesheet" href="assets/native-gallery.css">
+  <script defer src="assets/height-field.js"></script>
+  <script defer src="assets/native-gallery.js"></script>
+  <script defer src="assets/glass-controls.js"></script>
+</head>
+<body>
+  <div class="liquid-field" aria-hidden="true">
+    <div class="field-fold field-a"></div>
+    <div class="field-fold field-b"></div>
+    <canvas class="height-field" aria-hidden="true"></canvas>
+  </div>
+  <main>
+    <div class="intro">
+      <h1 aria-label="Meet DREN">
+        <span class="meet" aria-hidden="true">Meet</span>
+        <span class="wordmark" aria-hidden="true"><img src="assets/dren-mark.svg" alt="" width="256" height="256"><span>RΞЛ</span></span>
+      </h1>
+    </div>
+
+    <section class="gallery" aria-label="DREN desktop demonstrations">
+      <figure class="demo" id="workspaces" data-film="workspaces">
+        <div class="media">
+          <video width="720" height="900" poster="assets/native/workspaces-card.webp" aria-labelledby="workspaces-name" aria-describedby="workspaces-description" muted loop playsinline preload="none">
+            <source src="assets/native/workspaces-card.webm" type='video/webm; codecs="vp9"'>
+            <source src="assets/native/workspaces-card.mp4" type="video/mp4">
+          </video>
+          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+        </div>
+        <figcaption>
+          <h2 id="workspaces-name">Workspaces</h2>
+          <p id="workspaces-description">Switch from Chat to Model insights in DREN to see a local AI model’s size and parameter count.</p>
+        </figcaption>
+        <noscript><a href="assets/native/workspaces.mp4">Open the recording</a></noscript>
+      </figure>
+
+      <figure class="demo" id="fine-tuning" data-film="tune">
+        <div class="media">
+          <video width="720" height="900" poster="assets/native/tune-card.webp" aria-labelledby="tune-name" aria-describedby="tune-description" muted loop playsinline preload="none">
+            <source src="assets/native/tune-card.webm" type='video/webm; codecs="vp9"'>
+            <source src="assets/native/tune-card.mp4" type="video/mp4">
+          </video>
+          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+        </div>
+        <figcaption>
+          <h2 id="tune-name">Fine-tuning</h2>
+          <p id="tune-description">Validate a training dataset and see how LoRA rank changes the number of trainable parameters.</p>
+        </figcaption>
+        <noscript><a href="assets/native/tune.mp4">Open the recording</a></noscript>
+      </figure>
+    </section>
+  </main>
+
+</body>
+</html>
