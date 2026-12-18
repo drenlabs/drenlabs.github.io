@@ -56,7 +56,7 @@ for (const lens of document.querySelectorAll(".media > .glass-lens")) {
     if (!grip || grip.active) return;
     clearTimeout(holdTimer);
     grip.active = true;
-    if (!poster && video.readyState < 2 && video.poster) {
+    if (video.readyState < 2 && video.poster && poster?.src !== video.poster) {
       poster = new Image();
       poster.src = video.poster;
     }

@@ -111,10 +111,37 @@ function attachFrameSurface(card) {
   video.addEventListener("playing", () => { paint(); schedule(); });
   video.addEventListener("pause", stop);
   video.addEventListener("ended", stop);
+  return canvas;
+}
+
+// Video sources are selected at load time. Re-select on a layout change,
+// keeping the visitor's place and any manual pause.
+function watchLayout(card, surface) {
+  const video = card.video;
+  const wideSource = video.querySelector("source[media]");
+  if (!wideSource) return;
+  const wide = matchMedia(wideSource.media);
+  const portraitPoster = video.poster;
+  function updatePoster() {
+    video.poster = wide.matches ? video.dataset.widePoster : portraitPoster;
+    if (surface) surface.style.backgroundImage = 'url("' + video.poster + '")';
+  }
+  updatePoster();
+  wide.addEventListener("change", () => {
+    if (card.failed) return;
+    const time = video.currentTime;
+    pauseCard(card);
+    updatePoster();
+    if (surface) surface.getContext("2d").clearRect(0, 0, surface.width, surface.height);
+    video.load();
+    if (time > 0) video.currentTime = time;
+    updateCard(card);
+  });
 }
 
 for (const card of cards) {
-  attachFrameSurface(card);
+  const surface = attachFrameSurface(card);
+  watchLayout(card, surface);
   card.video.tabIndex = 0;
   card.video.setAttribute("role", "button");
   card.video.removeAttribute("aria-labelledby");
@@ -134,7 +161,7 @@ for (const card of cards) {
     }
   });
   for (const type of ["play", "pause", "ended"]) card.video.addEventListener(type, () => syncCard(card));
-  const fallback = card.video.querySelector('source[type="video/mp4"]');
+  const fallback = card.video.querySelector('source[type="video/mp4"]:not([media])');
   const failed = () => {
     if (card.failed) return;
     card.failed = true;

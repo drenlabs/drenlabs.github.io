@@ -20,7 +20,6 @@
   --glass-rim: linear-gradient(132deg, #f3d6ffb5, #dca1ff84 22%, #aa8aff78 68%, #e8c8ff96);
   --muted: #ded2f4;
   --gutter: clamp(22px, 5vw, 90px);
-  --gap: clamp(15px, 1.65vw, 27px);
   font-family: "Bricolage Grotesque", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -33,11 +32,15 @@ body {
 }
 main {
   position: relative;
-  width: min(calc(100% - 2 * var(--gutter)), clamp(410px, 57svh, 570px));
+  width: min(calc(100% - 2 * var(--gutter)), clamp(720px, 105svh, 1080px));
   margin: auto;
-  padding: clamp(30px, 5.2svh, 72px) 0 clamp(35px, 6svh, 80px);
+  padding: clamp(24px, 4.2svh, 60px) 0 clamp(35px, 6svh, 80px);
 }
-.intro { container-type: inline-size; margin-bottom: clamp(19px, 2.8svh, 35px); }
+.intro {
+  container-type: inline-size;
+  max-width: clamp(360px, 52svh, 510px);
+  margin: 0 auto clamp(18px, 2.6svh, 32px);
+}
 h1 {
   display: flex;
   align-items: center;
@@ -66,7 +69,7 @@ h1 {
 .wordmark { display: inline-flex; align-items: center; font: 600 1em/.95 "Dren Display", sans-serif; letter-spacing: -.045em; }
 .wordmark img { width: 1.15em; height: 1.15em; margin-left: -.1em; margin-right: -.018em; }
 .wordmark span { padding: 0 .04em .04em 0; }
-.gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(26px, 4.6svh, 52px); }
 .demo {
   --pad: clamp(6px, .55vw, 9px);
   --corner: 20px;
@@ -113,7 +116,7 @@ h1 {
 .media {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: calc(var(--corner) - var(--pad));
   background: #0c0433;
@@ -165,10 +168,10 @@ h1 {
   pointer-events: none;
 }
 :focus-visible { outline: 2px solid #ffc6eb; outline-offset: 3px; }
-figcaption { padding: clamp(15px, 1.4vw, 22px) clamp(8px, 1.08vw, 20px) clamp(13px, 1.3vw, 20px); }
+figcaption { padding: clamp(16px, 2.3svh, 24px) clamp(12px, 1.45vw, 24px); }
 h2 { margin: 0; font-size: clamp(23px, 2.1vw, 33px); font-weight: 610; line-height: 1.05; letter-spacing: -.051em; }
 figcaption p {
-  max-width: 48ch;
+  max-width: 78ch;
   margin: 7px 0 0;
   color: var(--muted);
   font-size: clamp(14px, 1.12vw, 16px);
@@ -179,10 +182,12 @@ figcaption p {
 .media-failure { position: absolute; inset: auto 0 0; padding: 12px; background: #25172c; color: var(--ink); }
 .media-failure a, noscript a { color: inherit; }
 
-@media (max-width: 680px) {
-  :root { --gutter: clamp(16px, 5vw, 24px); --gap: 13px; }
+@media (width < 680px) {
+  :root { --gutter: clamp(16px, 5vw, 24px); }
   main { width: min(calc(100% - 2 * var(--gutter)), 490px); padding: clamp(28px, 6svh, 53px) 0 32px; }
-  .intro { margin-bottom: 17px; }
+  .intro { max-width: 100%; margin-bottom: 17px; }
+  .gallery { gap: 20px; }
+  .media { aspect-ratio: 4 / 5; }
   figcaption { padding: 14px 8px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
