@@ -231,6 +231,32 @@ figcaption p {
   line-height: 1.4;
   letter-spacing: -.015em;
 }
+.research {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px clamp(28px, 5vw, 88px);
+  max-width: 1220px;
+  margin: clamp(12px, 3svh, 42px) auto 0;
+  padding: 0 var(--gutter) clamp(44px, 8svh, 100px);
+  text-shadow: 0 1px 8px #16052c;
+}
+.research h2 {
+  font-size: clamp(28px, 3.1vw, 48px);
+  letter-spacing: -.055em;
+  color: #ffdcf5;
+}
+.research p {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 22px);
+  line-height: 1.43;
+  letter-spacing: -.02em;
+  color: #e8ddfa;
+  text-wrap: pretty;
+}
+.research strong { font-weight: 550; color: #ffceef; }
+@media (width < 920px) {
+  .research { grid-template-columns: 1fr; max-width: 640px; }
+}
 .media-failure { position: absolute; inset: auto 0 0; padding: 12px; background: #25172c; color: var(--ink); }
 .media-failure a, noscript a { color: inherit; }
 
