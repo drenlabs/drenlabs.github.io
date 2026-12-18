@@ -87,10 +87,8 @@ h1 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.welcome p { text-shadow: 0 1px 6px #1a0628, 0 0 14px #20083c; margin: .42em 0 0; font-size: clamp(19px, 2.6svh, 27px); line-height: 1.2; letter-spacing: -.03em; }
 @media (prefers-reduced-motion: no-preference) {
   .welcome h2 { animation: type-light 24s ease-in-out alternate infinite, develop .78s cubic-bezier(.16,1,.24,1) both; }
-  .welcome p { animation: develop .74s .11s cubic-bezier(.16,1,.24,1) both; }
   @keyframes develop {
     from { opacity: 0; filter: blur(7px); transform: translateY(8px); }
     to { opacity: 1; filter: blur(0); transform: none; }
@@ -346,7 +344,6 @@ figcaption p {
   :root { --gutter: clamp(16px, 5vw, 24px); }
   .intro { max-width: min(47vw, 190px); }
   .welcome h2 { font-size: clamp(42px, 11.9vw, 58px); }
-  .welcome p { font-size: clamp(16px, 4.7vw, 21px); line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) {
   .labs, .demo::after { animation: none; }
