@@ -85,7 +85,7 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
   <link rel="stylesheet" href="assets/liquid-field.css?v=46692608">
-  <link rel="stylesheet" href="assets/native-gallery.css?v=282580d7">
+  <link rel="stylesheet" href="assets/native-gallery.css?v=cd76e608">
   <link rel="stylesheet" href="assets/explore.css?v=15aabb65">
   <script defer src="assets/tensor-data.js?v=5da4870c"></script>
   <script defer src="assets/explore.js?v=771ecc48"></script>
@@ -108,6 +108,32 @@
     <div class="welcome">
       <h2>Meet DREN</h2>
       <p>Exploring the nature of learning.</p>
+      <div class="intro-links">
+        <button class="download" type="button" popovertarget="download-info" aria-haspopup="dialog" aria-describedby="download-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15v3.5A2.5 2.5 0 0 0 6 21h12a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
+          Download DREN
+        </button>
+        <button class="about" type="button" popovertarget="about-info" aria-haspopup="dialog">
+          What is DREN?
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="download-info" class="intro-panel" popover role="dialog" aria-labelledby="download-title" aria-describedby="download-copy">
+      <h2 id="download-title">Downloads aren’t available yet</h2>
+      <p id="download-copy">You can explore all four demos in your browser without installing DREN.</p>
+      <button type="button" popovertarget="download-info" popovertargetaction="hide" aria-label="Close" autofocus>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+    </div>
+
+    <div id="about-info" class="intro-panel" popover role="dialog" aria-labelledby="about-title" aria-describedby="about-copy">
+      <h2 id="about-title">What is DREN?</h2>
+      <p id="about-copy">DREN is a desktop app for studying how large language models work. You can inspect a model’s layers, estimate its memory needs and fine-tune it with your own examples.</p>
+      <button type="button" popovertarget="about-info" popovertargetaction="hide" aria-label="Close" autofocus>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
     </div>
 
     <section class="gallery" aria-label="DREN desktop demonstrations">
