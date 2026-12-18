@@ -14,8 +14,8 @@
 :root {
   color-scheme: dark;
   --ink: #fff0fc;
-  --glass-start: #7004d5;
-  --glass-middle: #2808c0;
+  --glass-start: #9620d8;
+  --glass-middle: #4216b6;
   --glass-end: #090426;
   --glass-rim: linear-gradient(132deg, #f3d6ffb5, #dca1ff84 22%, #aa8aff78 68%, #e8c8ff96);
   --muted: #ded2f4;
@@ -34,12 +34,12 @@ main {
   position: relative;
   width: min(calc(100% - 2 * var(--gutter)), clamp(720px, 105svh, 1080px));
   margin: auto;
-  padding: clamp(24px, 4.2svh, 60px) 0 clamp(35px, 6svh, 80px);
+  padding: clamp(20px, 3.4svh, 46px) 0 clamp(35px, 6svh, 80px);
 }
 .intro {
   container-type: inline-size;
-  max-width: clamp(360px, 52svh, 510px);
-  margin: 0 auto clamp(18px, 2.6svh, 32px);
+  max-width: clamp(185px, 24svh, 255px);
+  margin: 0 auto clamp(12px, 1.8svh, 22px);
 }
 h1 {
   display: flex;
@@ -50,7 +50,7 @@ h1 {
   font-size: 20cqi;
   line-height: 1;
   white-space: nowrap;
-  background: radial-gradient(ellipse 25% 50% at 75% 50%, #18074891 40%, transparent);
+  text-shadow: 0 3px 16px #17063459;
 }
 .labs {
   color: #ffe8f6;
@@ -63,12 +63,38 @@ h1 {
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: type-light 13s ease-in-out infinite alternate;
+  animation: type-light 30s ease-in-out infinite alternate;
 }
 @keyframes type-light { from { background-position: 2% 50%; } to { background-position: 98% 50%; } }
 .wordmark { display: inline-flex; align-items: center; font: 600 1em/.95 "Dren Display", sans-serif; letter-spacing: -.045em; }
 .wordmark img { width: 1.15em; height: 1.15em; margin-left: -.1em; margin-right: -.018em; }
 .wordmark span { padding: 0 .04em .04em 0; }
+.welcome {
+  text-align: center;
+  text-wrap: balance;
+  margin: 0 auto clamp(24px, 3.8svh, 44px);
+  color: #f6eaff;
+}
+.welcome h2 {
+  font-size: clamp(54px, 8.8svh, 94px);
+  font-weight: 660;
+  letter-spacing: -.072em;
+  line-height: 1.04;
+  padding-right: .055em;
+  background: linear-gradient(109deg, #fff4fc 12%, #ff9cde 24%, #fffaff 31%, #ffd4f4 38%, #c6aaff 49%, #fff5ff 60%, #ff9ee1 70%, #fef5ff 82%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.welcome p { text-shadow: 0 1px 6px #1a0628, 0 0 14px #20083c; margin: .42em 0 0; font-size: clamp(19px, 2.6svh, 27px); line-height: 1.2; letter-spacing: -.03em; }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome h2 { animation: type-light 24s ease-in-out alternate infinite, develop .78s cubic-bezier(.16,1,.24,1) both; }
+  .welcome p { animation: develop .74s .11s cubic-bezier(.16,1,.24,1) both; }
+  @keyframes develop {
+    from { opacity: 0; filter: blur(7px); transform: translateY(8px); }
+    to { opacity: 1; filter: blur(0); transform: none; }
+  }
+}
 .gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(26px, 4.6svh, 52px); }
 .demo {
   --pad: clamp(6px, .55vw, 9px);
@@ -105,10 +131,10 @@ h1 {
   border-radius: calc(var(--corner) - 2.4px);
   background: radial-gradient(ellipse 55% 68% at 50% 35%, #e37df42e, #9372ff12 55%, transparent);
   background-size: 200% 100%;
-  animation: panel-reflection 11s ease-in-out alternate infinite;
+  animation: panel-reflection 31s ease-in-out alternate infinite;
   pointer-events: none;
 }
-.demo:nth-child(even)::after { animation-duration: 16s; animation-delay: -7s; }
+.demo:nth-child(even)::after { animation-duration: 38s; animation-delay: -7s; }
 @keyframes panel-reflection {
   from { background-position: 100% 50%; }
   to { background-position: 0% 50%; }
@@ -184,8 +210,10 @@ figcaption p {
 
 @media (width < 680px) {
   :root { --gutter: clamp(16px, 5vw, 24px); }
-  main { width: min(calc(100% - 2 * var(--gutter)), 490px); padding: clamp(28px, 6svh, 53px) 0 32px; }
-  .intro { max-width: 100%; margin-bottom: 17px; }
+  main { width: min(calc(100% - 2 * var(--gutter)), 490px); padding-bottom: 32px; }
+  .intro { max-width: min(47vw, 190px); }
+  .welcome h2 { font-size: clamp(42px, 11.9vw, 58px); }
+  .welcome p { font-size: clamp(16px, 4.7vw, 21px); line-height: 1.25; }
   .gallery { gap: 20px; }
   .media { aspect-ratio: 4 / 5; }
   figcaption { padding: 14px 8px 12px; }
@@ -195,6 +223,6 @@ figcaption p {
   .glass-lens { transition: none; }
 }
 @media (forced-colors: active) {
-  .labs { -webkit-text-fill-color: CanvasText; }
+  .labs, .welcome h2 { -webkit-text-fill-color: CanvasText; }
   .demo, .media, .glass-lens { border: 1px solid CanvasText; }
 }

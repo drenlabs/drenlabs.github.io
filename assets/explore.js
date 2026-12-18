@@ -109,7 +109,7 @@ const createDrenDemo = (() => {
       ]]
     ];
     const stats = [['Parameters','4.02B'],['Storage','2.47 GiB'],['Layers','36'],['Max context','262,144']];
-    app.innerHTML = `${title('Qwen3-4B · local')}
+    app.innerHTML = `${title('Qwen3-4B')}
       <div class="app-panel app-stats">${stats.map(([label, value]) => `<div>${label}<b>${value}</b></div>`).join('')}</div>
       <div class="inspector-layout">
         <div class="app-panel workspace"><strong>Model insights</strong>
@@ -126,6 +126,17 @@ const createDrenDemo = (() => {
     });
   }
 
+  // Carry over values from the paused recording until the visitor makes
+  // their own edits. Re-entering a demo then restores their work.
+  function onTakeover(app, fps, sync) {
+    function follow(event) { sync(Math.floor(event.detail * fps)); }
+    app.addEventListener('demoenter', follow);
+    const keep = () => app.removeEventListener('demoenter', follow);
+    app.addEventListener('input', keep, {once:true});
+    app.addEventListener('pointerdown', keep, {once:true});
+    app.addEventListener('keydown', keep, {once:true});
+  }
+
   function memory(app) {
     const weights = 2653133894;
     const bytesPerElement = {F16:2, Q8_0:1.0625, Q4_0:.5625};
@@ -135,8 +146,6 @@ const createDrenDemo = (() => {
         <label>Context tokens<input type="number" value="4096" min="256" max="262144" inputmode="numeric"></label>
         <label>KV-cache type<select>${options(Object.keys(bytesPerElement))}</select></label>
       </div>
-      <input class="context-slider" type="range" aria-label="Context length" min="1" max="1024" step="1" value="16">
-      <div class="range-ends"><span>256</span><span>262,144</span></div>
       <div class="app-estimates" aria-live="polite">
         <div class="memory-bar" aria-hidden="true"><i></i></div>
         <div>Weight proxy<b>${size(weights)}</b></div>
@@ -146,7 +155,6 @@ const createDrenDemo = (() => {
       <small>Qwen3-4B estimates exclude working buffers and runtime overhead.</small>
     </div>`;
     const tokens = app.querySelector('input[type=number]');
-    const range = app.querySelector('input[type=range]');
     const format = app.querySelector('select');
     let length = 4096;
     function calculate() {
@@ -155,13 +163,13 @@ const createDrenDemo = (() => {
       app.querySelector('.kv').textContent = size(kv);
       app.querySelector('.combined').textContent = size(kv + weights);
       app.querySelector('.memory-bar i').style.width = (100 * weights / (kv + weights)) + '%';
-      range.value = Math.round(length / 256);
-      range.setAttribute('aria-valuetext', number(length) + ' tokens');
-      range.style.setProperty('--fill', 100 * (length - 256) / (262144 - 256) + '%');
     }
-    range.addEventListener('input', () => {
-      length = range.valueAsNumber * 256;
+    // Match the native spin box and popup at their recorded frame numbers.
+    onTakeover(app, 50, frame => {
+      const edits = [[0, 4096], [69, 327], [72, 3276], [76, 32768], [410, 409], [415, 4096]];
+      length = edits.filter(([start]) => frame >= start).pop()[1];
       tokens.value = length;
+      format.value = frame >= 207 && frame < 343 ? 'Q8_0' : 'F16';
       calculate();
     });
     tokens.addEventListener('input', () => {
@@ -214,10 +222,10 @@ const createDrenDemo = (() => {
     function choose(i) {
       selected = i;
       if (!matches.length) {
-        detail.textContent = 'No matching tensors. Try another name or data type.';
+        detail.textContent = 'No matching tensors';
       } else {
         const [name, dtype, shape, bytes, logical] = matches[i];
-        detail.innerHTML = `<b>${name}</b><span>${dtype} · ${size(bytes)} · ${logical ? 'Logical shape ' + dims(logical) : dims(shape) + ' stored'}</span>`;
+        detail.innerHTML = `<b>${name}</b><span>${logical ? 'Logical shape ' + dims(logical) : dims(shape)} in ${dtype} (${size(bytes)})</span>`;
         if (i * height < list.scrollTop) list.scrollTop = i * height;
         if ((i+1)*height > list.scrollTop + list.clientHeight) list.scrollTop = (i+1)*height - list.clientHeight;
       }
@@ -232,11 +240,16 @@ const createDrenDemo = (() => {
       const query = search.value.toLowerCase().trim();
       matches = drenTensors.filter(([name,dtype]) =>
         (!type.value || type.value === dtype) && name.toLowerCase().includes(query));
-      app.querySelector('.matches').textContent = `${number(matches.length)} / ${number(drenTensors.length)} tensors`;
+      app.querySelector('.matches').textContent = `${matches.length === drenTensors.length ? '' : number(matches.length) + ' of '}${number(drenTensors.length)} tensors`;
       list.scrollTop = 0;
       layout();
       choose(0);
     }
+    onTakeover(app, 30, frame => {
+      const typed = [46, 56, 65, 69, 74, 78].filter(start => frame >= start).length;
+      search.value = frame >= 256 ? '' : 'q_proj'.slice(0, typed);
+      filter();
+    });
     search.addEventListener('input', filter);
     type.addEventListener('change', filter);
     list.addEventListener('scroll', draw, {passive:true});
@@ -301,7 +314,7 @@ const createDrenDemo = (() => {
       const samples = text.value.trim().split(/\n\s*\n/).filter(Boolean);
       const chars = samples.reduce((n,s) => n + [...s].length, 0);
       status.textContent = samples.length
-        ? `Valid · ${samples.length} document${samples.length === 1 ? '' : 's'} · ${number(chars)} characters`
+        ? `${number(chars)} character${chars === 1 ? '' : 's'} across ${samples.length} document${samples.length === 1 ? '' : 's'}`
         : 'Enter at least one document.';
     }
     function reset() {
@@ -321,12 +334,16 @@ const createDrenDemo = (() => {
       // The two low-rank matrices add rank × (input + output) weights per target.
       const perRank = checks.reduce((n,box,i) => n + (box.checked ? factors[i] : 0),0);
       const count = perRank * Number(rank.value) * (hi - lo + 1);
-      out.innerHTML = count ? `<b>${number(count)}</b> adapter parameters · ${(100 * count / 4022468096).toFixed(3)}%` : 'Select at least one target module.';
+      out.innerHTML = count ? `<b>${number(count)}</b> adapter parameters (${(100 * count / 4022468096).toFixed(3)}%)` : 'Select at least one target module.';
     }
     app.querySelector('.settings').addEventListener('input', estimate);
     glassSelector(app.querySelector('.tune-switch'), ['Training data','Adapter settings'], i => {
       app.dataset.tab = i ? 'settings' : 'data';
     }, 1);
+    onTakeover(app, 30, frame => {
+      rank.value = frame >= 187 && frame < 280 ? '32' : '16';
+      estimate();
+    });
     reset();
     estimate();
   }

@@ -68,7 +68,7 @@
   color:inherit;
   font:inherit;
 }
-.dren-app :is(button, select, input[type=range], input[type=checkbox]) { cursor: pointer; }
+.dren-app :is(button, select, input[type=checkbox]) { cursor: pointer; }
 .dren-app :is(input[type=number],input[type=search],select,textarea) {
   padding: .42em .66em;
   background: linear-gradient(116deg,#170746,var(--input) 68%);
@@ -182,26 +182,6 @@
 .planner { flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:2.5cqi 3.25cqi; font-size:1.13em; }
 .app-fields { display:grid; grid-template-columns:1fr 30%; gap:var(--p); }
 .app-fields label, .blocks label { display:grid; gap:.37em; }
-.dren-app .context-slider {
-  width:100%;
-  height:1.5em;
-  appearance:none;
-  background:transparent;
-  accent-color:#ffd3fa;
-  touch-action:pan-y;
-}
-.context-slider::-webkit-slider-runnable-track {
-  background:linear-gradient(to right,#ff9de4 var(--fill),#0d043484 var(--fill));
-  height:.38em;
-  border-radius:.4em;
-  box-shadow:0 0 0 1px #dab2ff75;
-}
-.context-slider::-webkit-slider-thumb {
-  appearance:none; border-radius:50%; width:1.23em; height:1.23em; margin-top:-.43em;
-  background:linear-gradient(140deg,#fff4ff,#ff89ee 49%,#8a56fd); border:1px solid #ffe2ff;
-  box-shadow:0 0 0 .25em #f8c2ff36,0 1px 6px #0f013aa9;
-}
-.range-ends { display:flex; justify-content:space-between; font-size:.78em; color:var(--muted); margin-top:-1.4em; }
 .memory-bar { display:flex; border-radius:1em; background:#bbadff; height:.65em; overflow:hidden; margin-bottom:.62em; }
 .memory-bar i { background:linear-gradient(90deg,#ff8ddf,#fdb9f9); transition:width .13s ease-out; }
 .app-estimates > div:not(.memory-bar) { display:flex; align-items:center; justify-content:space-between; padding:.22em 0; }
@@ -290,7 +270,6 @@
   .app-details dt { letter-spacing:-.028em; }
   .planner { font-size:1.02em; padding:4.5cqi; }
   .app-fields { grid-template-columns:minmax(0,1fr) 40%; font-size:.96em; }
-  .range-ends { margin-top:-1.7em; }
   .app-estimates div:last-child { font-size:1em; }
   .app-estimates .combined { font-size:1.12em; }
   .planner small { font-size:.86em; }

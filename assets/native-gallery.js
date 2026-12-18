@@ -186,6 +186,7 @@ function installDemo(card) {
     card.exploring = true;
     pauseCard(card);
     video.tabIndex = -1;
+    app.dispatchEvent(new CustomEvent('demoenter', {detail:video.currentTime}));
     app.inert = false;
     container.dataset.interactive = '';
     label();
