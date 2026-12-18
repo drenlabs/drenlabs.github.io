@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#16066b">
   <title>DREN Labs | LLM Research on Your Desktop</title>
-  <meta name="description" content="Exploring the nature of learning. Inspect tensors, estimate memory use and try LoRA settings in DREN’s interactive demos.">
+  <meta name="description" content="DREN is a desktop LLM research tool. Inspect tensors, estimate memory use and try LoRA settings in four interactive demos.">
   <link rel="canonical" href="https://drenlabs.github.io/">
   <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DREN Labs">
   <meta property="og:title" content="DREN Labs | LLM Research on Your Desktop">
-  <meta property="og:description" content="Exploring the nature of learning. Try four interactive DREN demos.">
+  <meta property="og:description" content="Explore DREN, a desktop LLM research tool, in four interactive demos.">
   <meta property="og:url" content="https://drenlabs.github.io/">
   <meta property="og:image" content="https://drenlabs.github.io/assets/native/workspaces.webp">
   <meta property="og:image:alt" content="DREN desktop workspace selector and Model insights">
@@ -85,7 +85,7 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
   <link rel="stylesheet" href="assets/liquid-field.css?v=46692608">
-  <link rel="stylesheet" href="assets/native-gallery.css?v=cd76e608">
+  <link rel="stylesheet" href="assets/native-gallery.css?v=2235519c">
   <link rel="stylesheet" href="assets/explore.css?v=15aabb65">
   <script defer src="assets/tensor-data.js?v=5da4870c"></script>
   <script defer src="assets/explore.js?v=771ecc48"></script>
@@ -107,16 +107,16 @@
 
     <div class="welcome">
       <h2>Meet DREN</h2>
-      <p>Exploring the nature of learning.</p>
+      <p>LLM Research Tool</p>
       <div class="intro-links">
         <button class="download" type="button" popovertarget="download-info" aria-haspopup="dialog" aria-describedby="download-title">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15v3.5A2.5 2.5 0 0 0 6 21h12a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
           Download DREN
         </button>
-        <button class="about" type="button" popovertarget="about-info" aria-haspopup="dialog">
-          What is DREN?
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
-        </button>
+        <a class="more" href="#demos">
+          More Below
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+        </a>
       </div>
     </div>
 
@@ -128,15 +128,7 @@
       </button>
     </div>
 
-    <div id="about-info" class="intro-panel" popover role="dialog" aria-labelledby="about-title" aria-describedby="about-copy">
-      <h2 id="about-title">What is DREN?</h2>
-      <p id="about-copy">DREN is a desktop app for studying how large language models work. You can inspect a model’s layers, estimate its memory needs and fine-tune it with your own examples.</p>
-      <button type="button" popovertarget="about-info" popovertargetaction="hide" aria-label="Close" autofocus>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
-      </button>
-    </div>
-
-    <section class="gallery" aria-label="DREN desktop demonstrations">
+    <section class="gallery" id="demos" tabindex="-1" aria-label="DREN desktop demonstrations">
       <figure class="demo" id="workspaces" data-film="workspaces">
         <div class="media">
           <video width="720" height="900" poster="assets/native/workspaces-card.webp?v=4fcc4173" aria-labelledby="workspaces-name" aria-describedby="workspaces-description" muted loop playsinline preload="none">
