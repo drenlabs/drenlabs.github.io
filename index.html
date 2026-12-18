@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#16066b">
   <title>DREN Labs | Local AI Model Inspection and LoRA Fine-Tuning</title>
-  <meta name="description" content="DREN is a desktop app for inspecting and fine-tuning local AI models. Explore Qwen3-4B tensors, estimate memory use and try LoRA settings in your browser.">
+  <meta name="description" content="DREN is a desktop app for inspecting and fine-tuning local AI models. Compare Qwen3-4B answers before and after a LoRA weight edit, inspect tensors and estimate memory use.">
   <link rel="canonical" href="https://drenlabs.github.io/">
   <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DREN Labs">
   <meta property="og:title" content="DREN Labs | Local AI Model Inspection and LoRA Fine-Tuning">
-  <meta property="og:description" content="Explore a local model, search its tensors, estimate memory use and try LoRA settings in four interactive DREN demos.">
+  <meta property="og:description" content="Replay a LoRA weight edit and see the first token change. Explore Qwen3-4B tensors, estimate memory use and try fine-tuning settings.">
   <meta property="og:url" content="https://drenlabs.github.io/">
   <meta property="og:image" content="https://drenlabs.github.io/assets/native/workspaces.webp">
   <meta property="og:image:alt" content="DREN desktop workspace selector and Model insights">
@@ -87,10 +87,13 @@
   <link rel="stylesheet" href="assets/liquid-field.css">
   <link rel="stylesheet" href="assets/native-gallery.css?v=61843c28">
   <link rel="stylesheet" href="assets/explore.css?v=6053d711">
+  <link rel="stylesheet" href="assets/first-token.css?v=7529e092">
+  <script defer src="assets/recording.js?v=5bff588a"></script>
+  <script defer src="assets/first-token.js?v=d55ed85d"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c"></script>
   <script defer src="assets/explore.js?v=ae9290ef"></script>
   <script defer src="assets/height-field.js"></script>
-  <script defer src="assets/native-gallery.js?v=8e860fbb"></script>
+  <script defer src="assets/native-gallery.js?v=461ae2e9"></script>
   <script defer src="assets/glass-controls.js?v=c637a9c2"></script>
 </head>
 <body>
@@ -107,7 +110,75 @@
       </h1>
     </div>
 
-    <section class="gallery" aria-label="DREN desktop demonstrations">
+    <div class="welcome">
+      <h2>Meet DREN.</h2>
+      <p>What happens between your question and the first token?</p>
+    </div>
+
+    <section class="gallery" aria-label="DREN demonstrations">
+      <figure class="demo" id="first-token" aria-labelledby="comparison-title" hidden>
+        <div class="experiment">
+          <div class="exchange">
+            <div class="question">
+              <div class="model-name"><img width="28" height="28" src="assets/dren-mark.svg" alt="">Qwen3-4B</div>
+              <p id="recorded-prompt"></p>
+            </div>
+            <div class="reply" id="recorded-answer"></div>
+          </div>
+          <div class="chart-header">
+            <h3>First-token probability</h3>
+            <div class="legend"></div>
+          </div>
+          <div class="sweep">
+            <div class="plot" aria-hidden="true">
+              <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <span class="probe"></span>
+              <i class="bead base"></i>
+              <i class="bead tuned"></i>
+              <i class="bead third"></i>
+            </div>
+            <div class="track" aria-hidden="true"><div class="grip"></div></div>
+            <input type="range" id="strength" min="0" max="100" step="5" value="0" aria-label="LoRA strength" aria-describedby="how-to-replay">
+          </div>
+          <div class="positions">
+            <button type="button" data-end="0">Base model</button>
+            <span>LoRA strength <b id="strength-readout"></b></span>
+            <button type="button" data-end="100">Fine-tuned</button>
+          </div>
+        </div>
+        <figcaption>
+          <h2 id="comparison-title">Inside a LoRA edit</h2>
+          <button type="button" id="inspect" aria-expanded="false" aria-controls="intervention">Inspect a weight</button>
+          <p id="how-to-replay">We taught Qwen3 that pink means ready. Drag the slider to replay 21 recorded runs.</p>
+          <div id="intervention" hidden>
+            <div class="weight-edit">
+              <h3>Weight Intervention Lab</h3>
+              <code id="weight-address"></code>
+              <div class="weight-actions">
+                <span id="coefficient"></span>
+                <button type="button" id="zero-weight">Zero weight</button>
+              </div>
+              <p id="effect" role="status"></p>
+              <button type="button" id="turning-point">Compare at 40% strength</button>
+            </div>
+            <div class="signals">
+              <h3>Super deep <span>Hidden states</span></h3>
+              <div class="layer-chart">
+                <div class="samples" aria-hidden="true"></div>
+                <input type="range" id="layer" min="0" max="36" step="1" value="36" aria-label="Hidden state">
+              </div>
+              <div class="reading"><span id="layer-name"></span><span id="rms"></span></div>
+            </div>
+            <details class="method">
+              <summary>How we measured this</summary>
+              <p id="recipe"></p>
+              <p>Each point is a separate run. DREN’s inspector reads the first token’s probabilities across the full vocabulary before sampling. The chart tracks three candidates. The answer uses the highest-probability token at each step.</p>
+              <p>For each strength we ran the same prompt again with one adapter weight set to zero. The bars show 37 hidden states for the last input token, from the embedding to final normalization. Height represents log(1 + 100 × RMS), where RMS is the root mean square of the state’s values. Only the final reading changes because the edit sits in the last block.</p>
+            </details>
+          </div>
+        </figcaption>
+      </figure>
+
       <figure class="demo" id="workspaces" data-film="workspaces">
         <div class="media">
           <video width="720" height="900" poster="assets/native/workspaces-card.webp" data-wide-poster="assets/native/workspaces.webp" aria-labelledby="workspaces-name" aria-describedby="workspaces-description" muted loop playsinline preload="none">
@@ -171,7 +242,7 @@
         </div>
         <figcaption>
           <h2 id="tune-name">LoRA fine-tuning</h2>
-          <p id="tune-description">Validate a sample dataset, then change the rank to see how many parameters DREN would train.</p>
+          <p id="tune-description">Validate sample text and change the rank to see how many parameters DREN would train. <a href="#first-token" class="jump-to-replay" hidden>Replay the LoRA edit</a></p>
         </figcaption>
         <noscript><a href="assets/native/tune.mp4">Open the recording</a></noscript>
       </figure>
