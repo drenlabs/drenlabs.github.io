@@ -149,6 +149,15 @@ h1 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+.welcome p {
+  margin: clamp(8px, 1.2svh, 14px) auto 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-weight: 440;
+  line-height: 1.35;
+  letter-spacing: -.018em;
+}
+.welcome p span { white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
   .welcome h2 { animation: type-light 24s ease-in-out alternate infinite, develop .78s cubic-bezier(.16,1,.24,1) both; }
   @keyframes develop {
@@ -403,6 +412,13 @@ figcaption p {
 .media-failure { position: absolute; inset: auto 0 0; padding: 12px; background: #25172c; color: var(--ink); }
 .media-failure a, noscript a { color: inherit; }
 
+@media (width >= 1000px) and (height <= 800px) {
+  main { padding-top: 13px; }
+  .intro { margin-bottom: 8px; }
+  .welcome { margin-bottom: 17px; }
+  .welcome p { margin-top: 5px; }
+  .intro-links { margin-top: 14px; }
+}
 @media (width < 680px) {
   :root { --gutter: clamp(16px, 5vw, 24px); }
   .intro { max-width: min(54vw, 207px); }
