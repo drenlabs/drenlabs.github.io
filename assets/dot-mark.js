@@ -21,21 +21,43 @@
 
   function build(step) {
     points.length = 0;
-    const point = (x, y, z, rim, power) => points.push({
-      x: x - 128, y: y - 128, z, rim, power, band: Math.round((y - 45) * 32 / 166)
-    });
+    // Keep the outline's arc length (u) and width (v) through the extrusion.
+    // This lets an entire row curl and unfold together, down to the bevel.
+    function point(x, y, z, rim, power, u, v, bar = false) {
+      const turn = bar ? 2.9 * u + 2.4 : 8.4 * (u - .5);
+      const twist = turn + 1.04 * (v - .5) + z / 88;
+      const radius = (bar ? 52 : 80) + 17 * (v - .5) + .8 * z;
+      const side = Math.abs(2 * u - 1);
+      const start = bar ? .43 + u * .19 : .22 * side + .055 * v;
+      const end = bar ? .82 + u * .18 : .53 + side * .25 + .055 * v;
+      points.push({
+        x: x - 128, y: y - 128, z, rim, power, band: Math.round((y - 45) * 32 / 166),
+        // Each stream has a 3D orbit and approaches the finished mark tangentially.
+        x0: Math.cos(twist) * radius, z0: Math.sin(twist) * radius,
+        y0: (u - .5) * (bar ? 88 : 150) + Math.sin(turn * 2) * 12 + (v - .5) * 26 + z * .45,
+        bend: (bar ? -1 : 1) * 39 * Math.sin(twist),
+        start, speed: 1 / (end - start)
+      });
+    }
+    function bladePoint(x, y, z, rim, power) {
+      const v = (y - 114) / 26;
+      point(x, y, z, rim, power, (x - 26) / (148 - 19 * v), v, true);
+    }
     // Rows wrap the bend, continuing down the extruded edges.
     const n = Math.round(439 / step), m = Math.round(28 / step);
     const outerRow = sample(sweep, n), innerRow = sample(inner, n);
     const side = sample(blade, Math.round(334 / step));
     for (let z = -14; z < 13; z += 3.5) {
       const power = z === -14 ? .83 : .33 + .24 * Math.cos(z / 5);
-      for (const row of [outerRow, innerRow, side])
-        for (const p of row) point(p.x, p.y, z, true, power);
+      for (let i = 0; i <= n; i++) {
+        point(outerRow[i].x, outerRow[i].y, z, true, power, i / n, 0);
+        point(innerRow[i].x, innerRow[i].y, z, true, power, i / n, 1);
+      }
+      for (const p of side) bladePoint(p.x, p.y, z, true, power);
       for (let j = 1; j < m; j++) {
         const t = j / m;
-        point(24 + t * 25, 45 + t * 29, z, true, power);
-        point(24 + t * 21, 211 - t * 28, z, true, power);
+        point(24 + t * 25, 45 + t * 29, z, true, power, 0, t);
+        point(24 + t * 21, 211 - t * 28, z, true, power, 1, t);
       }
     }
     for (let i = 0; i <= n; i++) {
@@ -43,7 +65,7 @@
       for (let j = 0; j <= m; j++) {
         const t = j / m;
         point(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y), 14, false,
-          i === 0 || i === n || j === 0 || j === m ? 1.17 : .86);
+          i === 0 || i === n || j === 0 || j === m ? 1.17 : .86, i / n, t);
       }
     }
     const height = Math.round(26 / step), width = Math.round(139 / step);
@@ -52,7 +74,7 @@
       for (let i = 0; i <= width; i++) {
         const x = 26 + (148 - 19 * j / height) * i / width;
         if (!ctx.isPointInPath(cuts, x, y))
-          point(x, y, 14, false, i === 0 || i === width || j === 0 || j === height ? 1.17 : .87);
+          bladePoint(x, y, 14, false, i === 0 || i === width || j === 0 || j === height ? 1.17 : .87);
       }
     }
   }
@@ -79,13 +101,16 @@
     }
   }
 
+  const smooth = x => x * x * (3 - 2 * x);
   let visible = false, frame = 0, previous = 0, time = 0;
+  let lastProgress = -1, lastScroll = -1;
   let targetX = 0, targetY = 0, dx = 0, dy = 0, spacing;
   function resize() {
     const w = canvas.clientWidth;
     const unit = Math.max(1, Math.min(172, Math.round(w * Math.max(2, devicePixelRatio) / 7)));
     canvas.width = unit * 7;
     canvas.height = unit * 6;
+    lastProgress = -1;
     spacing = w < 300 ? 3.3 : 2.35;
     build(spacing);
     if (visible) paint();
@@ -94,26 +119,40 @@
   function paint() {
     const {width, height} = canvas;
     const bounds = canvas.getBoundingClientRect();
-    const entry = reduced.matches ? 0 : clamp((bounds.top + bounds.height * .5 - innerHeight * .56) /
-      (innerHeight * .44 + bounds.height * .5));
-    const yaw = -.26 + .125 * Math.sin(time * .47) + dx * .24 - entry * entry * .94;
-    const pitch = -.16 + .08 * Math.sin(time * .71) + dy * .2 + entry * .23;
+    // Scrub the assembly in both directions. Hand off to idle tilt only
+    // once the silhouette is in place, without replaying on a deep link.
+    const center = bounds.top + bounds.height / 2;
+    const start = innerHeight + .34 * bounds.height;
+    // Small, stacked marks fit in the viewport sooner than large ones.
+    const end = Math.max(.57 * innerHeight, Math.min(.72 * innerHeight, .84 * innerHeight - bounds.height / 2));
+    const progress = reduced.matches ? 1 : clamp((start - center) / (start - end));
+    if (progress === lastProgress && progress <= .82) return;
+    lastProgress = progress;
+    const turn = 1 - smooth(progress);
+    const free = smooth(clamp((progress - .82) / .18));
+    const yaw = -.24 + free * (.12 * Math.sin(time * .47) + dx * .25) - turn * .75;
+    const pitch = -.15 + free * (.08 * Math.sin(time * .71) + dy * .2) + turn * .24;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const light = 102 * Math.sin(.64 * time + .38) + dx * 59;
-    const scale = width / 262;
+    const light = free * (102 * Math.sin(.64 * time + .38) + dx * 59) + (1 - free) * (135 - progress * 205);
+    const scale = width / (262 + 30 * turn);
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'lighter';
     for (const p of points) {
-      const x = cy * p.x + sy * p.z;
-      const depth = cy * p.z - sy * p.x;
-      const y = cp * p.y + sp * depth;
-      const z = cp * depth - sp * p.y;
+      const s = smooth(clamp((progress - p.start) * p.speed));
+      const arc = 4 * s * (1 - s);
+      const px = p.x0 + (p.x - p.x0) * s + arc * p.bend;
+      const py = p.y0 + (p.y - p.y0) * s;
+      const pz = p.z0 + (p.z - p.z0) * s + arc * 29;
+      const x = cy * px + sy * pz;
+      const depth = cy * pz - sy * px;
+      const y = cp * py + sp * depth;
+      const z = cp * depth - sp * py;
       const k = scale * 600 / (600 - z);
       const shine = (x + y * .48 - light) / 26;
       const gloss = 1 / (1 + shine * shine);
-      const brightness = p.power * (.69 + gloss * .45 + z / 430);
+      const brightness = p.power * (.52 + s * .17 + gloss * .45 + z / 420 + arc * .12);
       const index = Math.min(15, Math.round(brightness * (p.rim ? 8 : 15)));
-      const size = spacing * k * (p.rim ? 1.48 : 1.85 + gloss * .38);
+      const size = spacing * k * (p.rim ? 1.48 : 1.85 + gloss * .38) * (.79 + .21 * s);
       ctx.drawImage(dots, index * 32, p.band * 32, 32, 32,
         width / 2 + x * k - size / 2, height / 2 + y * k - size / 2, size, size);
     }
@@ -121,7 +160,9 @@
 
   function tick(now) {
     frame = requestAnimationFrame(tick);
-    if (now - previous < 1000 / 36) return;
+    // Follow scrolling every frame. Limit the quieter idle motion separately.
+    if (scrollY === lastScroll && now - previous < 1000 / 36) return;
+    lastScroll = scrollY;
     const elapsed = Math.min(80, now - previous) / 1000;
     previous = now;
     time += elapsed;

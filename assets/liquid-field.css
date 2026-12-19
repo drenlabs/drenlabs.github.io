@@ -1,22 +1,37 @@
-body { isolation: isolate; }
+html { background:#07050f; }
+body { isolation:isolate; }
 .liquid-field {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  overflow: hidden;
-  contain: strict;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 52% 74% at 51% -5%, #54228b73, transparent 88%),
-    linear-gradient(154deg, #22083f, #13082a 46%, #0b0526 75%, #090419);
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  overflow:hidden;
+  contain:strict;
+  pointer-events:none;
+  background:#06040e;
 }
-.liquid-field::after {
+.liquid-field::before, .liquid-field::after {
   content:"";
   position:absolute;
   inset:0;
-  background: radial-gradient(ellipse 40% 32% at 50% 16%, #17062c70 14%, #18093340 58%, transparent);
+}
+.liquid-field::before {
+  inset:-8%;
+  background:
+    radial-gradient(ellipse 38% 26% at 13% 25%,#ac226a40,transparent 82%),
+    radial-gradient(ellipse 36% 41% at 89% 19%,#562dee4a,transparent 83%),
+    radial-gradient(ellipse 52% 42% at 47% 66%,#4016924a,transparent 90%),
+    radial-gradient(ellipse 50% 33% at 28% 90%,#36125136,transparent);
 }
 .height-field { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.liquid-field::after {
+  background:
+    radial-gradient(ellipse 32% 34% at 50% 11%,#080410c4 1%,transparent 95%),
+    linear-gradient(to bottom, #06040d55, transparent 16%, transparent 62%, #06040e87);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .liquid-field::before { animation:field-light 23s ease-in-out infinite alternate; }
+  @keyframes field-light { from { transform:translate(-2%,-3%); } to { transform:translate(3%,4%) scale(1.07); } }
+}
 @media (width < 680px) {
-  .liquid-field::after { background: radial-gradient(ellipse 66% 27% at 50% 13%,#18063391 12%, #18063364 57%,transparent); }
+  .liquid-field::after { background:radial-gradient(ellipse 59% 32% at 50% 11%,#090413a8,transparent); }
 }

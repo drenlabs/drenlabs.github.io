@@ -10,13 +10,19 @@
   const shadeCount = 48;
   const paths = new Array(shadeCount);
   const shades = [];
-  // Deep violet across the plane, saturated purple on slopes, pale lilac at the crest.
-  const stops = [[96, 62, 166, .34], [142, 75, 219, .62], [194, 111, 255, .92], [249, 221, 255, 1]];
-  for (let i = 0; i < shadeCount; i++) {
-    const position = i / (shadeCount - 1) * (stops.length - 1);
-    const left = Math.min(stops.length - 2, Math.floor(position));
-    const rgba = stops[left].map((v, j) => v + (stops[left + 1][j] - v) * (position - left));
-    shades.push('rgba(' + rgba.join(',') + ')');
+  // A fine, low-contrast mesh in the valleys. Warm and cool slopes meet at the summit.
+  const palettes = [
+    [[93,66,155,.16], [128,78,244,.39], [180,132,255,.89], [249,228,255,1]],
+    [[103,55,148,.16], [181,72,222,.38], [255,125,211,.85], [255,225,250,1]]
+  ];
+  for (let tint = 0; tint <= 4; tint++) {
+    const stops = palettes[0].map((end,i) => end.map((v,k) => v + (palettes[1][i][k]-v)*tint/4));
+    for (let i = 0; i < shadeCount; i++) {
+      const pos = i / (shadeCount - 1) * (stops.length - 1);
+      const left = Math.min(stops.length - 2, Math.floor(pos));
+      const rgba = stops[left].map((v,j) => v + (stops[left + 1][j] - v) * (pos - left));
+      shades.push('rgba(' + rgba.join(',') + ')');
+    }
   }
 
   const points = [];
@@ -37,9 +43,10 @@
   }
 
   function dot(x, y, h, tone) {
-    const shade = Math.max(0, Math.min(shadeCount - 1, Math.round(tone * (shadeCount - 1))));
+    const tint = Math.max(0, Math.min(4, Math.round(4.3 - 5 * x / width + .55 * y / height)));
+    const shade = tint * shadeCount + Math.max(0, Math.min(shadeCount - 1, Math.round(tone * (shadeCount - 1))));
     const path = paths[shade] || (paths[shade] = new Path2D());
-    const radius = spacing * (.062 + .055 * h);
+    const radius = spacing * (.051 + .065 * h);
     path.moveTo(x + radius, y);
     path.arc(x, y, radius, 0, 2 * Math.PI);
   }
@@ -48,8 +55,8 @@
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(base, 0, 0, width, height);
     const wide = width >= 1100;
-    const peakX = pointer?.x ?? width * (wide ? .128 : .83);
-    const peakY = pointer?.y ?? height * (wide ? .47 : .115);
+    const peakX = pointer?.x ?? width * (wide ? .101 : .95);
+    const peakY = pointer?.y ?? height * (wide ? .19 : .135);
     // Invert the projection at h=1 so the summit lands directly under the pointer.
     const elevation = rise * (1 + .45 * grip);
     const originY = peakY + elevation;
@@ -107,7 +114,7 @@
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     baseCtx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
 
-    spacing = Math.max(9, Math.min(14, width / 100), Math.sqrt(width * height / 14500));
+    spacing = Math.max(8, Math.min(12, width / 124), Math.sqrt(width * height / 19500));
     rise = Math.max(88, Math.min(168, width * .128, height * .215));
     spreadX = rise * 1.12;
     spreadY = rise * .65;
@@ -127,10 +134,13 @@
         const x = (col * cos - row * sin) * spacing;
         const y = (col * sin + row * cos) * spacing * tilt;
         if (x < -3 || x > width + 3 || y < -3 || y > farEdge) continue;
-        const ridge = Math.sin(x / 183 + y / 149 + .65 * Math.sin(y / 203));
-        const cross = Math.cos(x / 133 - y / 184);
-        const floor = .15 + .095 * ridge + .05 * cross;
-        const tone = .025 + .62 * floor;
+        // Shape two broad shoulders around the open centre of the field.
+        const u = x / width, edge = Math.pow(Math.abs(2*u - 1), .72);
+        const ridge = height * (.19 + .103*Math.sin(8.7*u-.68) + .05*Math.cos(12*u)) + rise*.35;
+        const upper = Math.exp(-.5 * Math.pow((y-ridge) / Math.max(height*.084,rise*.53),2));
+        const lower = Math.exp(-.5 * Math.pow((y-height*(.8+.14*Math.sin(u*6.4))) / (rise*.8),2));
+        const floor = .04 + (.09+.55*edge)*upper + .43*lower + .045*Math.sin(y/96-x/119);
+        const tone = .014 + .56*floor + .15*upper*edge;
         points.push({x, y, floor, tone});
         dot(x, y - floor * rise, floor, tone);
       }

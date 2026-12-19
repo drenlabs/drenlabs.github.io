@@ -94,6 +94,30 @@ function mountInsights(stage, tour) {
   });
   const fieldBox = $('.mx-field');
   const ctx = $('canvas').getContext('2d');
+  // Keep the exact new raster separate from the brief dissolve on the tour.
+  const raster = ctx.canvas.cloneNode().getContext('2d');
+  let fading = 0;
+  const presenting = () => stage.classList.contains('playing');
+  function settleMap() {
+    cancelAnimationFrame(fading);
+    fading = 0;
+    ctx.drawImage(raster.canvas, 0, 0);
+  }
+  function presentMap() {
+    cancelAnimationFrame(fading);
+    const start = performance.now();
+    let previous = 0;
+    function dissolve(now) {
+      if (!presenting() || now - start >= 155) return settleMap();
+      const progress = 1 - (1 - Math.max(0, now - start) / 155) ** 2;
+      ctx.globalAlpha = (progress - previous) / (1 - previous);
+      ctx.drawImage(raster.canvas, 0, 0);
+      ctx.globalAlpha = 1;
+      previous = progress;
+      fading = requestAnimationFrame(dissolve);
+    }
+    fading = requestAnimationFrame(dissolve);
+  }
   const ramp = [[16,8,57],[64,25,160],[122,54,225],[204,64,221],[254,126,185],[255,242,226]];
   const colors = Array.from({length:256}, (_,i) => {
     const value = i / 255 * (ramp.length - 1);
@@ -103,13 +127,14 @@ function mountInsights(stage, tour) {
   });
   const valueText = v => metric === 2 ? (v * 100).toFixed(3) + '%' : v.toFixed(6);
   const currentData = () => typeof projectionData !== 'undefined' && projectionData[layer].projections[target];
+  const elevation = (n, gap = 0) => 'translateY(' + (131 + (17.5-n)*5.85 + gap) + 'px)';
   const reveal = index => {
     layer = (index + 36) % 36;
     label.setAttribute('aria-live', stage.matches(':focus-within') ? 'polite' : 'off');
     label.textContent = 'Layer ' + layer;
     sheets.forEach((sheet, i) => {
       const gap = Math.sign(layer - i) * 26;
-      sheet.style.transform = 'translateY(' + (131 + (17.5 - i) * 5.85 + gap) + 'px)';
+      sheet.style.transform = elevation(i, gap);
       sheet.style.opacity = i === layer ? 1 : .24 + .27 * (i / 35);
       sheet.lastElementChild.style.opacity = i === layer ? 1 : 0;
     });
@@ -149,16 +174,22 @@ function mountInsights(stage, tour) {
   });
   function drawMap(data) {
     const [min,max,samples] = data.maps[metric];
+    const blend = field && presenting();
     scales = [min,max];
     const bytes = atob(samples);
     field = new Uint16Array(bands*columns);
-    ctx.clearRect(0,0,1024,512);
     field.forEach((_,i) => {
       const n = bytes.charCodeAt(2*i) | bytes.charCodeAt(2*i+1)<<8;
       field[i] = n;
-      ctx.fillStyle = colors[Math.round(n * 255 / 65535)];
-      ctx.fillRect(i%columns*16,Math.floor(i/columns)*16,15,15);
+      raster.fillStyle = colors[Math.round(n * 255 / 65535)];
+      raster.fillRect(i%columns*16,Math.floor(i/columns)*16,15,15);
     });
+    if (blend) {
+      // The selected tile is always the exact color of the current readout.
+      const x = col*16, y = row*16;
+      ctx.drawImage(raster.canvas, x,y,16,16, x,y,16,16);
+      presentMap();
+    } else settleMap();
     $('.mx-key').innerHTML = valueText(min) + '<i></i>' + valueText(max);
     locate(row,col);
   }
@@ -218,8 +249,12 @@ function mountInsights(stage, tour) {
     if (mode===2) drawStorage(path);
     if (!data) return;
     $('.mx-norm b').textContent = projectionData[layer].norm.toFixed(5);
-    $('.mx-spark').innerHTML = projectionData.map((l,i) =>
-      '<i style="height:' + (8 + l.norm * 19) + '%" class="' + (layer===i?'current':'') + '"></i>').join('');
+    const spark = $('.mx-spark');
+    if (!spark.childElementCount) {
+      spark.innerHTML = projectionData.map(l => '<i style="height:' + (8+l.norm*19) + '%"></i>').join('');
+    }
+    spark.querySelector('.current')?.classList.remove('current');
+    spark.children[layer].classList.add('current');
     if (mode===0) drawMap(data);
     if (mode===1) drawHistogram(data);
   }
@@ -240,15 +275,80 @@ function mountInsights(stage, tour) {
   // Register takeover handlers before the data arrives, including on slow connections.
   const tabs = stage.querySelectorAll('.mx-view button');
   const metrics = stage.querySelectorAll('.mx-metrics button');
+  let frame = 0;
+  function endSweep() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    $('.demo-pointer').style.removeProperty('transition-property');
+    sheets[layer].style.transform = elevation(layer);
+    sheets[layer].style.removeProperty('transition-duration');
+  }
+  stage.addEventListener('tourstop', () => {
+    if (frame) endSweep();
+    if (fading) settleMap();
+  });
+  // Drive both cursor and probe from one curve. The shared CSS transition
+  // handles travel between controls, but would lag behind a continuous gesture.
+  function sweep(cursor, ms, move) {
+    const start = performance.now();
+    cursor.style.transitionProperty = 'opacity';
+    function tick(now) {
+      if (!presenting()) return endSweep();
+      const t = Math.max(0, Math.min(1, (now - start) / ms));
+      move(t*t*(3 - 2*t));
+      if (t < 1) frame = requestAnimationFrame(tick);
+      else endSweep();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  const stackY = n => .11 + (35.5-n)*.78/36;
+  const scan = (to, ms) => (point, cursor) => {
+    const from = layer;
+    sweep(cursor, ms, t => {
+      const n = from + (to-from)*t;
+      point(stack, stackY(n), .54 + Math.sin(Math.PI*t)*.08);
+      if (Math.round(n) !== layer) {
+        sheets[layer].style.removeProperty('transition-duration');
+        reveal(Math.round(n));
+      }
+      // The illuminated sheet follows the pointer continuously. Its neighbours
+      // ease back into the stack while the readout snaps to actual layers.
+      sheets[layer].style.transitionDuration = '0s';
+      sheets[layer].style.transform = elevation(n);
+    });
+  };
+  const approach = point => point(fieldBox, (row+.5)/bands, (col+.5)/columns);
+  const trace = (point, cursor) => {
+    // The brightest tile is measured independently for each map and metric.
+    const peak = field.indexOf(65535);
+    const x0 = col, y0 = row;
+    const dx = peak%columns - col, dy = Math.floor(peak/columns) - row;
+    sweep(cursor, 1180, t => {
+      const x = x0 + dx*t;
+      const y = Math.min(bands-1, y0 + dy*t + 2.5*Math.sin(Math.PI*t));
+      point(fieldBox, (y+.5)/bands, (x+.5)/columns);
+      if (row !== Math.round(y) || col !== Math.round(x)) locate(Math.round(y),Math.round(x));
+    });
+  };
+  const choose = (control, wait) => [
+    [wait, point => point(control)],
+    [850, (_, cursor) => {
+      cursor.animate([{scale:1},{scale:.79},{scale:1}],{duration:190,easing:'ease-out'});
+      control.click();
+    }]
+  ];
   const startTour = tour(stage, [
-    [2000, point=>point(stack,.38)], [860,()=>reveal(23)],
-    [1600, point=>point(choices[4])], [850,()=>choices[4].click()],
-    [1750, point=>point(metrics[1])], [850,()=>metrics[1].click()],
-    [1150, point=>point(fieldBox,.29,.62)], [810,()=>locate(9,39)],
-    [2100, point=>point(tabs[1])], [850,()=>tabs[1].click()],
-    [2900, point=>point(tabs[0])], [850,()=>tabs[0].click()],
-    [760, (_,cursor)=>{ cursor.classList.remove('travel'); metrics[0].click(); }],
-    [1570,()=>{ choices[0].click(); reveal(15); }]
+    [960, point=>point(stack,stackY(layer))], [870, scan(24,1480)],
+    [2160, approach], [930, trace],
+    ...choose(metrics[1], 2300),
+    [770, approach], [880, trace],
+    ...choose(choices[3], 2230),
+    ...choose(tabs[1], 1470),
+    ...choose(tabs[0], 2600),
+    ...choose(metrics[0], 850),
+    ...choose(choices[0], 710),
+    [930, point=>point(stack,stackY(layer))], [840, scan(15,1130)],
+    [1520, (_,cursor)=>cursor.classList.remove('travel')]
   ], false);
 
   // Fetch the large measurement table only when the section is approaching the viewport.
@@ -268,6 +368,6 @@ function mountInsights(stage, tour) {
   }
   const observer = new IntersectionObserver(entries => {
     if (entries.some(entry=>entry.isIntersecting)) { observer.disconnect(); load(); }
-  },{rootMargin:'880px'});
+  },{rootMargin:'350px'});
   observer.observe(stage);
 }

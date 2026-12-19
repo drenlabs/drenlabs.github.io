@@ -38,7 +38,7 @@ main {
 }
 .intro {
   container-type: inline-size;
-  max-width: clamp(185px, 24svh, 255px);
+  max-width: clamp(204px, 27svh, 277px);
   margin: 0 auto clamp(12px, 1.8svh, 22px);
 }
 h1 {
@@ -53,17 +53,53 @@ h1 {
   text-shadow: 0 3px 16px #17063459;
 }
 .labs {
+  position: relative;
   color: #ffe8f6;
   font-size: .81em;
-  font-weight: 525;
-  letter-spacing: -.045em;
+  font-weight: 630;
+  letter-spacing: -.017em;
   padding: .18em .04em .02em 0;
-  background: linear-gradient(100deg, #ffe2ef 7%, #fcf7ff 36%, #dfc2ff 53%, #ffc2e5 72%, #fff3fa 94%);
-  background-size: 220% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: type-light 30s ease-in-out infinite alternate;
+}
+/* Trace the outer silhouette with light. Stroking the font directly would
+   outline the overlapping contours inside the L and a. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .labs {
+    -webkit-text-fill-color: transparent;
+    text-shadow:
+      -.012em -.018em .01em #fffafe,
+       .014em -.016em .01em #ffeafd,
+       .022em  .015em .01em #c597ffaa,
+      -.008em  .025em .01em #ffbde4d4,
+      -.020em  .008em .008em #fac9ffcd,
+      0 .045em .05em #b644ec65;
+    filter: drop-shadow(0 .015em .11em #de6cff4d);
+  }
+  .labs::before {
+    content: "Labs";
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    text-shadow: none;
+    background:
+      linear-gradient(113deg, transparent 41%, #fff1 46%, #fffc 50%, #fff5 52%, transparent 57%) 64% 0 / 335% 100%,
+      radial-gradient(ellipse 53% 29% at 38% 94%, #fff1fe, #ff8ddbce 39%, transparent 91%),
+      radial-gradient(ellipse 86% 40% at 50% 12%, #fff 15%, #efe0ff74 78%, #fef1ffac 98%, transparent) 28% 50% / 152% 112%,
+      linear-gradient(124deg, #dc91ff, #ae7cfd46 31%, #efb1ffa8 44%, transparent 57%, #bd98ff84 76%, #ffa7ff),
+      linear-gradient(162deg, #f9e1ff 22%, #905abc 46%, #431c77c7 57%, #603690ef 71%, #dec9ff 83%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .labs::before { animation: labs-reflection 9s ease-in-out -2s infinite alternate; }
+  @keyframes labs-reflection {
+    from { background-position: 88% 0, 0 0, 13% 71%, 0 0, 0 0; }
+    to   { background-position: 12% 0, 0 0, 89% 20%, 0 0, 0 0; }
+  }
+}
+@media (forced-colors: active) {
+  .labs { filter: none; text-shadow: none; }
+  .labs::before { content: none; }
 }
 @keyframes type-light { from { background-position: 2% 50%; } to { background-position: 98% 50%; } }
 .wordmark { display: inline-flex; align-items: center; font: 600 1em/.95 "Dren Display", sans-serif; letter-spacing: -.045em; }
@@ -324,11 +360,11 @@ figcaption p {
 
 @media (width < 680px) {
   :root { --gutter: clamp(16px, 5vw, 24px); }
-  .intro { max-width: min(47vw, 190px); }
+  .intro { max-width: min(54vw, 207px); }
   .welcome h2 { font-size: clamp(42px, 11.9vw, 58px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .labs, .demo::after { animation: none; }
+  .demo::after { animation: none; }
   .glass-lens { transition: none; }
 }
 @media (forced-colors: active) {
