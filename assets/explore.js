@@ -21,18 +21,20 @@ const {createDrenDemo, glassSelector} = (() => {
   // One continuous selector. The lens follows the hand while held and settles
   // onto a committed selection only when the gesture is released.
   function glassSelector(rail, labels, select, initial = 0) {
-    rail.innerHTML = `<span class="selection-glass"></span>` + labels.map((label, i) =>
-      `<button type="button">${rail.classList.contains('inspector-nav') ? icon(i) : ''}${label}</button>`).join('');
+    rail.innerHTML = `<span class="selection-glass" aria-hidden="true"></span>` + labels.map((label, i) =>
+      `<button type="button">${rail.classList.contains('inspector-nav') ? icon(i) : ''}<span>${label}</span></button>`).join('');
     const buttons = [...rail.querySelectorAll('button')];
     const lens = rail.firstElementChild;
     let selected = initial;
-    let gesture;
+    let gesture, relax;
     const vertical = () => buttons[0].offsetTop !== buttons[1].offsetTop;
     const position = i => vertical() ? buttons[i].offsetTop : buttons[i].offsetLeft;
     function move(offset) {
       lens.style.transform = vertical() ? `translateY(${offset}px)` : `translateX(${offset}px)`;
     }
     function align() {
+      lens.style.left = vertical() ? buttons[selected].offsetLeft + 'px' : '0';
+      lens.style.top = vertical() ? '0' : buttons[selected].offsetTop + 'px';
       lens.style.width = buttons[selected].offsetWidth + 'px';
       lens.style.height = buttons[selected].offsetHeight + 'px';
       move(position(selected));
@@ -56,6 +58,10 @@ const {createDrenDemo, glassSelector} = (() => {
         buttons[selected].focus({preventScroll:true});
       });
     });
+    function releaseStretch() {
+      lens.style.removeProperty('--wide');
+      lens.style.removeProperty('--tall');
+    }
     function drag(e) {
       if (!gesture || gesture.id !== e.pointerId) return;
       const bounds = rail.getBoundingClientRect();
@@ -65,13 +71,33 @@ const {createDrenDemo, glassSelector} = (() => {
       const span = y ? lens.offsetHeight : lens.offsetWidth;
       const end = position(buttons.length - 1);
       const offset = Math.max(position(0), Math.min(end, coord - span / 2));
+      const length = end - position(0);
+      if (length <= 0) return;
+      const progress = (offset-position(0)) / length;
+      const delta = offset - (gesture.previous ?? offset);
+      const speed = Math.min(1, Math.abs(delta) / Math.max(8,e.timeStamp-gesture.time));
       move(offset);
-      gesture.next = Math.round((buttons.length - 1) * (offset - position(0)) / (end - position(0)));
+      lens.style.setProperty('--shine', (22+progress*56)+'%');
+      if (speed > .015) {
+        const along = 1.045 + speed*.095, across = 1.12 - speed*.08;
+        lens.style.setProperty('--wide', y ? across : along);
+        lens.style.setProperty('--tall', y ? along : across);
+        clearTimeout(relax);
+        relax = setTimeout(releaseStretch,80);
+      }
+      gesture.previous = offset;
+      gesture.time = e.timeStamp;
+      gesture.next = Math.round((buttons.length-1)*progress);
+      buttons.forEach((button,i) => button.classList.toggle('nearest', i === gesture.next));
     }
     function finish(e, cancelled) {
       if (!gesture || (e.pointerId != null && gesture.id !== e.pointerId)) return;
       const {id, next} = gesture;
       gesture = null;
+      clearTimeout(relax);
+      releaseStretch();
+      lens.style.removeProperty('--shine');
+      buttons.forEach(button => button.classList.remove('nearest'));
       rail.classList.remove('is-held');
       if (rail.hasPointerCapture(id)) rail.releasePointerCapture(id);
       if (!cancelled && next !== selected) commit(next);
@@ -79,7 +105,7 @@ const {createDrenDemo, glassSelector} = (() => {
     }
     rail.addEventListener('pointerdown', e => {
       if (!e.isPrimary || e.button !== 0 || gesture) return;
-      gesture = {id:e.pointerId, next:selected};
+      gesture = {id:e.pointerId, next:selected, time:e.timeStamp};
       rail.setPointerCapture(e.pointerId);
       rail.classList.add('is-held');
       drag(e);

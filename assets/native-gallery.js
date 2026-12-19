@@ -71,6 +71,38 @@ function toggleCard(card) {
   updateCard(card);
 }
 
+// A tiny, slowly blended copy of each film lights its own glass surround.
+// Use the existing decoded frames without a pixel readback or a second player.
+function edgeLight(card) {
+  const surface = document.createElement('canvas');
+  surface.className = 'edge-light';
+  surface.setAttribute('aria-hidden', 'true');
+  surface.width = 16;
+  surface.height = 20;
+  const light = surface.getContext('2d');
+  if (!light) return () => {};
+  card.container.before(surface);
+  const frame = card.container.closest('figure');
+  frame.addEventListener('pointermove', event => {
+    if (reducedMotion.matches || event.pointerType === 'touch') return;
+    const bounds = frame.getBoundingClientRect();
+    frame.style.setProperty('--lx', (event.clientX-bounds.left)/bounds.width*100 + '%');
+    frame.style.setProperty('--ly', (event.clientY-bounds.top)/bounds.height*100 + '%');
+  }, {passive:true});
+  frame.addEventListener('pointerleave', () => {
+    frame.style.removeProperty('--lx');
+    frame.style.removeProperty('--ly');
+  });
+  let last;
+  return source => {
+    const now = performance.now();
+    if (last != null && (reducedMotion.matches || now-last < 100)) return;
+    light.globalAlpha = last == null ? 1 : .28;
+    light.drawImage(source, 0, 0, surface.width, surface.height);
+    last = now;
+  };
+}
+
 // Paint decoded frames into the page so an embedded browser can composite them
 // alongside the glass. A native video surface can be blank even while its clock advances.
 function attachFrameSurface(card) {
@@ -82,6 +114,7 @@ function attachFrameSurface(card) {
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.backgroundImage = 'url("' + video.poster + '")';
   video.after(canvas);
+  const reflect = edgeLight(card);
   let pendingFrame = null;
   const useVideoFrames = typeof video.requestVideoFrameCallback === "function";
 
@@ -90,6 +123,7 @@ function attachFrameSurface(card) {
     if (canvas.width !== video.videoWidth) canvas.width = video.videoWidth;
     if (canvas.height !== video.videoHeight) canvas.height = video.videoHeight;
     context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    reflect(canvas);
   }
   function schedule() {
     if (pendingFrame !== null || video.paused || video.ended) return;
