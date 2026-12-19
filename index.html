@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#16066b">
+  <meta name="theme-color" content="#07050f">
   <title>DREN Labs</title>
   <meta name="description" content="DREN Labs studies how language models learn. With DREN, you can inspect model weights, fine-tune with LoRA and run teams of AI agents on your desktop.">
   <link rel="canonical" href="https://drenlabs.github.io/">
@@ -88,25 +88,25 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
-  <link rel="stylesheet" href="assets/liquid-field.css?v=46692608">
-  <link rel="stylesheet" href="assets/native-gallery.css?v=edb09130">
+  <link rel="stylesheet" href="assets/liquid-field.css?v=e5919eb1">
+  <link rel="stylesheet" href="assets/native-gallery.css?v=56bc54d9">
   <link rel="stylesheet" href="assets/explore.css?v=15aabb65">
-  <link rel="stylesheet" href="assets/inside.css?v=bc3001f7">
+  <link rel="stylesheet" href="assets/inside.css?v=0f937a2f">
   <link rel="stylesheet" href="assets/harness.css?v=dc37a6cc">
   <link rel="stylesheet" href="assets/swarm.css?v=99cf36bb">
   <link rel="stylesheet" href="assets/model-insights.css?v=84300ce3">
   <link rel="stylesheet" href="assets/experiments.css?v=f2c193c0">
   <script defer src="assets/tensor-data.js?v=5da4870c"></script>
   <script defer src="assets/explore.js?v=d9567147"></script>
-  <script defer src="assets/height-field.js?v=45e62131"></script>
+  <script defer src="assets/height-field.js?v=37da2d30"></script>
   <script defer src="assets/native-gallery.js?v=b4faaaed"></script>
   <script defer src="assets/glass-controls.js?v=c637a9c2"></script>
   <script defer src="assets/harness.js?v=4f01754b"></script>
   <script defer src="assets/swarm.js?v=6b2fb807"></script>
-  <script defer src="assets/model-insights.js?v=28e841e4"></script>
+  <script defer src="assets/model-insights.js?v=7db0da01"></script>
   <script defer src="assets/experiments.js?v=ec6abbd0"></script>
-  <script defer src="assets/inside.js?v=7dab7747"></script>
-  <script defer src="assets/dot-mark.js?v=a4607b4f"></script>
+  <script defer src="assets/inside.js?v=41f75375"></script>
+  <script defer src="assets/dot-mark.js?v=96366166"></script>
 </head>
 <body>
   <div class="liquid-field" aria-hidden="true">
@@ -204,42 +204,51 @@
       <div class="mission">
         <div>
           <h2 id="mission">At DREN Labs, we contribute to research on recursive <span>self-improvement</span> (RSI) in large language models.</h2>
-          <p>DREN brings an agent harness, multi-agent collaboration and tools for studying language models into one desktop app.</p>
+          <p>In DREN, you can fine-tune a model on your own examples and ask a team of agents to check what changed.</p>
         </div>
         <canvas class="point-mark" width="560" height="480" aria-hidden="true"></canvas>
       </div>
 
-      <article id="harness">
-        <div class="explanation">
-          <h3>Agent harness</h3>
-          <p>Choose which tools a model can use. Try a dataset split, then inspect the training and validation samples or open the JSON.</p>
-        </div>
-        <div class="stage" role="group" aria-label="Tool permissions example" hidden></div>
-      </article>
+      <div class="feature-reel">
+        <div class="feature-window">
+          <div class="feature-nav" hidden>
+            <div class="feature-logo" aria-hidden="true"><img src="assets/dren-mark.svg" alt="" width="40" height="40">RΞЛ</div>
+            <div class="feature-picker glass-rail" role="group" aria-label="DREN features"></div>
+          </div>
 
-      <article id="swarm">
-        <div class="explanation">
-          <h3>Agent Swarm</h3>
-          <p>Follow a benchmark review through three workflows. Select an agent to see its assignment, the evidence it received and its reply.</p>
-        </div>
-        <div class="stage" role="group" aria-label="Explore agent workflows" hidden></div>
-      </article>
+          <article id="model-insights">
+            <div class="explanation">
+              <h3>Model insights</h3>
+              <p>Move through the 36 layers of Qwen3‑4B. Select Peak to find the largest weights in each matrix.</p>
+            </div>
+            <div class="stage" data-measurements="assets/projection-data.js?v=4a7dc412" role="group" aria-label="Qwen3-4B layer inspector" hidden></div>
+          </article>
 
-      <article id="model-insights">
-        <div class="explanation">
-          <h3>Model insights</h3>
-          <p>Explore all 36 layers of Qwen3-4B. Select an attention or feed-forward projection to see where its largest weights are concentrated.</p>
-        </div>
-        <div class="stage" data-measurements="assets/projection-data.js?v=4a7dc412" role="group" aria-label="Qwen3-4B layer inspector" hidden></div>
-      </article>
+          <article id="harness">
+            <div class="explanation">
+              <h3>Agent harness</h3>
+              <p>Choose which tools an agent can use. Open the dataset split to see which notes were held back for validation.</p>
+            </div>
+            <div class="stage" role="group" aria-label="Tool permissions example" hidden></div>
+          </article>
 
-      <article id="experiments">
-        <div class="explanation">
-          <h3>Experiments</h3>
-          <p>We trained a Qwen3-4B adapter on nine synthetic greenhouse notes and reserved three for validation. Compare the four runs down to each optimizer step.</p>
+          <article id="experiments">
+            <div class="explanation">
+              <h3>Experiments</h3>
+              <p>We fine-tuned Qwen3-4B on nine synthetic greenhouse notes. Compare four runs and see how loss changed on the three notes we held back.</p>
+            </div>
+            <div class="stage" role="group" aria-label="Recorded QLoRA experiment" hidden></div>
+          </article>
+
+          <article id="swarm">
+            <div class="explanation">
+              <h3>Agent Swarm</h3>
+              <p>Follow the agents as they review the same four runs. See who checked the numbers and who questioned the conclusion.</p>
+            </div>
+            <div class="stage" role="group" aria-label="Explore agent workflows" hidden></div>
+          </article>
         </div>
-        <div class="stage" role="group" aria-label="Recorded QLoRA experiment" hidden></div>
-      </article>
+      </div>
     </section>
   </main>
 
