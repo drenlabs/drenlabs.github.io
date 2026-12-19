@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#16066b">
   <title>DREN Labs</title>
-  <meta name="description" content="Explore DREN, a desktop app for working with language models. Try agent workflows, inspect model layers and explore a fine-tuning run.">
+  <meta name="description" content="DREN Labs studies how language models learn. With DREN, you can inspect model weights, fine-tune with LoRA and run teams of AI agents on your desktop.">
   <link rel="canonical" href="https://drenlabs.github.io/">
   <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DREN Labs">
   <meta property="og:title" content="DREN Labs">
-  <meta property="og:description" content="Explore agent workflows, model insights and fine-tuning in DREN.">
+  <meta property="og:description" content="DREN Labs studies how language models learn. With DREN, you can inspect model weights, fine-tune with LoRA and run teams of AI agents on your desktop.">
   <meta property="og:url" content="https://drenlabs.github.io/">
   <meta property="og:image" content="https://drenlabs.github.io/assets/native/workspaces.webp">
   <meta property="og:image:alt" content="DREN desktop workspace selector and Model insights">
@@ -24,13 +24,16 @@
         "@type": "WebSite",
         "@id": "https://drenlabs.github.io/#website",
         "name": "DREN Labs",
+        "description": "DREN Labs studies how language models learn. With DREN, you can inspect model weights, fine-tune with LoRA and run teams of AI agents on your desktop.",
         "alternateName": [
           "DREN",
           "DRΞЛ Labs"
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "DREN Labs"
+          "name": "DREN Labs",
+          "url": "https://drenlabs.github.io/",
+          "description": "DREN Labs studies recursive self-improvement in large language models and develops the DREN desktop app."
         },
         "url": "https://drenlabs.github.io/"
       },
@@ -38,6 +41,7 @@
         "@type": "WebPage",
         "url": "https://drenlabs.github.io/",
         "name": "DREN Labs",
+        "description": "DREN Labs studies how language models learn. With DREN, you can inspect model weights, fine-tune with LoRA and run teams of AI agents on your desktop.",
         "isPartOf": {
           "@id": "https://drenlabs.github.io/#website"
         },
@@ -118,7 +122,7 @@
 
     <div class="welcome">
       <h2>Meet DREN</h2>
-      <div class="intro-links">
+      <div class="intro-links" data-nosnippet>
         <button class="download" type="button" popovertarget="download-info" aria-haspopup="dialog" aria-describedby="download-title">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15v3.5A2.5 2.5 0 0 0 6 21h12a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
           Download DREN
@@ -126,7 +130,7 @@
       </div>
     </div>
 
-    <div id="download-info" class="intro-panel" popover role="dialog" aria-labelledby="download-title" aria-describedby="download-copy">
+    <div id="download-info" class="intro-panel" data-nosnippet popover role="dialog" aria-labelledby="download-title" aria-describedby="download-copy">
       <h2 id="download-title">Downloads aren’t available yet</h2>
       <p id="download-copy">You can try the demos in your browser without installing DREN.</p>
       <button type="button" popovertarget="download-info" popovertargetaction="hide" aria-label="Close" autofocus>
