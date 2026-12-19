@@ -82,22 +82,6 @@
     }
   }
 
-  // Reveal the original words in reading order, preserving natural wrapping and spaces.
-  if (CSS.supports('animation-timeline:view()')) {
-    const heading = story.querySelector('.mission h2');
-    const words = heading.textContent.trim().split(/\s+/);
-    heading.replaceChildren();
-    words.forEach((word, i) => {
-      const span = document.createElement('span');
-      span.className = 'phrase';
-      span.textContent = word;
-      span.style.setProperty('--phase', (i / words.length * 100) + '%');
-      span.style.setProperty('--begin', (i / (words.length - 1) * 60) + '%');
-      if (i) heading.append(' ');
-      heading.append(span);
-    });
-  }
-
   const reel = story.querySelector('.feature-reel');
   if (!reel) return;
   const frame = reel.querySelector('.feature-window');
