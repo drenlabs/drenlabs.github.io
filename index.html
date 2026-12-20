@@ -88,11 +88,11 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
-  <link rel="stylesheet" href="assets/native-gallery.css?v=c9e7f043">
+  <link rel="stylesheet" href="assets/native-gallery.css?v=6f648951">
   <link rel="stylesheet" href="assets/explore.css?v=5eadeb0c">
   <script defer src="assets/tensor-data.js?v=5da4870c"></script>
   <script defer src="assets/explore.js?v=9b3dceb0"></script>
-  <script defer src="assets/native-gallery.js?v=06bb8c8f"></script>
+  <script defer src="assets/native-gallery.js?v=b4759a0b"></script>
   <script defer src="assets/glass-controls.js?v=c637a9c2"></script>
 </head>
 <body>
@@ -106,7 +106,7 @@
 
     <div class="welcome">
       <h2>Meet DREN</h2>
-      <p>Exploring <span>recursive self-improvement</span> <span>in language models.</span></p>
+      <p>Investigating the mechanisms <span>of recursive self-improvement.</span></p>
       <div class="intro-links" data-nosnippet>
         <button class="download" type="button" popovertarget="download-info" aria-haspopup="dialog" aria-describedby="download-title">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15v3.5A2.5 2.5 0 0 0 6 21h12a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
@@ -183,6 +183,50 @@
         </figcaption>
         <noscript><a href="assets/native/tune.mp4?v=ad8e6a07">Open the recording</a></noscript>
       </figure>
+    </section>
+
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="lab-tour">
+        <div class="lab-story">
+          <h2 id="research-title">Weight Intervention Lab</h2>
+          <h3>DREN has demonstrated <em>bounded RSI.</em></h3>
+          <p>In a controlled simulation of recursive <span>self-improvement</span>, a small neural network chose how to edit one matrix of its own weights. Each edit shaped the next one.</p>
+          <p>Models trained with its help sorted support requests more accurately than those trained with the original network.</p>
+          <small>Results as of <time datetime="2026-12-14">December 14, 2026</time></small>
+        </div>
+        <figure class="lab-shot">
+          <div class="demo">
+            <div class="media">
+              <video width="1440" height="900" poster="assets/native/weight-edit.webp?v=e22197e5" muted loop playsinline preload="none" aria-label="Run the built-in weight edit example" aria-describedby="edit-note">
+                <source src="assets/native/weight-edit.webm?v=cb7900d2" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/weight-edit.mp4?v=cb35299a" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption id="edit-note">DREN’s built-in example compares predictions before and after one edit.</figcaption>
+        </figure>
+
+        <div class="lab-story">
+          <h3>Our goal is <em>open-source RSI</em> that scales.</h3>
+          <p>We’re testing whether models can get better at teaching their successors. In one study, each student learned to match requests with the same meaning, then became the next teacher.</p>
+          <p>With the same training budget, the final student was more accurate on new requests than when the original teacher stayed in charge. A longer trial showed no clear benefit from further handoffs.</p>
+        </div>
+        <figure class="lab-shot">
+          <div class="demo">
+            <div class="media">
+              <video width="1440" height="900" poster="assets/native/teaching.webp?v=07cb64a0" muted loop playsinline preload="none" aria-label="Set up a teaching experiment in DREN" aria-describedby="teaching-note">
+                <source src="assets/native/teaching.webm?v=bee0c0e0" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/teaching.mp4?v=a994c5be" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption id="teaching-note">Super deep mode reveals the settings for each teaching handoff.</figcaption>
+        </figure>
+      </div>
+      <div class="research-goal">
+        <h3>Can intelligence improve <span>its own ability to improve,</span> <em>generation after generation?</em></h3>
+        <p>DREN is an experimental desktop app. We’re still testing whether larger language models can sustain these gains as the tasks get harder.</p>
+      </div>
     </section>
   </main>
 </body>
