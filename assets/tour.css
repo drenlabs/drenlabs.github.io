@@ -1,0 +1,70 @@
+/* The surrounding page scrolls normally. Only the camera stays in place. */
+.tour {
+  position: relative;
+  height: 680svh;
+  overflow-anchor: none;
+}
+.tour-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+  pointer-events: none;
+}
+.tour-frame {
+  position: relative;
+  height: min(100svh, 76vw);
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse at 37% 62%, #4513505e, transparent 64%),
+              radial-gradient(ellipse at 76% 49%, #4115816e, transparent 60%);
+}
+.tour-plane, .tour-screen {
+  position: absolute;
+  width: 3960px;
+  height: 2400px;
+  transform-origin: 0 0;
+}
+.tour-plane {
+  left: 50%;
+  top: 50%;
+}
+.tour-screen {
+  border-radius: 67px;
+  background: #150931;
+  box-shadow: 0 0 1px 3px #e6c5ff77, 0 3px 1px 4px #512e89,
+              0 28px 4px #140e22, 0 32px 4px #8054a980, 0 64px 120px 20px #090412;
+}
+.tour-plane img, .tour-plane span, .tour-pointer {
+  position: absolute;
+  display: block;
+  max-width: none;
+  left: 0;
+  top: 0;
+  user-select: none;
+}
+.tour-plane span { overflow: clip; }
+.tour-pointer {
+  transform-origin: 9px 7px;
+  filter: drop-shadow(1px 6px 5px #09001880);
+}
+/* Keep the optical falloff on one stationary surface. Blurring a full
+   changing backdrop on every frame is expensive on phones and laptops. */
+.tour-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(#08080b, transparent 13%, transparent 80%, #08080b),
+    radial-gradient(ellipse 74% 64%, transparent 37%, #1005292e 68%, #08080bfa),
+    linear-gradient(124deg, transparent 20%, #fbdcff0c 38%, transparent 51%);
+}
+@media (max-aspect-ratio: 1/1) {
+  .tour-frame { height: min(96svh, 132vw); }
+  .tour { height: 580svh; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .tour { display: none; }
+}
