@@ -88,7 +88,7 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
-  <link rel="stylesheet" href="assets/native-gallery.css?v=6f648951">
+  <link rel="stylesheet" href="assets/native-gallery.css?v=5de03cc5">
   <link rel="stylesheet" href="assets/explore.css?v=5eadeb0c">
   <script defer src="assets/tensor-data.js?v=5da4870c"></script>
   <script defer src="assets/explore.js?v=9b3dceb0"></script>
@@ -188,11 +188,15 @@
     <section class="research" id="research" aria-labelledby="research-title">
       <div class="lab-tour">
         <div class="lab-story">
-          <h2 id="research-title">Weight Intervention Lab</h2>
+          <h2 id="research-title">Approach to Recursive Self-Improvement</h2>
           <h3>DREN has demonstrated <em>bounded RSI.</em></h3>
-          <p>In a controlled simulation of recursive <span>self-improvement</span>, a small neural network chose how to edit one matrix of its own weights. Each edit shaped the next one.</p>
-          <p>Models trained with its help sorted support requests more accurately than those trained with the original network.</p>
-          <small>Results as of <time datetime="2026-12-14">December 14, 2026</time></small>
+          <nav class="evidence" aria-label="Research evidence">
+            <a href="assets/bounded-rsi.html#data">Experimental Data</a>
+            <a href="assets/bounded-rsi.html#methodology">Evaluation Methodology</a>
+          </nav>
+          <p>A small network learned to route simulated support tickets by editing one matrix of its own weights. Each edit changed how the network wrote the next one.</p>
+          <p>After 12 rounds, classifiers trained with its help routed 79.49% of tickets correctly. When the original network wrote every edit, accuracy was 62.80%. An untouched network scored 70.64%.</p>
+          <small>Results as of <time datetime="2026-12-19">December 19, 2026</time><br>Internally evaluated, pending independent replication.</small>
         </div>
         <figure class="lab-shot">
           <div class="demo">
@@ -208,8 +212,8 @@
 
         <div class="lab-story">
           <h3>Our goal is <em>open-source RSI</em> that scales.</h3>
-          <p>We’re testing whether models can get better at teaching their successors. In one study, each student learned to match requests with the same meaning, then became the next teacher.</p>
-          <p>With the same training budget, the final student was more accurate on new requests than when the original teacher stayed in charge. A longer trial showed no clear benefit from further handoffs.</p>
+          <p>Can a model learn to teach a better teacher? In a Portuguese request-matching task, each new student took over as teacher. After 48 handoffs, a second student in a separate test scored 62.79%, up from 53.17% with the original teacher.</p>
+          <p>We then trained entire language models. Replacing the teacher after round four helped in 13 of 32 small-model trials and 4 of 8 larger trials. Neither comparison showed a clear advantage.</p>
         </div>
         <figure class="lab-shot">
           <div class="demo">
