@@ -7,3 +7,5 @@ Hover over a recording or tap **Try it** to explore its controls. Move away from
 Each demo runs in the browser using model metadata and sample data. Settings and edits stay on the page. The memory planner estimates weights and KV cache without runtime overhead. The LoRA demo counts trainable parameters without running a training job.
 
 The page uses plain HTML, CSS and JavaScript. Open `index.html` in a browser to preview the site. The fonts, logo and [demo recordings](assets/native/) are bundled with the page.
+
+[Join DRΞЛ Labs on Discord](https://discord.gg/EWHa7p6uqk) or [read the development roadmap](https://drenlabs.github.io/assets/roadmap.html). This repository contains the website and its demos. The desktop app’s source is still private.
