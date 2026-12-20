@@ -177,7 +177,7 @@ h1 {
   letter-spacing: -.025em;
   anchor-name: --intro-links;
 }
-.intro-links button, .intro-panel button {
+.intro-links button, .intro-links .discord, .intro-panel button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -213,6 +213,23 @@ h1 {
   box-shadow: 0 3px 10px #0f023754, 0 3px 24px #cf44f83d, inset 0 1px 1px #fff, inset 0 -3px 3px #9965bb44;
 }
 .intro-links .download:hover { filter: brightness(1.06); }
+.intro-links .discord {
+  gap: .47em;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #f7edff;
+}
+.intro-links .discord svg {
+  width: 1.35em;
+  height: 1.35em;
+  stroke-width: 1.8;
+  color: #ffadde;
+}
+.intro-links .discord:is(:hover, :focus-visible) {
+  color: #fff;
+  text-decoration: underline #ffadde;
+  text-underline-offset: .26em;
+}
 .intro-panel {
   width: min(430px, 100% - 32px);
   max-height: calc(100dvh - 32px);
@@ -765,7 +782,6 @@ figcaption p {
   stroke-linejoin: round;
   color: #dac0ff;
 }
-.site-footer a:first-child svg { color: #ffadde; }
 .site-footer a:last-child svg { color: #bcadff; }
 .site-footer a:is(:hover, :focus-visible) {
   color: #fff;
