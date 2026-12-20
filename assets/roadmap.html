@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080B">
+  <title>Development roadmap | DREN Labs</title>
+  <meta name="description" content="Track DREN’s desktop release, open-source plans and experiments on recursive self-improvement.">
+  <link rel="canonical" href="https://drenlabs.github.io/assets/roadmap.html">
+  <link rel="icon" href="dren-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="native-gallery.css?v=55f66b2c">
+  <style>
+    body { color: #e1dce8; font-size: clamp(17px, 1.42vw, 19px); line-height: 1.5; letter-spacing: -.015em; }
+    main { width: min(90%, 900px); padding: 0 0 6vh; }
+    header, footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px 0; font-size: .91em; }
+    a { color: #f5c3ed; text-underline-offset: .23em; text-decoration-color: #edbcff6b; }
+    a:is(:hover,:focus-visible) { color: #fff; text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    header { border-bottom: 1px solid #f1d6ff24; }
+    header a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; font-weight: 530; }
+    header a:first-child { color: #fff0fc; }
+    h1 { display: block; white-space: normal; margin: .87em 0 .76em; font-size: clamp(40px, 7.1vw, 78px); line-height: 1.04; font-weight: 570; letter-spacing: -.068em; text-wrap: balance; text-shadow: none; color: #fff5fd; }
+    em { font-style: normal; color: #e5c4ff; background: linear-gradient(110deg,#ffa7db,#ffdbf6 42%,#b699fc); background-clip: text; -webkit-text-fill-color: transparent; }
+    section { display: grid; grid-template-columns: 29% 1fr; gap: 5%; padding-block: clamp(28px, 4vw, 44px); border-top: 1px solid #f1d6ff24; }
+    section:last-of-type { border-bottom: 1px solid #f1d6ff24; }
+    h2 { color: #fff4fd; font-size: clamp(25px, 2.15vw, 31px); font-weight: 540; line-height: 1.12; letter-spacing: -.045em; }
+    p { margin: 0; text-wrap: pretty; }
+    p + p { margin-top: .65em; }
+    footer { padding-top: 32px; color: #bcb2cb; font-size: .86em; }
+    @media (max-width: 720px) {
+      section { grid-template-columns: 1fr; gap: 14px; }
+      header { padding-block: 14px; }
+      h1 { margin-block: .93em; }
+    }
+    @media (forced-colors: active) { em { -webkit-text-fill-color: CanvasText; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../"><img src="dren-mark.svg" width="36" height="36" alt="">DREN Labs</a>
+      <a href="https://discord.gg/EWHa7p6uqk">Join Discord <span aria-hidden="true">↗</span></a>
+    </header>
+    <h1>Development <em>roadmap</em></h1>
+    <section>
+      <h2>Desktop release</h2>
+      <div>
+        <p>DREN is experimental. The next release milestone is a public desktop build. We haven’t set a download date.</p>
+        <p>You can already <a href="../#demos">try the four demos</a> in your browser. To follow release announcements, join <a href="https://discord.gg/EWHa7p6uqk">DRΞЛ Labs on Discord</a> and look for <strong>#releases</strong>.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Open source</h2>
+      <div>
+        <p>We plan to open the desktop app to contributors. Today, the <a href="https://github.com/drenlabs/drenlabs.github.io">public GitHub repository</a> contains the website, interactive demos and published research data. The desktop source is still private.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Research</h2>
+      <div>
+        <p>Replacing the teacher helped a small model learn to match requests. When we trained whole language models, continued replacement showed no clear advantage.</p>
+        <p>Our next question is whether larger models can learn to teach better successors as the tasks get harder.</p>
+        <p><a href="bounded-rsi.html#data">Experimental Data</a></p>
+      </div>
+    </section>
+    <footer><a href="../#community">← DREN Labs</a><time datetime="2026-12-19">Updated December 19, 2026</time></footer>
+  </main>
+</body>
+</html>

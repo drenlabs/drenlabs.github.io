@@ -499,6 +499,7 @@ figcaption p {
 .lab-story h3 em { display: block; width: fit-content; }
 .lab-story h3 { margin-bottom: .17em; }
 .lab-shot {
+  --caption-size: clamp(14px, 1.05vw, 16px);
   grid-column: 2;
   display: grid;
   align-content: center;
@@ -514,7 +515,7 @@ figcaption p {
   margin: 1.05em auto 0;
   padding-block: 0;
   padding-inline: .6em;
-  font-size: clamp(14px, 1.05vw, 16px);
+  font-size: var(--caption-size);
   font-weight: 420;
   color: #c7bed4;
   text-align: center;
@@ -524,7 +525,7 @@ figcaption p {
 }
 .research-goal {
   text-align: center;
-  padding-block: clamp(80px, 11vw, 174px) clamp(100px, 12vw, 180px);
+  padding-block: clamp(80px, 11vw, 174px) clamp(38px, 4vw, 58px);
 }
 .research-goal h3 {
   font-size: clamp(25px, 7.45vw, 78px);
@@ -554,6 +555,8 @@ figcaption p {
 /* Scroll carries the second recording across the first in one fixed viewport. */
 .lab-tour[data-pinned] .lab-shot {
   grid-area: 1 / 2 / 3 / 3;
+  /* Both films share the same frame even when only one has a caption. */
+  grid-template-rows: auto calc(3.85 * var(--caption-size));
   position: sticky;
   align-self: start;
   top: calc(50svh - var(--beat) / 2);
@@ -623,4 +626,69 @@ figcaption p {
 @media (forced-colors: active) {
   .labs, .welcome h2 { -webkit-text-fill-color: CanvasText; }
   .demo, .media, .glass-lens { border: 1px solid CanvasText; }
+}
+
+.site-footer {
+  padding: 0 var(--gutter) max(clamp(60px, 7vw, 110px), env(safe-area-inset-bottom));
+  color: #f4e8ff;
+}
+.site-footer nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px clamp(12px, 2vw, 36px);
+  margin: 0 auto;
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .55em .78em;
+  min-height: 46px;
+  gap: .53em;
+  color: inherit;
+  font-size: clamp(16px, 1.32vw, 19px);
+  font-weight: 520;
+  letter-spacing: -.025em;
+  text-decoration: none;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.site-footer svg {
+  width: 1.21em;
+  height: 1.21em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: #dac0ff;
+}
+.site-footer a:first-child svg { color: #ffadde; }
+.site-footer a:last-child svg { color: #bcadff; }
+.site-footer a:is(:hover, :focus-visible) {
+  color: #fff;
+  background: linear-gradient(145deg, #ffd6f921, #a58bff11);
+  box-shadow: inset 0 1px #ffecff55, inset 0 -1px #b38be442;
+}
+.site-footer a:focus-visible, .intro-panel a:focus-visible {
+  outline: 2px solid #efc1ff;
+  outline-offset: 3px;
+}
+.intro-panel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: .24em 0 -.5em;
+  color: #ffccec;
+  text-underline-offset: .22em;
+}
+.intro-panel a:hover { color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer a { transition: color .2s, box-shadow .2s; }
+  .site-footer svg { transition: transform .28s cubic-bezier(.2,.65,.2,1); }
+  .site-footer a:is(:hover, :focus-visible) svg { transform: translateY(-2px); }
+}
+@media (max-width: 545px) {
+  .site-footer nav { flex-direction: column; align-items: center; gap: 2px; }
 }
