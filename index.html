@@ -90,8 +90,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
   <link rel="stylesheet" href="assets/native-gallery.css?v=55f66b2c">
   <link rel="stylesheet" href="assets/explore.css?v=5eadeb0c">
-  <link rel="stylesheet" href="assets/tour.css?v=de75ea06">
-  <script defer src="assets/tour.js?v=ccdb4c43"></script>
+  <link rel="stylesheet" href="assets/tour.css?v=876608ba">
+  <script defer src="assets/tour.js?v=51984e52"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c"></script>
   <script defer src="assets/explore.js?v=9b3dceb0"></script>
   <script defer src="assets/native-gallery.js?v=b4759a0b"></script>
@@ -125,6 +125,54 @@
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
       </button>
     </div>
+
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="lab-tour">
+        <div class="lab-story">
+          <h2 id="research-title">Approach to Recursive Self-Improvement</h2>
+          <h3>DREN has demonstrated <em>bounded RSI.</em></h3>
+          <p id="bounded-rsi-definition">We use “bounded recursive self-improvement” for a measured gain within a fixed task and training budget, where a model’s changes affect how it makes later changes or teaches its successors.</p>
+          <nav class="evidence" aria-label="Research evidence">
+            <a href="assets/bounded-rsi.html#data">Experimental Data</a>
+            <a href="assets/bounded-rsi.html#methodology">Evaluation Methodology</a>
+          </nav>
+          <p>A small network learned to route simulated support tickets by editing one matrix of its own weights. Each edit changed how the network wrote the next one.</p>
+          <p>After 12 rounds, classifiers trained with its help routed 79.49% of tickets correctly. When the original network wrote every edit, accuracy was 62.80%. An untouched network scored 70.64%.</p>
+          <small>Results as of <time datetime="2026-12-19">December 19, 2026</time><br>Internally evaluated, pending independent replication.</small>
+        </div>
+        <figure class="lab-shot">
+          <div class="demo">
+            <div class="media">
+              <video width="1440" height="900" poster="assets/native/weight-edit.webp?v=e22197e5" muted loop playsinline preload="none" aria-label="Run the built-in weight edit example">
+                <source src="assets/native/weight-edit.webm?v=cb7900d2" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/weight-edit.mp4?v=cb35299a" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </figure>
+
+        <div class="lab-story">
+          <h3>Our goal is <em>open-source RSI</em> that scales.</h3>
+          <p>Can a model learn to teach a better teacher? In a Portuguese request-matching task, each new student took over as teacher. After 48 handoffs, a second student in a separate test scored 62.79%, up from 53.17% with the original teacher.</p>
+          <p>We then trained entire language models. Replacing the teacher after round four helped in 13 of 32 small-model trials and 4 of 8 larger trials. Neither comparison showed a clear advantage.</p>
+        </div>
+        <figure class="lab-shot">
+          <div class="demo">
+            <div class="media">
+              <video width="1440" height="900" poster="assets/native/teaching.webp?v=07cb64a0" muted loop playsinline preload="none" aria-label="Set up a teaching experiment in DREN" aria-describedby="teaching-note">
+                <source src="assets/native/teaching.webm?v=bee0c0e0" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/teaching.mp4?v=a994c5be" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption id="teaching-note">Super deep mode reveals the settings for each teaching handoff.</figcaption>
+        </figure>
+      </div>
+      <div class="research-goal">
+        <h3>Can intelligence improve <span>its own ability to improve,</span> <em>generation after generation?</em></h3>
+        <p>DREN is an experimental desktop app. We’re still testing whether larger language models can sustain these gains as the tasks get harder.</p>
+      </div>
+    </section>
 
     <section class="gallery" id="demos" tabindex="-1" aria-label="DREN desktop demonstrations">
       <figure class="demo" id="workspaces" data-film="workspaces">
@@ -206,54 +254,6 @@
         </div>
       </div>
       <nav class="tour-chapters" aria-label="Film chapters"></nav>
-    </section>
-
-    <section class="research" id="research" aria-labelledby="research-title">
-      <div class="lab-tour">
-        <div class="lab-story">
-          <h2 id="research-title">Approach to Recursive Self-Improvement</h2>
-          <h3>DREN has demonstrated <em>bounded RSI.</em></h3>
-          <p id="bounded-rsi-definition">We use “bounded recursive self-improvement” for a measured gain within a fixed task and training budget, where a model’s changes affect how it makes later changes or teaches its successors.</p>
-          <nav class="evidence" aria-label="Research evidence">
-            <a href="assets/bounded-rsi.html#data">Experimental Data</a>
-            <a href="assets/bounded-rsi.html#methodology">Evaluation Methodology</a>
-          </nav>
-          <p>A small network learned to route simulated support tickets by editing one matrix of its own weights. Each edit changed how the network wrote the next one.</p>
-          <p>After 12 rounds, classifiers trained with its help routed 79.49% of tickets correctly. When the original network wrote every edit, accuracy was 62.80%. An untouched network scored 70.64%.</p>
-          <small>Results as of <time datetime="2026-12-19">December 19, 2026</time><br>Internally evaluated, pending independent replication.</small>
-        </div>
-        <figure class="lab-shot">
-          <div class="demo">
-            <div class="media">
-              <video width="1440" height="900" poster="assets/native/weight-edit.webp?v=e22197e5" muted loop playsinline preload="none" aria-label="Run the built-in weight edit example">
-                <source src="assets/native/weight-edit.webm?v=cb7900d2" type='video/webm; codecs="vp9"'>
-                <source src="assets/native/weight-edit.mp4?v=cb35299a" type="video/mp4">
-              </video>
-            </div>
-          </div>
-        </figure>
-
-        <div class="lab-story">
-          <h3>Our goal is <em>open-source RSI</em> that scales.</h3>
-          <p>Can a model learn to teach a better teacher? In a Portuguese request-matching task, each new student took over as teacher. After 48 handoffs, a second student in a separate test scored 62.79%, up from 53.17% with the original teacher.</p>
-          <p>We then trained entire language models. Replacing the teacher after round four helped in 13 of 32 small-model trials and 4 of 8 larger trials. Neither comparison showed a clear advantage.</p>
-        </div>
-        <figure class="lab-shot">
-          <div class="demo">
-            <div class="media">
-              <video width="1440" height="900" poster="assets/native/teaching.webp?v=07cb64a0" muted loop playsinline preload="none" aria-label="Set up a teaching experiment in DREN" aria-describedby="teaching-note">
-                <source src="assets/native/teaching.webm?v=bee0c0e0" type='video/webm; codecs="vp9"'>
-                <source src="assets/native/teaching.mp4?v=a994c5be" type="video/mp4">
-              </video>
-            </div>
-          </div>
-          <figcaption id="teaching-note">Super deep mode reveals the settings for each teaching handoff.</figcaption>
-        </figure>
-      </div>
-      <div class="research-goal">
-        <h3>Can intelligence improve <span>its own ability to improve,</span> <em>generation after generation?</em></h3>
-        <p>DREN is an experimental desktop app. We’re still testing whether larger language models can sustain these gains as the tasks get harder.</p>
-      </div>
     </section>
   </main>
   <footer id="community" class="site-footer">
