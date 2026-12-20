@@ -1,24 +1,59 @@
-/* The surrounding page scrolls normally. Only the camera stays in place. */
+/* One film with a fixed stage and a chapter rail. */
 .tour {
   position: relative;
-  height: 680svh;
-  overflow-anchor: none;
+  margin: clamp(26px, 4vw, 72px) auto clamp(60px, 7vw, 130px);
+  scroll-margin-top: clamp(12px, 7svh, 94px);
+  background: linear-gradient(#08080b00, #08080b 13%, #08080b 88%, #08080b00);
 }
-.tour-pin {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  display: grid;
-  align-items: center;
-  pointer-events: none;
-}
-.tour-frame {
+.tour-stage {
   position: relative;
-  height: min(100svh, 76vw);
   isolation: isolate;
   overflow: clip;
-  background: radial-gradient(ellipse at 37% 62%, #4513505e, transparent 64%),
-              radial-gradient(ellipse at 76% 49%, #4115816e, transparent 60%);
+  height: clamp(398px, min(46vw, 73svh), 800px);
+}
+.tour-copy {
+  position: absolute;
+  z-index: 2;
+  left: 6.3%;
+  width: 31%;
+  top: 48%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.tour-copy h2 {
+  font-size: clamp(43px, 5.25vw, 96px);
+  line-height: .97;
+  font-weight: 580;
+  color: #faf7ff;
+  letter-spacing: -.062em;
+  text-wrap: balance;
+}
+.tour-copy h2 span {
+  display: block;
+  width: max-content;
+  padding: 0 .08em .1em 0;
+  color: #ffa4ed;
+  background: linear-gradient(109deg, #ffb0d8 2%, #ff79c9 29%, #e18cff 65%, #a993ff 99%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.tour-copy p {
+  max-width: 18.6em;
+  min-height: 4.2em;
+  margin: clamp(13px, 1.35vw, 28px) 0 0;
+  font-size: clamp(16px, 1.42vw, 25px);
+  line-height: 1.4;
+  color: #e1dbe9;
+  font-weight: 440;
+  letter-spacing: -.016em;
+  text-wrap: pretty;
+}
+.tour-frame {
+  position: absolute;
+  inset: 0 0 0 27%;
+  overflow: clip;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 52% 55%, #4710768c, transparent 71%);
 }
 .tour-plane, .tour-screen {
   position: absolute;
@@ -27,7 +62,7 @@
   transform-origin: 0 0;
 }
 .tour-plane {
-  left: 50%;
+  left: 53%;
   top: 50%;
 }
 .tour-screen {
@@ -49,22 +84,122 @@
   transform-origin: 9px 7px;
   filter: drop-shadow(1px 6px 5px #09001880);
 }
-/* Keep the optical falloff on one stationary surface. Blurring a full
-   changing backdrop on every frame is expensive on phones and laptops. */
+
 .tour-frame::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
   background:
-    linear-gradient(#08080b, transparent 13%, transparent 80%, #08080b),
-    radial-gradient(ellipse 74% 64%, transparent 37%, #1005292e 68%, #08080bfa),
-    linear-gradient(124deg, transparent 20%, #fbdcff0c 38%, transparent 51%);
+    linear-gradient(90deg, #08080b, #09080de8 6%, #08080b00 31%, #08080b00 93%, #08080b70),
+    linear-gradient(#08080b, transparent 15%, transparent 79%, #08080b),
+    radial-gradient(ellipse 68% 64% at 55% 50%, transparent 42%, #10042724 66%, #08080bf0),
+    linear-gradient(124deg, transparent 25%, #fceaff10 42%, transparent 53%);
 }
-@media (max-aspect-ratio: 1/1) {
-  .tour-frame { height: min(96svh, 132vw); }
-  .tour { height: 580svh; }
+.tour-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  z-index: 2;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
 }
-@media (prefers-reduced-motion: reduce), print {
-  .tour { display: none; }
+.tour-chapters {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0 clamp(7px, 1vw, 20px);
+  margin: clamp(5px, .6vw, 12px) 6.3% 0;
 }
+.tour-chapters button {
+  font: 500 clamp(14px, 1.13vw, 20px) / 1.2 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.012em;
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  gap: .85em;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 0;
+  border: 0;
+  color: #aba5b5;
+  background: none;
+  cursor: pointer;
+  transition: color .22s ease;
+}
+.tour-chapters button::before {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 100%;
+  border-radius: 3px;
+  background: #3a3441;
+  transition: background .2s ease;
+}
+.tour-chapters button::after {
+  content: "";
+  position: absolute;
+  inset: 12px 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(100deg, #fc6dbb, #b37aff);
+  box-shadow: 0 0 12px #dc54ff8f;
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+.tour-chapters button:is([aria-current], :hover, :focus-visible) { color: #fff6ff; }
+.tour-chapters button:is(:hover, [aria-current])::before { background: #735782; }
+.tour button:focus-visible { outline: 2px solid #ffadee; outline-offset: 3px; }
+.tour-toggle:focus-visible { outline-offset: -4px; }
+@media (max-width: 960px) {
+  .tour-copy { left: 4.5%; width: 33%; }
+  .tour-copy h2 { font-size: 5.6vw; }
+  .tour-chapters { margin-inline: 4.5%; }
+  .tour-chapters button { font-size: 13px; }
+}
+@media (max-width: 760px) and (min-height: 541px), (max-width: 589px) {
+  .tour { scroll-margin-top: max(12px, 4svh); }
+  .tour-stage { height: auto; }
+  .tour-copy {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: clamp(137px, 22vw, 157px);
+    margin: 0 6%;
+    transform: none;
+    text-align: center;
+  }
+  .tour-copy h2 { font-size: clamp(29px, 8.65vw, 50px); white-space: nowrap; }
+  .tour-copy h2 span { display: inline; }
+  .tour-copy p { font-size: clamp(15px, 3.75vw, 18px); max-width: 27em; margin: 14px auto 0; text-wrap: balance; }
+  .tour-frame { position: relative; inset: auto; height: min(53svh, 93vw); }
+  .tour-plane { left: 50%; }
+  .tour-frame::after {
+    background: linear-gradient(#08080b, transparent 16%, transparent 80%, #08080b),
+      radial-gradient(ellipse 76% 64%, transparent 42%, #08080bd6);
+  }
+  .tour-chapters { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-inline: 5%; }
+  .tour-chapters button { font-size: clamp(12px, 3.28vw, 16px); gap: .6em; }
+}
+@media (min-width: 590px) and (max-height: 540px) {
+  .tour { scroll-margin-top: 6px; }
+  .tour-stage { height: max(238px, calc(100svh - 74px)); }
+  .tour-copy { left: 4%; width: 32%; }
+  .tour-copy h2 { font-size: min(5.25vw, 11svh); }
+  .tour-copy p { font-size: clamp(12px, 1.94vw, 16px); line-height: 1.32; min-height: 5.28em; }
+  .tour-chapters { margin: 0 3%; gap: .8vw; }
+  .tour-chapters button { font-size: clamp(11px, 1.78vw, 15px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-toggle { display: none; }
+  .tour-chapters button { transition: none; }
+}
+@media (forced-colors: active) {
+  .tour-copy h2 span { -webkit-text-fill-color: currentColor; }
+  .tour-chapters button[aria-current] { text-decoration: underline; }
+}
+@media print { .tour { display: none; } }
