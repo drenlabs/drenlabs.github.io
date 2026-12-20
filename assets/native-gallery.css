@@ -412,6 +412,177 @@ figcaption p {
 .media-failure { position: absolute; inset: auto 0 0; padding: 12px; background: #25172c; color: var(--ink); }
 .media-failure a, noscript a { color: inherit; }
 
+.research {
+  padding-inline: var(--gutter);
+  max-width: 1600px;
+  margin-inline: auto;
+  color: #fff7ff;
+}
+.lab-tour {
+  --beat: clamp(550px, 76svh, 840px);
+  display: grid;
+  grid-template-columns: 39fr 57fr;
+  align-items: center;
+  column-gap: 5%;
+  padding-inline: 2%;
+}
+.lab-story {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(48px, 6vw, 92px);
+  min-height: var(--beat);
+}
+.research h2 {
+  font-size: clamp(17px, 1.42vw, 22px);
+  font-weight: 530;
+  letter-spacing: -.024em;
+  color: #f8c6e7;
+  margin-bottom: 1.25em;
+}
+.research h3 {
+  font-size: clamp(39px, 4.2vw, 68px);
+  line-height: 1.012;
+  font-weight: 555;
+  margin: 0 0 .32em;
+  letter-spacing: -.063em;
+  text-wrap: balance;
+}
+.research em {
+  color: #f2c8ff;
+  font-style: normal;
+  background: linear-gradient(107deg, #ff94d6, #ffdaee 32%, #f6dffb 52%, #d5bcff 71%, #b497ff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.research p {
+  max-width: 51ch;
+  margin: .95em 0 0;
+  color: var(--muted);
+  font-size: clamp(17px, 1.35vw, 21px);
+  letter-spacing: -.016em;
+  line-height: 1.49;
+  text-wrap: pretty;
+}
+.lab-story p span { white-space: nowrap; }
+.lab-story small {
+  margin-top: 1.45em;
+  color: #c7bed4;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.4;
+}
+.lab-story h3 em { display: block; width: fit-content; }
+.lab-story h3 { margin-bottom: .17em; }
+.lab-shot {
+  grid-column: 2;
+  display: grid;
+  align-content: center;
+  margin: 0;
+  min-width: 0;
+}
+.lab-shot .demo {
+  --corner: clamp(16px, 2vw, 30px);
+  --pad: clamp(5px, .66vw, 10px);
+}
+.lab-shot .media { aspect-ratio: 8 / 5; }
+.lab-shot figcaption {
+  margin: 1.05em auto 0;
+  padding-block: 0;
+  padding-inline: .6em;
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 420;
+  color: #c7bed4;
+  text-align: center;
+  text-wrap: balance;
+  letter-spacing: -.01em;
+  line-height: 1.4;
+}
+.research-goal {
+  text-align: center;
+  padding-block: clamp(80px, 11vw, 174px) clamp(100px, 12vw, 180px);
+}
+.research-goal h3 {
+  font-size: clamp(25px, 7.45vw, 78px);
+  font-weight: 510;
+  margin-bottom: max(.58em, 24px);
+}
+.research-goal span, .research-goal em { display: block; }
+.research-goal em {
+  width: fit-content;
+  margin: .04em auto 0;
+  padding: 0 .09em .13em;
+  font: italic 1.065em/1.09 Georgia, "Times New Roman", serif;
+  letter-spacing: -.054em;
+}
+.research-goal p {
+  margin-inline: auto;
+  max-width: 62ch;
+  text-wrap: balance;
+}
+@media (width < 940px) {
+  .lab-tour { display: block; padding: 0; max-width: 690px; margin: auto; }
+  .lab-story { min-height: auto; padding: clamp(60px, 10vw, 96px) 0 30px; }
+  .lab-story h3 { font-size: clamp(33px, 8.85vw, 56px); max-width: 15em; }
+  .lab-story p { max-width: 58ch; }
+  .lab-shot figcaption { max-width: 54ch; }
+}
+/* Scroll carries the second recording across the first in one fixed viewport. */
+.lab-tour[data-pinned] .lab-shot {
+  grid-area: 1 / 2 / 3 / 3;
+  position: sticky;
+  align-self: start;
+  top: calc(50svh - var(--beat) / 2);
+  height: var(--beat);
+  pointer-events: none;
+}
+.lab-tour[data-pinned] .lab-shot:not([inert]) .demo { pointer-events: auto; }
+.lab-tour[data-pinned] .demo {
+  transform: scale(calc(1 - .052 * var(--depth, 0)));
+}
+.lab-tour[data-pinned] .lab-shot figcaption {
+  height: 2.8em;
+  transition: opacity .22s ease .22s, translate .48s cubic-bezier(.22,.7,.15,1);
+}
+.lab-tour[data-pinned] .lab-shot[inert] figcaption {
+  opacity: 0;
+  translate: 0 7px;
+  transition-delay: 0s;
+}
+/* The handoff completes even if scrolling stops at the chapter boundary. */
+.lab-tour[data-pinned] .lab-shot:last-child .demo {
+  mask: linear-gradient(110deg, transparent 45%, black 55%) right / 260% 100% no-repeat;
+  transition: mask-position .76s cubic-bezier(.34,.04,.12,1);
+}
+.lab-tour[data-pinned] .lab-shot:last-child[inert] .demo { mask-position: left; }
+.lab-tour[data-pinned] .film-frame { transition: transform .86s cubic-bezier(.25,.7,.18,1); }
+.lab-tour[data-pinned] .lab-shot[inert] .film-frame { transform: scale(1.09); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .research-goal h3, .lab-tour:not([data-pinned]) .demo {
+      animation: come-into-focus linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes come-into-focus {
+      from { opacity: .58; transform: translateY(16px) scale(.963); }
+      to { opacity: 1; transform: none; }
+    }
+    .lab-story h3 em {
+      background-size: 155% 100%;
+      animation: light-text linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 65%;
+    }
+    @keyframes light-text { from { background-position: 100% 50%; } to { background-position: 0% 50%; } }
+  }
+}
+@media (forced-colors: active) {
+  .research em { -webkit-text-fill-color: CanvasText; }
+}
+
 @media (width >= 1000px) and (height <= 800px) {
   main { padding-top: 13px; }
   .intro { margin-bottom: 8px; }

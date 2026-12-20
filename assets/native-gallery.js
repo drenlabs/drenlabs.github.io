@@ -1,8 +1,9 @@
 const gallery = document.querySelector(".gallery");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-const cards = [...gallery.querySelectorAll(".demo[data-film]")].map(element => ({
-  name: element.querySelector("h2").textContent,
+const cards = [...document.querySelectorAll(".gallery .demo[data-film], .lab-shot .demo")].map(element => ({
+  name: element.querySelector("h2")?.textContent ?? element.querySelector("video").getAttribute("aria-label"),
+  shot: element.closest(".lab-shot"),
   container: element.querySelector(".media"),
   video: element.querySelector("video"),
   film: element.dataset.film,
@@ -39,7 +40,8 @@ function pauseCard(card) {
 }
 
 function updateCard(card) {
-  if (!galleryVisible || !pageActive || document.hidden || card.failed || card.exploring || !wantsPlayback(card)) {
+  const visible = card.shot ? card.inView && !card.shot.inert : galleryVisible;
+  if (!visible || !pageActive || document.hidden || card.failed || card.exploring || !wantsPlayback(card)) {
     pauseCard(card);
     return;
   }
@@ -265,7 +267,7 @@ for (const card of cards) {
   card.video.setAttribute("role", "button");
   card.video.removeAttribute("aria-labelledby");
   card.video.setAttribute("aria-keyshortcuts", "Enter Space");
-  if (typeof createDrenDemo === 'function' && (card.film !== 'tensors' || typeof drenTensors !== 'undefined')) {
+  if (card.film && typeof createDrenDemo === 'function' && (card.film !== 'tensors' || typeof drenTensors !== 'undefined')) {
     card.video.setAttribute("aria-label", 'Try ' + card.name + '. Space toggles playback.');
     installDemo(card);
   } else {
@@ -314,6 +316,65 @@ const view = new IntersectionObserver(entries => {
   updateCards();
 }, {threshold:[0, .001]});
 view.observe(gallery);
+
+// Let scroll position choose the demonstration. Each film keeps its own clock.
+function installLabTour(tour) {
+  const shots = cards.filter(card => card.shot);
+  const wide = matchMedia('(min-width: 940px) and (min-height: 580px)');
+  const boundary = tour.querySelectorAll('.lab-story')[1];
+  const visible = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const card = shots.find(item => item.container === entry.target);
+      card.inView = entry.isIntersecting;
+      updateCard(card);
+    }
+  });
+  for (const card of shots) visible.observe(card.container);
+
+  function setHidden(card, hidden) {
+    if (card.shot.inert === hidden) return;
+    card.shot.inert = hidden;
+    updateCard(card);
+  }
+  let frame = 0;
+  let last = null;
+  function position() {
+    frame = 0;
+    const y = boundary.getBoundingClientRect().top / window.innerHeight;
+    if (last === y) return;
+    // A small dead zone keeps touchpad jitter from repeatedly switching films.
+    const teach = last === null ? y < .5 : y < (shots[0].shot.inert ? .54 : .46);
+    last = y;
+    const t = Math.max(0, 1 - Math.abs(.5 - y) / .32);
+    tour.style.setProperty('--depth', t * t * (3 - 2 * t));
+    setHidden(shots[0], teach);
+    setHidden(shots[1], !teach);
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(position);
+  }
+  function layout() {
+    const height = shots[0].container.offsetHeight;
+    const pin = wide.matches && !reducedMotion.matches && height + 100 < window.innerHeight;
+    tour.toggleAttribute('data-pinned', pin);
+    if (pin) {
+      window.addEventListener('scroll', schedule, { passive: true });
+      position();
+    } else {
+      window.removeEventListener('scroll', schedule);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      last = null;
+      for (const card of shots) setHidden(card, false);
+    }
+  }
+  new ResizeObserver(layout).observe(tour);
+  window.addEventListener('resize', layout);
+  reducedMotion.addEventListener('change', layout);
+  layout();
+}
+const labTour = document.querySelector('.lab-tour');
+if (labTour) installLabTour(labTour);
 
 document.addEventListener("visibilitychange", updateCards);
 window.addEventListener("pagehide", () => { pageActive = false; updateCards(); });
