@@ -7,7 +7,6 @@
   const screen = root.querySelector('.tour-screen');
   const pointer = root.querySelector('.tour-pointer');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const end = 20.4;
   const clamp = x => Math.min(1, Math.max(0, x));
   const mix = (a, b, f) => a + (b - a) * f;
   const ease = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
@@ -34,24 +33,7 @@
     [8.46, 481, 95, 390, 292, -4, 1, 0],
     [9.09, 459, 145, 481, 336, -3, -6, -1],
     [9.63, 445, 153, 504, 326, -3, -7, -1],
-    [10.26, 179, 118, 421, 311, -6, 12, 3],
-    [10.7, 160, 126, 386, 295, -5, 9, 2],
-    [11.38, 183, 168, 428, 323, 4, 4, 1],
-    [12.15, 679, 205, 1156, 646, -10, -4, -2],
-    [12.91, 447, 204, 504, 365, -1, 7, 2],
-    [13.36, 453, 206, 550, 363, 2, 4, 1],
-    [14.05, 785, 345, 1110, 634, 4, -4, -1],
-    [14.55, 763, 345, 1102, 602, 3, -4, -1],
-    [15.2, 485, 265, 530, 354, 1, 8, 2],
-    [15.93, 486, 321, 531, 371, 3, 10, 2],
-    [16.37, 503, 349, 578, 405, 5, 9, 2],
-    [17.05, 180, 194, 415, 313, 1, 13, 3],
-    [17.54, 200, 227, 513, 359, 6, 7, 1],
-    [18.17, 672, 372, 1102, 601, 8, -9, -3],
-    [18.79, 1032, 380, 581, 414, 4, -12, -3],
-    [19.37, 1039, 423, 590, 431, 2, -8, -2],
-    [19.78, 1027, 525, 688, 513, 4, -7, -1],
-    [end, 701, 384, 1650, 1014, 8, -10, -3]
+    [9.75, 445, 153, 504, 326, -3, -7, -1]
   ];
   function path(camera) {
     const slopes = camera.map((row, i) => row.map((v, k) => {
@@ -79,15 +61,7 @@
     [3.63, 1020, 619], [4.11, 1240, 690], [4.32, 1240, 690, 1], [4.52, 1240, 690],
     [6.64, 723, 349], [7.48, 392, 61], [7.68, 392, 61, 1], [8.36, 491, 61, 1],
     [8.52, 491, 61], [9.35, 463, 213], [9.67, 455, 210],
-    [10.35, 138, 80], [10.53, 138, 80, 1], [11.29, 153, 175, 1], [11.48, 153, 175],
-    [12.1, 300, 167], [12.55, 337, 194], [12.74, 337, 194, 1],
-    [13.27, 438, 194, 1], [13.44, 438, 194], [14.19, 736, 420],
-    [14.89, 523, 194], [15.02, 523, 194, 1], [15.25, 368, 251],
-    [15.38, 368, 251, 1], [15.77, 513, 291], [16.22, 554, 352],
-    [16.98, 145, 176], [17.12, 145, 176, 1], [17.53, 156, 224, 1],
-    [17.68, 156, 224], [18.17, 533, 328], [18.67, 1119, 368],
-    [18.8, 1119, 368, 1], [19.05, 1119, 398], [19.2, 1119, 398, 1],
-    [19.41, 1119, 398], [end, 1187, 543]
+    [9.75, 455, 210]
   ];
   function cursor(t, width, gestures, opacity) {
     const i = Math.max(1, gestures.findIndex(row => row[0] >= t));
@@ -107,7 +81,7 @@
   const make = (name, x = 0, y = 0, width = 1320, height = 800, cols = 1, rows = 1) => {
     const image = new Image();
     image.alt = '';
-    image.decoding = 'async';
+    image.decoding = 'sync';
     image.width = 3 * width * cols;
     image.height = 3 * height * rows;
     const node = cols === 1 ? image : document.createElement('span');
@@ -131,18 +105,6 @@
   make('flight', 0, 0, 228, 228);
   make('lens', 330, 30, 290, 66, 5, 6);
   make('team', 0, 0, 1320, 528);
-  make('insight-drag', 12, 46, 254, 170, 5, 6);
-  make('model', 0, 0, 1320, 615);
-  make('arch-drag', 282, 160, 296, 70, 5, 6);
-  make('arch', 0, 0, 1320, 720);
-  make('tensors', 0, 0, 1320, 620);
-  make('filter', 298, 240, 104, 25, 3, 2);
-  make('query', 286, 222, 1034, 398);
-  make('tune-drag', 12, 134, 254, 132, 5, 6);
-  make('training');
-  make('rank', 900, 300, 372, 172);
-  make('adapt', 794, 329, 494, 338);
-
   make('research', 0, 0, 1320, 760);
   make('search-keys', 310, 217, 172, 26, 5, 3);
   make('results', 0, 0, 1320, 760);
@@ -150,11 +112,14 @@
   make('tokens', 0, 0, 1320, 760);
   make('choose', 0, 0, 1320, 740);
   make('weights', 0, 0, 1320, 740);
-  make('plan', 0, 0, 1320, 663);
-  make('long', 804, 325, 481, 204);
-  make('quant', 804, 325, 481, 204);
-  make('cache', 1172, 343, 99, 97);
-  make('context', 806, 330, 360, 54, 3, 2);
+  make('library', 747, 0, 573, 760);
+  make('doc0', 747, 0, 573, 760);
+  make('doc1', 747, 0, 573, 760);
+  make('generate', 0, 0, 1320, 720);
+  make('presets', 842, 141, 126, 122);
+  make('change', 836, 130, 137, 56);
+  make('precise', 0, 0, 1320, 720);
+  make('capsule', 376, 318, 568, 165, 3, 8);
 
   const visible = new Set();
   const add = (name, opacity = 1, index = 0) => {
@@ -206,6 +171,23 @@
       }
     },
     {
+      tab: 'Documents', title: ['Document', 'Sources'], seconds: 5.9, still: 3.67,
+      caption: 'Choose which documents DREN can draw on when answering your next question.',
+      assets: 'library doc0 doc1',
+      lens: [
+        [0,1102,288,590,370,-8,-9,-3], [1.27,1087,353,442,359,-3,6,1],
+        [2.63,1094,403,428,354,2,4,1], [3.67,1108,432,462,358,4,-6,-2],
+        [5.21,1109,585,499,392,2,-7,-1.5], [5.9,1109,590,525,400,2,-4,-1]
+      ],
+      moves: [[0,1202,251],[1.32,986,376],[1.51,986,376,1],[1.75,999,392],
+        [2.69,986,420],[2.85,986,420,1],[3.4,1163,479],[5.9,1223,609]],
+      shot(t) {
+        if (t < 1.65) add('library');
+        if (t > 1.48 && t < 3.06) add('doc0', ramp(t, 1.48, 1.65));
+        if (t > 2.86) add('doc1', ramp(t, 2.86, 3.06));
+      }
+    },
+    {
       tab: 'Tokens', title: ['Prompt', 'Tokens'], seconds: 5.7, still: 4.8,
       caption: 'Qwen splits the request into seven tokens, each with its own vocabulary ID.',
       assets: 'prompt tokens',
@@ -222,15 +204,31 @@
       }
     },
     {
-      tab: 'Inspection', title: ['Model', 'Inspection'], seconds: 8.4, still: 4.55,
-      caption: 'Follow the path from token embeddings through Qwen3-4B’s 36 layers.',
-      cue: 5.11, detail: 'Filtering for q_proj narrows 1,658 tensors to 216 matches.',
-      assets: 'team insight-drag model arch-drag arch tensors filter query',
-      cut: [[0,10.1],[1.45,11.4],[2.12,12.06],[2.83,12.38],[3.85,13.39],
-        [4.6,14.05],[5.68,14.55],[6.43,15.26],[7.32,15.91],[8.4,16.33]]
+      tab: 'Generation', title: ['Generation', 'Controls'], seconds: 6, still: 5.12,
+      caption: 'Switch from Balanced to Precise to change how the model picks its next token.',
+      cue: 3.09, detail: 'At zero temperature, DREN picks the most likely next token instead of sampling.',
+      assets: 'generate presets change precise',
+      lens: [
+        [0,759,204,844,462,-7,9,3], [1.09,932,188,459,323,-8,-6,-1],
+        [2.01,956,196,408,311,-6,-9,-2], [2.94,949,206,517,355,-4,-5,-1],
+        [3.74,642,321,927,585,6,8,2], [4.68,544,385,685,524,3,5,1],
+        [6,553,401,649,507,2,2,0]
+      ],
+      moves: [[0,691,228],[.97,950,159],[1.16,950,159,1],[1.83,938,189],
+        [2.01,938,189,1],[2.29,963,188],[2.86,1033,158],[3.06,1033,158,1],
+        [3.45,959,205],[4.88,702,423],[6,732,454]],
+      shot(t) {
+        if (t < 3.33) add('generate');
+        if (t > 1.16 && t < 2.14) {
+          const alpha = ramp(t, 1.16, 1.32) * (1 - ramp(t, 2.03, 2.14));
+          add('presets', alpha).style.transform = 'scale(' + (.93 + .07 * alpha) + ')';
+        }
+        if (t >= 2.05 && t < 3.33) add('change');
+        if (t > 3.09) add('precise', ramp(t, 3.09, 3.33));
+      }
     },
     {
-      tab: 'Weights', title: ['Weight', 'Distribution'], seconds: 5.9, still: 4.9,
+      tab: 'Inspection', title: ['Model', 'Inspection'], seconds: 5.9, still: 4.9,
       caption: 'Inspect the distribution of 256 decoded weights from the first layer’s query projection.',
       assets: 'choose weights',
       lens: [
@@ -246,33 +244,22 @@
       }
     },
     {
-      tab: 'Memory', title: ['Memory', 'Planner'], seconds: 7.2, still: 6.51,
-      caption: 'Increase the context from 4,096 to 32,768 tokens and watch the KV cache grow.',
-      cue: 3.64, detail: 'At 32,768 tokens, switching to Q8_0 lowers the cache estimate from 4.50 to 2.39 GiB.',
-      assets: 'plan context long cache quant',
+      tab: 'Live', title: ['DREN', 'Live'], seconds: 6.6, still: 4.27,
+      caption: 'Voice control for your laptop is experimental and still under development.',
+      assets: 'capsule',
       lens: [
-        [0,987,368,813,530,-7,-13,-3], [1.36,966,355,491,358,-2,6,1],
-        [2.35,964,373,506,377,3,10,2], [3.43,1031,411,714,520,3,1,0],
-        [4.4,1171,396,351,261,-3,-12,-3], [5.07,1173,395,346,266,-2,-8,-2],
-        [5.96,1013,434,649,520,2,7,1.5], [7.2,994,430,570,481,4,3,1]
+        [0,660,347,647,446,11,-19,-6], [1.35,647,346,442,354,3,-6,-2],
+        [1.95,650,346,452,365,2,-4,-1], [2.86,660,391,824,634,4,6,1.5],
+        [4.46,666,402,764,632,1,4,1], [5.55,668,353,502,372,-1,-5,-1],
+        [6.6,660,346,577,401,-3,-8,-2]
       ],
-      moves: [[0,1171,433],[1,876,358],[1.12,876,358,1],[1.6,955,383],[2.47,982,386],
-        [3.31,1049,417],[4.22,1254,360],[4.34,1254,360,1],[4.79,1249,391],
-        [4.98,1249,391,1],[5.2,1249,391],[6.1,1189,492],[7.2,1219,532]],
+      moves: [[0,734,411],[1.72,528,346],[1.92,528,346,1],[2.27,517,351],
+        [3.19,495,409],[4.16,718,431],[6.6,801,447]],
       shot(t) {
-        add('plan');
-        if (t >= 1.15 && t < 2.49) add('context', 1, Math.floor(5.99 * clamp((t - 1.34) / 1.04)));
-        if (t >= 2.49) add(t < 5.05 ? 'long' : 'quant');
-        if (t > 4.32 && t < 5.08) add('cache', ramp(t, 4.32, 4.49) * (1 - ramp(t, 4.99, 5.08)));
+        // The real Live panel opens with the mic off. Scrub its native reveal in both directions.
+        const k = clamp((t - 1.95) / .98) * (1 - clamp((t - 4.55) / .93));
+        add('capsule', 1, Math.round(23 * k));
       }
-    },
-    {
-      tab: 'Fine-tuning', title: ['LoRA', 'Fine-Tuning'], seconds: 7.1, still: 5.89,
-      caption: 'DREN checks four training documents before you configure the LoRA adapter.',
-      cue: 3.57, detail: 'Rank 32 gives this adapter an estimated 66 million trainable parameters, double the count at rank 16.',
-      assets: 'tensors query tune-drag training rank adapt',
-      cut: [[0,16.69],[1.3,17.62],[2.07,18.13],[2.9,18.32],[3.62,18.8],[4.8,19.24],
-        [5.6,19.67],[6.43,19.78],[7.1,20.4]]
     }
   ];
 
@@ -327,21 +314,8 @@
         emblem.style.transform = `translate(${3*(bx - 114)}px,${3*(by - 114)}px) scale(${size/111.656})`;
       }
       if (t >= 6.76 && t < 8.56) add('swarm');
-      if (t > 8.36 && t < 11.49) add('team', ramp(t, 8.36, 8.56));
+      if (t > 8.36) add('team', ramp(t, 8.36, 8.56));
       drag('lens', 7.68, 8.36);
-      if (t > 11.29 && t < 13.46) add('model', ramp(t, 11.29, 11.49));
-      drag('insight-drag', 10.53, 11.29);
-      if (t > 13.27 && t < 15.16) add('arch', ramp(t, 13.27, 13.46));
-      drag('arch-drag', 12.74, 13.27);
-      if (t > 15.02 && t < 17.74) {
-        add('tensors', ramp(t, 15.02, 15.16));
-        if (t > 15.4 && t < 15.85) add('filter', 1, Math.floor(6 * (t - 15.4) / .45));
-        if (t >= 15.85) add('query');
-      }
-      if (t > 17.53) add('training', ramp(t, 17.53, 17.74));
-      drag('tune-drag', 17.12, 17.53);
-      menu('rank', 18.8, 19.25);
-      if (t >= 19.2) add('adapt');
     }
 
     let i = 0;
@@ -353,8 +327,8 @@
     const zoom = frameWidth / (3 * width);
     plane.style.transform = `perspective(${frameWidth * 1.12}px) rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${roll}deg) scale(${zoom}) translate(${-3*x}px,${-3*y}px)`;
     const visibility = chapter.moves ? 1 :
-      (1 - ramp(t, 4.4, 4.63) + ramp(t, 6.85, 7.35)) * (1 - ramp(t, 19.45, 20.13));
-    cursor(t, width, chapter.moves || gestures, visibility * (1 - ramp(time, chapter.seconds - .70, chapter.seconds)));
+      (1 - ramp(t, 4.4, 4.63) + ramp(t, 6.85, 7.35));
+    cursor(t, width, chapter.moves || gestures, visibility * (chapter.tab === 'Live' ? 1 - ramp(time, 3.2, 4.05) : 1 - ramp(time, chapter.seconds - .70, chapter.seconds)));
   }
 
   const rail = root.querySelector('.tour-chapters');
@@ -370,7 +344,10 @@
       const source = captures.get(name);
       if (!source.pending) {
         source.pending = new Promise((resolve, reject) => {
-          source.image.onload = resolve;
+          source.image.onload = () => {
+            if (source.image.decode) source.image.decode().then(resolve, reject);
+            else resolve();
+          };
           source.image.onerror = reject;
           source.image.src = 'assets/tour-' + name + '.webp';
         });
@@ -392,7 +369,6 @@
       }
     }
     paint(chapter, time);
-    chapter.button.style.setProperty('--progress', motion.matches ? 1 : Math.max(.012, elapsed / chapter.seconds));
   }
   function tick(now) {
     request = 0;
@@ -434,8 +410,8 @@
     }
     if (selection !== id) return;
     film[current].button.removeAttribute('aria-current');
-    film[current].button.style.removeProperty('--progress');
     current = next;
+    screen.classList.toggle('is-live', chapter.tab === 'Live');
     chapter.button.setAttribute('aria-current', 'true');
     const word = document.createElement('span');
     word.textContent = chapter.title[1];

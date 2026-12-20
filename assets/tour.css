@@ -71,6 +71,10 @@
   box-shadow: 0 0 1px 3px #e6c5ff77, 0 3px 1px 4px #512e89,
               0 28px 4px #140e22, 0 32px 4px #8054a980, 0 64px 120px 20px #090412;
 }
+.tour-screen.is-live {
+  background: transparent;
+  box-shadow: none;
+}
 .tour-plane img, .tour-plane span, .tour-pointer {
   position: absolute;
   display: block;
@@ -118,11 +122,6 @@
 .tour-chapters button {
   font: 500 clamp(14px, 1.13vw, 20px) / 1.2 "Bricolage Grotesque", sans-serif;
   letter-spacing: -.012em;
-  position: relative;
-  display: flex;
-  flex-flow: column;
-  gap: .85em;
-  align-items: center;
   min-height: 48px;
   padding: 12px 0;
   border: 0;
@@ -131,28 +130,8 @@
   cursor: pointer;
   transition: color .22s ease;
 }
-.tour-chapters button::before {
-  content: "";
-  display: block;
-  height: 3px;
-  width: 100%;
-  border-radius: 3px;
-  background: #3a3441;
-  transition: background .2s ease;
-}
-.tour-chapters button::after {
-  content: "";
-  position: absolute;
-  inset: 12px 0 auto;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(100deg, #fc6dbb, #b37aff);
-  box-shadow: 0 0 12px #dc54ff8f;
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left;
-}
 .tour-chapters button:is([aria-current], :hover, :focus-visible) { color: #fff6ff; }
-.tour-chapters button:is(:hover, [aria-current])::before { background: #735782; }
+.tour-chapters button[aria-current] { font-weight: 650; }
 .tour button:focus-visible { outline: 2px solid #ffadee; outline-offset: 3px; }
 .tour-toggle:focus-visible { outline-offset: -4px; }
 @media (max-width: 960px) {
@@ -183,7 +162,7 @@
       radial-gradient(ellipse 76% 64%, transparent 42%, #08080bd6);
   }
   .tour-chapters { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-inline: 5%; }
-  .tour-chapters button { font-size: clamp(12px, 3.28vw, 16px); gap: .6em; }
+  .tour-chapters button { font-size: clamp(11px, 3.12vw, 16px); }
 }
 @media (min-width: 590px) and (max-height: 540px) {
   .tour { scroll-margin-top: 6px; }
@@ -192,7 +171,7 @@
   .tour-copy h2 { font-size: min(5.25vw, 11svh); }
   .tour-copy p { font-size: clamp(12px, 1.94vw, 16px); line-height: 1.32; min-height: 5.28em; }
   .tour-chapters { margin: 0 3%; gap: .8vw; }
-  .tour-chapters button { font-size: clamp(11px, 1.78vw, 15px); }
+  .tour-chapters button { font-size: clamp(10px, 1.68vw, 15px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tour-toggle { display: none; }
