@@ -90,8 +90,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
   <link rel="stylesheet" href="assets/native-gallery.css?v=55f66b2c">
   <link rel="stylesheet" href="assets/explore.css?v=5eadeb0c">
-  <link rel="stylesheet" href="assets/tour.css?v=e47e7113">
-  <script defer src="assets/tour.js?v=7ed152b2"></script>
+  <link rel="stylesheet" href="assets/tour.css?v=de75ea06">
+  <script defer src="assets/tour.js?v=ccdb4c43"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c"></script>
   <script defer src="assets/explore.js?v=9b3dceb0"></script>
   <script defer src="assets/native-gallery.js?v=b4759a0b"></script>
@@ -188,9 +188,13 @@
       </figure>
     </section>
 
-    <section class="tour" id="tour" aria-label="A tour of DREN" hidden>
-      <div class="tour-pin">
-        <div class="tour-frame" role="img" aria-label="In a read-only workspace, the cursor selects Agent and opens Agent Swarm to view the planned Analyst, Critic and Editor roles. Model insights shows Qwen3-4B’s architecture and query projection tensors. In Fine-tune, the LoRA rank changes from 16 to 32 on four sample documents.">
+    <section class="tour" id="tour" aria-label="DREN feature film" hidden>
+      <div class="tour-stage">
+        <div class="tour-copy">
+          <h2></h2>
+          <p></p>
+        </div>
+        <div class="tour-frame">
           <div class="tour-plane" aria-hidden="true">
             <div class="tour-screen"></div>
             <svg class="tour-pointer" width="84" height="96" viewBox="0 0 28 32" fill="none">
@@ -198,8 +202,10 @@
               <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" fill="white" stroke="white" stroke-width=".75" stroke-linejoin="round"/>
             </svg>
           </div>
+          <button class="tour-toggle" type="button" aria-label="Pause feature film"></button>
         </div>
       </div>
+      <nav class="tour-chapters" aria-label="Film chapters"></nav>
     </section>
 
     <section class="research" id="research" aria-labelledby="research-title">
