@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bounded recursive self-improvement | DREN Labs</title>
+  <meta name="description" content="DREN Labs experimental data, paired comparisons and evaluation methodology for ticket routing, intent matching and teacher replacement in language models.">
+  <link rel="canonical" href="https://drenlabs.github.io/assets/bounded-rsi.html">
+  <link rel="icon" type="image/svg+xml" href="dren-mark.svg">
+  <link rel="stylesheet" href="native-gallery.css?v=5de03cc5">
+  <style>
+    body { color: #e1dce8; font-size: clamp(17px, 1.44vw, 19px); line-height: 1.54; letter-spacing: -.013em; }
+    main { width: min(90%, 860px); padding: 0 0 8vh; }
+    a { color: #f3c4ee; text-underline-offset: .23em; text-decoration-color: #edbcff6b; }
+    a:hover, a:focus-visible { color: white; text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    header, footer, .jump { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: .91em; }
+    header { padding: 25px 0; border-bottom: 1px solid #fff2; }
+    header a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #f9edf8; font-weight: 550; }
+    header a + a { color: #d7c5f4; font-weight: 450; }
+    h1, #methodology h2 { display: block; white-space: normal; margin: .65em 0 .32em; color: #fff5fd; font-size: clamp(42px, 7vw, 78px); line-height: 1.02; font-weight: 570; letter-spacing: -.068em; text-wrap: balance; text-shadow: none; }
+    em { font-style: normal; color: #e5c4ff; background: linear-gradient(110deg,#ffa7db,#ffdbf6 42%,#b699fc); background-clip: text; -webkit-text-fill-color: transparent; }
+    h2, h3 { color: #fff4fd; font-size: clamp(27px, 3.2vw, 39px); font-weight: 540; line-height: 1.1; margin: 0 0 .48em; letter-spacing: -.045em; text-wrap: balance; }
+    p { margin: .7em 0; max-width: 72ch; text-wrap: pretty; }
+    .introtext { font-size: 1.12em; max-width: 60ch; line-height: 1.44; }
+    .status, .note, footer, .jump { color: #c1b8cd; font-size: .88em; }
+    .status { line-height: 1.55; }
+    section.study, #methodology, footer { border-top: 1px solid #f1d6ff24; margin-top: clamp(34px,5vw,58px); padding-top: clamp(28px,4vw,46px); }
+    .jump { margin-bottom: 2em; }
+    #methodology h2 { margin-top: 0; }
+    #methodology h3 { margin-top: 1.5em; font-size: 1.5em; }
+    strong { font-weight: 580; color: #ffeffe; }
+    table { border-collapse: collapse; width: 100%; margin: 1.3em 0 .8em; font-size: .93em; line-height: 1.3; }
+    th, td { text-align: right; padding: .78em .35em; border-bottom: 1px solid #fff2; font-variant-numeric: tabular-nums; }
+    th:first-child { text-align: left; padding-left: 0; }
+    tr > :last-child { padding-right: 0; }
+    th { font-weight: 450; }
+    thead th { color: #c3b9ce; font-size: .89em; vertical-align: bottom; }
+    td:last-child { color: #f9daf7; }
+    td span { white-space: nowrap; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; margin: 1.25em 0 0; font-size: .94em; }
+    .downloads a { font-weight: 540; }
+    .downloads small { color: #c6bad3; padding-left: .3em; font-size: .85em; }
+    .downloads a::before { content: '↓'; display: inline-block; margin-right: .38em; }
+    @media(max-width:600px) {
+      main { width: 91%; }
+      table { font-size: clamp(13px,3.62vw,16px); }
+      th,td { padding: .84em .22em; }
+      td span { display: block; font-size: .95em; }
+      header { padding: 16px 0; font-size: .83em; }
+      .downloads { display: grid; }
+      .status time { display: block; margin-bottom: .25em; }
+      .status b { display: none; }
+    }
+    @media(forced-colors:active) { em { -webkit-text-fill-color: CanvasText; } }
+  </style>
+</head>
+<body id="data">
+  <main>
+    <header>
+      <a href="../#research"><img src="dren-mark.svg" width="36" height="36" alt="">DREN Labs</a>
+      <a href="#methodology">Evaluation Methodology ↓</a>
+    </header>
+    <h1>Experimental <em>Data</em></h1>
+    <p class="introtext">We measured two bounded gains, one in routing support tickets and one in teaching students to match requests. When we trained entire language models, continuing to replace the teacher showed no clear benefit.</p>
+    <p class="status"><time datetime="2026-12-19">December 19, 2026</time> <b aria-hidden="true">·</b> Internally evaluated, pending independent replication.</p>
+
+    <section class="study" aria-labelledby="routing">
+      <h2 id="routing">Learning to route a ticket</h2>
+      <p>After 12 rounds of self-editing, the network helped a new classifier route <strong>79.49%</strong> of tickets correctly. With the original network still writing edits, accuracy was <strong>62.80%</strong>. That control performed worse than a network left untouched.</p>
+      <table aria-label="Routing accuracy and paired differences in percentage points">
+        <thead><tr><th scope="col">Comparison</th><th scope="col">Active</th><th scope="col">Control</th><th scope="col">Gain in points<br>99.5% interval</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Round 12 vs. original writer</th><td>79.49%</td><td>62.80%</td><td>+16.69 <span>[+11.79, +21.97]</span></td></tr>
+          <tr><th scope="row">Round 12 vs. untouched model</th><td>79.49%</td><td>70.64%</td><td>+8.85 <span>[+6.12, +12.12]</span></td></tr>
+          <tr><th scope="row">Round 48 vs. round 12 writer</th><td>59.40%</td><td>59.81%</td><td>−0.40 <span>[−1.89, +0.81]</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">The untouched comparison was added after viewing the results. Round 48 averages two different tests equally. The scores across rounds use different test conditions. All differences use unrounded values.</p>
+      <p>With the routing rule unchanged, continued editing cost 2.23 points. With the rule changed, it gained 1.42. The combined interval excludes the planned one-point gain. A simple rule that knew the possible fields and used all the evidence scored 100% on the stable task.</p>
+      <div class="downloads"><a href="dren-routing.zip" download>Routing data and histories</a><small>ZIP · 2.9 MB</small></div>
+    </section>
+
+    <section class="study" aria-labelledby="matching">
+      <h2 id="matching">Teaching a successor to teach</h2>
+      <p>Each teacher matched Portuguese requests with the same intent. Its student learned from those matches and took over. To test what survived two more handoffs, we let the final teacher teach a fresh student, who then taught another. We measured that second student’s accuracy.</p>
+      <table aria-label="Second student accuracy after 48 handoffs">
+        <thead><tr><th scope="col">Control</th><th scope="col">Active</th><th scope="col">Control score</th><th scope="col">Gain in points<br>99.5% interval</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Original teacher</th><td>62.79%</td><td>53.17%</td><td>+9.63 <span>[+9.15, +10.10]</span></td></tr>
+          <tr><th scope="row">Teacher held at round 32</th><td>62.79%</td><td>61.83%</td><td>+0.96 <span>[+0.72, +1.20]</span></td></tr>
+          <tr><th scope="row">Inherit earlier weights</th><td>62.79%</td><td>62.77%</td><td>+0.03 <span>[−0.17, +0.22]</span></td></tr>
+        </tbody>
+      </table>
+      <p>Replacement beat the original teacher in all 48 paired histories. Most of that advantage was already present by round 32. Carrying the previous weights forward while replacing the teacher gave almost the same score.</p>
+      <div class="downloads"><a href="dren-matching.zip" download>Matching data and histories</a><small>ZIP · 1.0 MB</small></div>
+    </section>
+
+    <section class="study" aria-labelledby="language">
+      <h2 id="language">Replacing an entire language model</h2>
+      <p>In the December 19 study, both groups kept training through eight rounds. One group replaced its teacher each round. The other kept the teacher from round four. We compared how well their second students predicted the next byte of unseen text.</p>
+      <table aria-label="Effect of continued teacher replacement on the second student’s loss in nats per byte">
+        <thead><tr><th scope="col">Teacher → students</th><th scope="col">Wins</th><th scope="col">Loss difference<br>and interval</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">336K → 336K</th><td>13 / 32</td><td>+0.00069 <span>[−0.01375, +0.01513]</span></td></tr>
+          <tr><th scope="row">9.09M → 9.09M</th><td>4 / 8</td><td>+0.00451 <span>[−0.01541, +0.02442]</span></td></tr>
+          <tr><th scope="row">9.09M → 336K</th><td>4 / 8</td><td>+0.00257 <span>[−0.00958, +0.01473]</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Negative differences favor replacement. The first interval is 99%. Both larger-teacher comparisons are exploratory with 95% intervals and reuse the same eight teachers.</p>
+      <p>For small models, average loss was <strong>2.84374</strong> with replacement and <strong>2.84306</strong> with a fixed teacher, in nats per byte. Both improved over testing the round-four model directly. The interval rules out the targeted 0.020 reduction from replacement alone. Smaller effects remain possible.</p>
+      <div class="downloads"><a href="dren-language.zip" download>Language model data and histories</a><small>ZIP · 15.9 MB</small></div>
+      <p class="note">The main archive includes all scores and raw second-student measurements. Additional per-byte measurements are available for the <a href="dren-language-teacher.zip" download>teacher (15.1 MB)</a> and <a href="dren-language-student.zip" download>first student (15.0 MB)</a>.</p>
+    </section>
+
+    <section id="methodology" aria-labelledby="methods-title">
+      <div class="jump"><a href="#data">↑ Experimental Data</a><time datetime="2026-12-19">December 19, 2026</time></div>
+      <h2 id="methods-title">Evaluation <em>Methodology</em></h2>
+      <p class="introtext">We use “bounded recursive self-improvement” for a measured gain within a fixed task and training budget, where a model’s changes affect how it makes later changes or teaches its successors.</p>
+      <p>Researchers chose the tasks, learning rules, budgets and tests. The experiments leave open whether a system can keep improving its ability to improve as the task or model grows.</p>
+      <p class="status">All results are internally evaluated, pending independent replication.</p>
+
+      <h3>How we tested self-editing</h3>
+      <p><strong>Task.</strong> In each synthetic organization, one of three structured fields determines the queue for a ticket. Every team uses its own four queue labels. The network sees four labeled pairs of tickets per round. It edits one 8 × 8 matrix, and the edited network writes the next change. Every proposal takes effect without screening.</p>
+      <p><strong>Training.</strong> The pilot used 12 independent fits. The confirmation used 48 new fits of a 1,751-parameter network. Each received 400 updates with batches of 64 simulated organizations. Initialization seeds were 819402–819413 and 820402–820449 respectively. The archive lists separate data seeds.</p>
+      <p><strong>Exam.</strong> Each fit faced the same 384 new organizations, balanced across the three fields. The writer used one more packet to create an editor from a fresh copy of the starting network. The editor built a classifier with four labeled examples. We scored 64 unseen tickets per team. The fixed writer kept changing its recipient using the same evidence. The untouched control skipped the editing rounds.</p>
+      <p><strong>Controls.</strong> The pilot gained 9.46 points with the same field and lost 7.57 when the field changed at the exam. For the confirmation we set two primary comparisons in advance. At round 12 we compared against the original writer. We then copied the round-12 state and compared continued self-editing with a writer held there for 36 more rounds. In one test the relevant field stayed the same. In the other it changed at the start of those 36 rounds.</p>
+      <p><strong>Uncertainty.</strong> We resampled fits and shared organizations independently, drawing organizations within each original field. We kept arms and both later tests paired. We used 16,000 bootstrap draws with seeds 22380473 for the pilot and 29746111 for confirmation. The central 99.5% intervals give approximately 99% joint coverage for the two primary confirmation contrasts. The round-48 contrast weights the two tests equally.</p>
+      <p><strong>History.</strong> The pilot includes scores at rounds 0, 1, 4, 8 and 12. The confirmation scored rounds 12 and 48. State fingerprints identify every generation across the 384 organizations. They cannot supply accuracy at untested rounds. We reconstructed individual correct or incorrect outcomes and checked every total against the saved counts.</p>
+
+      <h3>How we tested successive teachers</h3>
+      <p><strong>Task.</strong> A trainable layer with 16,384 parameters used fixed Qwen3-4B representations of Portuguese requests from MASSIVE 1.1. The teacher paired two shuffled sets of 24 requests. Each intent had exactly one match. This structure supplied weak supervision. A fresh student learned the teacher’s proposed matches and became the next teacher.</p>
+      <p><strong>Budget.</strong> We sampled 48 paired histories in three blocks of 16 with seeds 7192483–7192485 and split seed 141291. Each arm saw 5,376 batches across 48 rounds. Batches per round rose from 48 to 96 to 192 in groups of 16 rounds. An even schedule used 112 throughout. Other controls held the teacher at rounds 0, 4, 16 or 32, or let students inherit the prior weights.</p>
+      <p><strong>Exam.</strong> Two fresh students learned in succession for 96 batches each on separate requests. We measured the second student’s intent accuracy over 16 episodes with 32 practiced intents. Each intent had two labeled examples and four test requests per episode. The resulting 2,048 decisions form one history’s score. Requests can recur across histories.</p>
+      <p><strong>Uncertainty.</strong> We calculated two-sided 99.5% paired Student’s t intervals across histories for a family of ten planned comparisons. The download covers the six controls for this Portuguese configuration. The advantage over holding the teacher at round 32 fell below the planned one-point threshold on average. There was no clear advantage over inheriting weights. Generalization beyond these fixed features and task remains uncertain.</p>
+
+      <h3>How we tested whole language models</h3>
+      <p><strong>Correction.</strong> An earlier experiment used a randomly initialized model for part of its teaching feedback. That confounded its comparison with training without advice. We corrected the feedback before any completed trial or exam in this study. The tables include every assigned trial of the corrected study.</p>
+      <p><strong>Models.</strong> We trained byte-level Transformers from random initialization. The 335,904-parameter model used 32 paired seeds, 81211–81242. The 9,094,272-parameter model used the first eight. The larger teachers also took an exam with small students. These repeated exams share trained teachers. Depth and learning rate differed across sizes.</p>
+      <p><strong>Budget.</strong> Each model trained for 128 initial updates and eight rounds of 48 more. Each update used 18 sequences of 80 target bytes, giving 737,280 targets per path. Students inherited weights and received feedback about their own teaching. Both paths used the same teacher through round five. Round six was the first time identical students received different advice.</p>
+      <p><strong>Exam.</strong> Each final model taught a fresh student for 64 steps. That student alone taught the second for 64 steps. Each used eight separate practice batches repeatedly. We measured the second student’s mean negative log probability of the correct next byte on 216 reserved passages of 80 bytes each, equally divided among natural history, arts and user requests. Additional controls tested the fourth model directly, training without teacher predictions and ordinary AdamW training.</p>
+      <p><strong>Uncertainty.</strong> We subtracted fixed-teacher loss from replacement loss for each seed and calculated a two-sided 99% paired Student’s t interval across the 32 differences. Each of four test panels was reused eight times. Mean differences by panel were −0.01443, +0.01343, +0.01521 and −0.01147 nats per byte. The interval is conditional on these panels. Equal text exposure does not imply equal compute.</p>
+
+      <h3>What readers can check</h3>
+      <p>Each download includes a data dictionary, numeric records and checksums. The tables contain trial assignments, scores, controls and generation histories. The arrays contain individual outcomes. Use unrounded values and average within a fitted history before comparing paired trials.</p>
+      <p>These records support independent recalculation of the reported statistics. The training algorithms, model weights and underlying implementation remain private, so these files alone cannot reproduce training.</p>
+    </section>
+    <footer><a href="../#research">← DREN Labs</a><a href="#data">Experimental Data ↑</a></footer>
+  </main>
+</body>
+</html>

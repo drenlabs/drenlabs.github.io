@@ -467,7 +467,29 @@ figcaption p {
   line-height: 1.49;
   text-wrap: pretty;
 }
-.lab-story p span { white-space: nowrap; }
+.evidence {
+  display: flex;
+  align-items: baseline;
+  gap: 0 clamp(18px, 1.65vw, 32px);
+  flex-wrap: wrap;
+  margin: 10px 0 0;
+  font-size: clamp(15px, 1.16vw, 18px);
+  letter-spacing: -.014em;
+  font-weight: 540;
+}
+.evidence a {
+  padding: 8px 0;
+  color: #ffbfe4;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #f2b7ff72;
+  text-underline-offset: .29em;
+}
+.evidence a + a { color: #d5c0ff; }
+.evidence a:is(:hover, :focus-visible) {
+  color: white;
+  text-decoration-color: currentColor;
+}
+.evidence a:focus-visible { outline: 2px solid #eebfff; outline-offset: 3px; }
 .lab-story small {
   margin-top: 1.45em;
   color: #c7bed4;
