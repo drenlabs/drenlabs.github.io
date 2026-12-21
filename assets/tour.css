@@ -21,12 +21,18 @@
   pointer-events: none;
 }
 .tour-copy h2 {
+  display: flex;
+  align-items: center;
+  gap: .47em;
   font-size: clamp(17px, 1.6vw, 25px);
   font-weight: 480;
   letter-spacing: -.026em;
   color: #d5c6de;
   margin-bottom: .85em;
 }
+.tour-copy h2 svg { width: 1.14em; fill: none; stroke: #f0bde9; stroke-width: 1.4; }
+.tour-copy h2 svg path { fill: #f0bde9; stroke-linejoin: round; }
+.tour-copy h2 span { font-size: .8em; color: #c4b5d0; font-variant-numeric: tabular-nums; }
 .tour-copy h3 {
   margin: 0;
   font-size: clamp(43px, 5.25vw, 96px);
@@ -146,7 +152,7 @@
   .tour-copy { left: 4.5%; width: 33%; }
   .tour-copy h3 { font-size: 5.6vw; }
   .tour-chapters { margin-inline: 4.5%; }
-  .tour-chapters button { font-size: 13px; }
+  .tour-chapters button { font-size: 14px; }
 }
 @media (max-width: 760px) and (min-height: 541px), (max-width: 589px) {
   .tour { margin-top: clamp(64px, 9svh, 96px); scroll-margin-top: max(12px, 4svh); }
@@ -160,6 +166,7 @@
     transform: none;
     text-align: center;
   }
+  .tour-copy h2 { justify-content: center; }
   .tour-copy h3 { font-size: clamp(29px, 8.65vw, 50px); white-space: nowrap; }
   .tour-copy h3 span { display: inline; }
   .tour-copy p { font-size: clamp(15px, 3.75vw, 18px); max-width: 27em; margin: 14px auto 0; text-wrap: balance; }
@@ -171,6 +178,10 @@
   }
   .tour-chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: 5%; }
   .tour-chapters button { font-size: clamp(13px, 3.55vw, 16px); }
+}
+@media (max-width: 464px) {
+  .tour-chapters { grid-template-columns: 1fr 1fr; }
+  .tour-chapters button { font-size: 15px; }
 }
 @media (min-width: 590px) and (max-height: 540px) {
   .tour { scroll-margin-top: 6px; }

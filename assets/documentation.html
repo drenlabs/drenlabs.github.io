@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080B">
+  <title>DREN documentation | DREN Labs</title>
+  <meta name="description" content="Explore DREN’s desktop tour and four interactive examples for model inspection, tensor values, dataset repair and LoRA settings.">
+  <link rel="canonical" href="https://drenlabs.github.io/assets/documentation.html">
+  <link rel="icon" href="dren-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="native-gallery.css">
+  <style>
+    body { color: #e1dce8; font-size: clamp(17px, 1.42vw, 19px); line-height: 1.5; letter-spacing: -.015em; }
+    main { width: min(90%, 900px); padding: 0 0 5vh; }
+    header, footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; padding-block: 24px; font-size: .91em; }
+    a { color: #f5c3ed; text-underline-offset: .23em; text-decoration-color: #edbcff6b; }
+    a:is(:hover,:focus-visible) { color: #fff; text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    header { border-bottom: 1px solid #f1d6ff24; }
+    header a, footer a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 530; }
+    header a { text-decoration: none; }
+    header a:first-child { color: #fff0fc; }
+    h1 { display: block; white-space: normal; margin: .85em 0 .35em; font-size: clamp(32px, 7.7vw, 78px); line-height: 1.04; font-weight: 570; letter-spacing: -.068em; text-shadow: none; color: #fff5fd; }
+    h1 span { color: #e5c4ff; background: linear-gradient(110deg,#ffa7db,#ffdbf6 42%,#b699fc); background-clip: text; -webkit-text-fill-color: transparent; }
+    p { margin: 0; text-wrap: pretty; }
+    main > p { max-width: 66ch; margin-bottom: clamp(30px, 4vw, 48px); }
+    p + p { margin-top: .65em; }
+    section { display: grid; grid-template-columns: 29% 1fr; gap: 5%; padding-block: clamp(22px, 3vw, 33px); border-top: 1px solid #f1d6ff24; }
+    h2 { color: #fff4fd; font-size: clamp(24px, 2.05vw, 29px); font-weight: 540; line-height: 1.18; letter-spacing: -.045em; }
+    h2 a { color: inherit; text-decoration: none; }
+    h2 a span { font-size: .71em; color: #ebbce5; vertical-align: .1em; }
+    h2 a:is(:hover,:focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; }
+    strong { color: #fff4fc; font-weight: 580; }
+    p a, p strong { white-space: nowrap; }
+    code { font-size: .88em; color: #f1dcff; }
+    kbd { font: inherit; font-weight: 570; color: #fff4fc; }
+    footer { border-top: 1px solid #f1d6ff24; }
+    @media (max-width: 760px) {
+      section { grid-template-columns: 1fr; gap: 12px; }
+      header, footer { padding-block: 14px; }
+      h1 { font-size: 8.4vw; margin-block: 1em .54em; }
+    }
+    @media (forced-colors: active) { h1 span { -webkit-text-fill-color: CanvasText; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../"><img src="dren-mark.svg" width="36" height="36" alt="">DREN Labs</a>
+      <a href="roadmap.html">Roadmap</a>
+    </header>
+    <h1>DREN <span>documentation</span></h1>
+    <p>DREN is an experimental desktop app for inspecting language models, preparing training data and working with AI agents. The desktop download isn’t available yet.</p>
+    <section>
+      <h2>Getting started</h2>
+      <div>
+        <p>Watch the <a href="../#tour">desktop tour</a> or <a href="../#demos">try the four demos</a> in your browser. Press and hold the desktop preview or either research recording to magnify a detail.</p>
+        <p>Hover over an interactive demo to use its controls in place. Choose <strong>Try it</strong> or <strong>Expand</strong> for a larger view.</p>
+        <p>With a keyboard, press <kbd>Tab</kbd> to reach a demo and <kbd>Enter</kbd> to open it. Press <kbd>Escape</kbd> or choose <strong>Back to video</strong> to return to the recording.</p>
+      </div>
+    </section>
+    <section>
+      <h2><a href="../#inspect">Model inspection <span aria-hidden="true">↗</span></a></h2>
+      <p>Choose a prompt from three recorded Qwen3-4B runs. Compare first-token probabilities under <strong>Tokens</strong>. In <strong>Hidden states</strong>, select a layer to inspect its activations at the final prompt token.</p>
+    </section>
+    <section>
+      <h2><a href="../#tensors">Tensor explorer <span aria-hidden="true">↗</span></a></h2>
+      <p>Search for <code>q_proj</code> and select the weight tensor in layer 0. The histogram shows a sample of 256 decoded weights. Enter an offset from 0 to 255 to read an individual value.</p>
+    </section>
+    <section>
+      <h2><a href="../#dataset-doctor">Dataset Doctor <span aria-hidden="true">↗</span></a></h2>
+      <p>In the sample <code>planets.jsonl</code>, choose <strong>Accept repair</strong> to remove the trailing comma. Choose <strong>Omit line</strong> on the duplicate. You should have three valid examples. <strong>Reset</strong> restores the original four.</p>
+    </section>
+    <section>
+      <h2><a href="../#fine-tuning">LoRA fine-tuning <span aria-hidden="true">↗</span></a></h2>
+      <p>Change the rank, target modules or block range to see the adapter’s parameter count. In <strong>Comparison</strong>, test an expected answer against two sample replies. The demo doesn’t train a model.</p>
+    </section>
+    <footer>
+      <a href="bounded-rsi.html#data">Experimental Data</a>
+      <a href="bounded-rsi.html#methodology">Evaluation Methodology</a>
+    </footer>
+  </main>
+</body>
+</html>

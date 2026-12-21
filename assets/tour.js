@@ -72,6 +72,13 @@
   make('lens', 325, 29, 299, 66, 5, 6);
   make('team', 250, 0, 820, 413);
   make('editor', 250, 0, 820, 413);
+  // End the two role-list shots at the column divider. The neighbouring
+  // detail pane is only partially present in these native captures.
+  for (const name of ['team', 'editor']) {
+    const {node} = captures.get(name);
+    node.style.mask = 'linear-gradient(to right, black 73%, transparent) top left / 59% 22% no-repeat, ' +
+                      'linear-gradient(to right, black 69%, transparent) top left / 40% 100% no-repeat';
+  }
   make('library', 700, 0, 620, 760);
   make('doc0', 700, 0, 620, 760);
   make('doc1', 700, 0, 620, 760);
@@ -113,14 +120,14 @@
 
   const film = [
     {
-      tab: 'Harness', title: ['Agent', 'Harness'], seconds: 7.2, still: 7.14,
+      title: ['Agent', 'Harness'], seconds: 7.2, still: 7.14,
       caption: 'Give an agent read-only access to review a training file.',
       assets: 'chat mode ask permissions agent typing',
       lens: [
-        [0,560,422,690,435,10,-14,-4], [.95,501,462,426,306,4,-8,-2],
-        [1.67,508,504,399,251,1,-6,-1], [2.36,705,425,1072,752,13,1,1],
+        [0,560,422,690,435,10,-14,-4], [.95,519,460,515,355,4,-8,-2],
+        [1.67,519,491,482,322,1,-6,-1], [2.36,763,425,1198,947,10,1,1],
         [3.02,1078,346,527,349,3,9,2], [3.83,1096,363,467,334,3,7,2],
-        [4.45,830,394,1036,722,9,2,1], [5.23,501,431,588,362,2,-6,-1],
+        [4.45,769,394,1208,945,9,2,1], [5.23,501,431,588,362,2,-6,-1],
         [7.2,505,448,512,351,3,-9,-2]
       ],
       moves: [[0,715,402],[.86,495,456],[1,495,456,1],[1.47,493,528],[1.73,493,528,1],
@@ -135,18 +142,18 @@
       }
     },
     {
-      tab: 'Swarm', title: ['Agent', 'Swarm'], seconds: 10.3, still: 7.84,
+      title: ['Agent', 'Swarm'], seconds: 10.3, still: 7.84,
       caption: 'Open Agent Swarm from the + menu.',
       cue: 5.58, detail: 'Preview the roles of the analyst, critic and editor.',
       assets: 'agent typing plus blur flight swarm lens team editor',
       lens: [
-        [0,505,448,512,351,3,-9,-2], [.88,455,484,372,266,4,-5,-1],
-        [1.64,531,555,530,385,5,6,2], [2.14,526,533,493,342,2,7,1],
-        [2.32,449,504,338,241,3,4,-1], [3.88,795,400,293,188,0,0,0],
+        [0,505,448,512,351,3,-9,-2], [.88,504,505,545,368,4,-5,-1],
+        [1.64,524,553,607,396,3,4,1], [2.22,524,555,593,377,2,5,1],
+        [2.32,480,516,512,360,3,4,-1], [3.88,795,400,293,188,0,0,0],
         [4.22,795,400,320,204,0,0,0], [4.85,703,304,1084,737,5,9,3],
-        [5.52,499,125,656,412,7,11,4], [6.21,451,83,450,319,6,9,2],
-        [7.11,465,90,415,295,2,6,1], [7.85,459,150,486,352,2,-4,-1],
-        [8.71,446,169,435,308,2,-6,-2], [10.3,482,172,528,363,4,-10,-3]
+        [5.52,469,115,652,443,6,9,3], [6.21,439,87,506,357,5,8,2],
+        [7.11,445,90,460,344,2,6,1], [7.85,434,129,546,371,2,-4,-1],
+        [8.71,421,137,506,355,2,-6,-2], [10.3,432,131,555,398,3,-7,-2]
       ],
       moves: [[0,601,461],[.79,410,487],[.94,410,487,1],[1.38,487,530],[1.95,503,532],
         [2.15,503,532,1],[2.32,505,531],[4.97,704,365],[6.1,396,61],[6.3,396,61,1],
@@ -166,7 +173,7 @@
           add('blur', ease(k/.44) * fade);
           const emblem = add('flight', fade * ramp(t, 2.32, 2.44));
           emblem.style.transform = `translate(${3*(bx-114)}px,${3*(by-114)}px) scale(${size/111.656})`;
-          if (t < 3.88) return [bx + 38*(1-u), by + 17*(1-u), 115*Math.sin(Math.PI*u)];
+          if (t < 3.88) return [bx + 69*(1-u), by + 29*(1-u), 115*Math.sin(Math.PI*u)];
         }
         if (t > 7.13 && t < 8.86) add('team', ramp(t, 7.13, 7.38));
         if (t >= 8.64) add('editor', ramp(t, 8.64, 8.86));
@@ -177,7 +184,7 @@
       }
     },
     {
-      tab: 'Documents', title: ['Document', 'Sources'], seconds: 5.9, still: 3.74,
+      title: ['Document', 'Sources'], seconds: 5.9, still: 3.74,
       caption: 'Choose which notes DREN can use in the next reply.',
       assets: 'library doc0 doc1',
       lens: [
@@ -194,38 +201,43 @@
       }
     },
     {
-      tab: 'Web', title: ['Web', 'Access'], seconds: 7.6, still: 1.41,
+      title: ['Web', 'Access'], seconds: 7.6, still: 1.41,
       caption: 'Inspect the visible structure of a page in DREN’s browser.',
       assets: 'browser markup',
       lens: [
-        [0,565,314,853,615,5,-12,-4],[1.56,748,416,1168,770,5,-6,-2],
-        [2.5,1117,207,855,519,-3,10,3],[3.34,1222,150,352,215,-5,9,3],
-        [3.68,1212,154,397,275,-4,6,1],[4.57,862,382,1309,972,5,1,0],
-        [5.64,528,565,669,440,4,-8,-1],[7.60,502,594,520,388,2,-7,-1]
+        [0,670,350,1085,823,5,-7,-3],[1.56,735,416,1256,911,4,-5,-2],
+        [2.5,1117,158,735,460,-3,9,3],[3.34,1222,129,392,296,-3,7,2],
+        [3.68,1212,130,410,309,-4,6,1],[4.57,704,382,1433,1140,5,1,0],
+        [5.64,694,501,1296,975,4,-3,-1],[7.60,699,542,1160,925,2,-2,-1]
       ],
       moves:[[0,552,294],[1.5,713,417],[3.09,1257,142],[3.33,1257,142,1],
         [3.62,1240,154],[5.45,517,534],[7.6,600,635]],
       shot(t) {
-        if (t < 3.61) add('browser');
+        if (t < 3.61) add('browser').style.filter = '';
         if (t >= 3.37) add('markup',ramp(t,3.37,3.61));
       }
     },
     {
-      tab: 'Desktop', title: ['Floating', 'Chat'], seconds: 7.65, still: 6.99,
+      title: ['Floating', 'Chat'], seconds: 7.65, still: 6.99,
       caption: 'Drag the floating chat to either side of DREN to dock it.',
       assets: 'browser bubble floating edge docked',
       lens: [
-        [0,703,414,889,529,4,-12,-4],[1.02,734,377,355,237,3,-5,-1],
-        [2.04,730,363,758,508,4,-4,-1],[2.76,716,348,566,384,3,-3,0],
-        [3.62,708,173,574,378,2,6,1],[4.86,971,236,999,628,3,9,2],
-        [5.47,1070,332,951,610,3,7,2],[6.89,1049,509,765,506,4,10,3],
+        [0,684,412,1134,850,4,-8,-3],[1.02,734,394,469,326,3,-5,-1],
+        [2.04,724,392,737,503,4,-4,-1],[2.76,716,386,642,464,3,-3,0],
+        [3.62,700,292,975,545,2,6,1],[4.86,1010,393,1094,644,3,8,2],
+        [5.47,1063,478,1146,699,3,7,2],[6.89,1064,508,785,516,4,8,2],
         [7.65,1023,519,918,563,4,8,2]
       ],
       moves:[[0,577,333],[1.01,737,381],[1.22,737,381,1],[1.84,765,437],
         [2.76,801,438],[3.59,708,143],[3.87,708,143,1],[5.20,1082,263,1],
         [5.42,1082,263],[6.31,1159,392],[7.65,1180,553]],
       shot(t) {
-        if (t < 5.69) add('browser');
+        if (t < 5.69) {
+          // Pull the underlying article out of focus while the chat moves.
+          const fade = ramp(t,.08,.74) - .5*ramp(t,4.4,5.6);
+          const backdrop = add('browser', 1 - .67*fade);
+          backdrop.style.filter = 'blur(' + 12 * fade + 'px)';
+        }
         const open=ramp(t,1.23,1.67);
         if (open < 1) add('bubble',1-open);
         if (open > 0 && t < 5.69) {
@@ -240,13 +252,13 @@
       }
     },
     {
-      tab: 'Live', title: ['DREN', 'Live'], seconds: 6.6, still: 4.27,
+      title: ['DREN', 'Live'], seconds: 6.6, still: 4.27,
       caption: 'Voice control for your laptop is experimental and still under development.',
       assets: 'capsule',
       lens: [
-        [0,660,347,647,446,11,-19,-6], [1.35,647,346,442,354,3,-6,-2],
-        [1.95,650,346,452,365,2,-4,-1], [2.86,660,391,824,634,4,6,1.5],
-        [4.46,666,402,764,632,1,4,1], [5.55,668,353,502,372,-1,-5,-1],
+        [0,660,347,647,446,11,-19,-6], [1.35,651,346,479,380,3,-6,-2],
+        [1.95,650,346,536,427,2,-4,-1], [2.86,646,388,847,661,4,6,1.5],
+        [4.46,648,402,787,649,1,4,1], [5.55,664,353,529,421,-1,-5,-1],
         [6.6,660,346,577,401,-3,-8,-2]
       ],
       moves: [[0,734,411],[1.72,528,346],[1.92,528,346,1],[2.27,517,351],
@@ -264,7 +276,9 @@
     const portrait = ramp(aspect, 1.50, .90);
     visible.clear();
     const [x, y, extra] = chapter.shot(time) || [cx, cy, 0];
-    const width = mix(wide, narrow, portrait) + extra * (1 - .57 * portrait);
+    // Short ultrawide stages need additional vertical headroom at close range.
+    const headroom = Math.max(1, aspect / 1.86);
+    const width = (mix(wide, narrow, portrait) + extra * (1 - .57 * portrait)) * headroom;
 
     let i = 0;
     for (const node of visible) {
@@ -275,7 +289,7 @@
     const zoom = frameWidth / (3 * width);
     plane.style.transform = `perspective(${frameWidth * 1.12}px) rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${roll}deg) scale(${zoom}) translate(${-3*x}px,${-3*y}px)`;
     const visibility = chapter.pointer ? chapter.pointer(time) : 1;
-    const hideAt = chapter.tab === 'Live' ? 3.2 : chapter.seconds - .65;
+    const hideAt = chapter.title[1] === 'Live' ? 3.2 : chapter.seconds - .65;
     cursor(time, width, chapter.moves, visibility * (1 - ramp(time, hideAt, hideAt + .65)));
   }
 
@@ -359,10 +373,10 @@
     if (selection !== id) return;
     film[current].button.removeAttribute('aria-current');
     current = next;
-    screen.classList.toggle('is-live', chapter.tab === 'Live');
+    screen.classList.toggle('is-live', chapter.title[1] === 'Live');
     chapter.button.setAttribute('aria-current', 'true');
     const word = document.createElement('span');
-    word.textContent = chapter.title[1];
+    word.textContent = chapter.title.at(-1);
     title.replaceChildren(chapter.title[0] + ' ', word);
     description.textContent = '';
     elapsed = 0;
@@ -385,8 +399,7 @@
     chapter.track = path(chapter.lens);
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = chapter.tab;
-    button.setAttribute('aria-label', chapter.title.join(' '));
+    button.textContent = chapter.title.join(' ');
     button.addEventListener('click', () => {
       paused = false;
       select(i);

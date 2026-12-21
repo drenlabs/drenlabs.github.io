@@ -4,7 +4,7 @@ for (const lens of document.querySelectorAll(".media > .glass-lens")) {
   const video = media.querySelector("video");
   const canvas = lens.querySelector("canvas");
   const context = canvas.getContext("2d");
-  const magnification = 1.073;
+  const wideShot = !media.closest('.gallery');
   let poster;
   let grip;
   let frame;
@@ -36,10 +36,15 @@ for (const lens of document.querySelectorAll(".media > .glass-lens")) {
         // Match the video's object-fit: contain, including any letterbox margins.
         const imageLeft = view.left + (view.width - width * fit) / 2;
         const imageTop = view.top + (view.height - height * fit) / 2;
-        const centerX = (sample.left + sample.width / 2 - imageLeft) / fit;
-        const centerY = (sample.top + sample.height / 2 - imageTop) / fit;
+        // On a wide desktop recording, magnify the point under the pointer.
+        // The raised glass itself moves away from the fingertip.
+        const magnification = wideShot ? Math.max(1.65, Math.min(3.8, .9 / fit)) : 1.073;
+        const x = wideShot ? grip.x : sample.left + sample.width / 2;
+        const y = wideShot ? grip.y : sample.top + sample.height / 2;
         const sw = sample.width / (fit * magnification);
         const sh = sample.height / (fit * magnification);
+        const centerX = Math.max(sw / 2, Math.min(width - sw / 2, (x - imageLeft) / fit));
+        const centerY = Math.max(sh / 2, Math.min(height - sh / 2, (y - imageTop) / fit));
         const density = Math.min(2, window.devicePixelRatio || 1);
         const w = Math.round(sample.width * density);
         const h = Math.round(sample.height * density);
