@@ -387,11 +387,3 @@ reducedMotion.addEventListener("change", () => {
   }
   updateCards();
 });
-
-const handoff = new IntersectionObserver(entries => {
-  for (const {target, isIntersecting} of entries) if (isIntersecting) {
-    target.classList.add('arrived');
-    handoff.unobserve(target);
-  }
-}, { threshold: .5 });
-handoff.observe(document.querySelector('.encore'));

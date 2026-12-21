@@ -281,7 +281,7 @@
 
   const rail = root.querySelector('.tour-chapters');
   const copy = root.querySelector('.tour-copy');
-  const title = copy.querySelector('h2');
+  const title = copy.querySelector('h3');
   const description = copy.querySelector('p');
   const toggle = root.querySelector('.tour-toggle');
   let frameWidth, aspect, current = 0, elapsed = 0, previous = 0, request = 0;
