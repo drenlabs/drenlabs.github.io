@@ -1,5 +1,5 @@
-// These workspaces use local, read-only checkpoint metadata. No runtime or model download.
-const {createDrenDemo, glassSelector} = (() => {
+// Recorded measurements and sample inputs only. No model or network is required.
+const {createDrenDemo} = (() => {
   const number = n => n.toLocaleString('en-US');
   const MiB = 2 ** 20, GiB = 2 ** 30;
   function size(bytes) {
@@ -9,20 +9,11 @@ const {createDrenDemo, glassSelector} = (() => {
     return bytes + ' B';
   }
   const options = values => values.map(v => `<option>${v}</option>`).join('');
-  const logo = '<img width="32" height="32" src="assets/dren-mark.svg" alt="">';
-  const title = text => `<div class="app-title"><strong>${text}</strong>${logo}</div>`;
-  const paths = [
-    'M3 21V9m6 12V3m6 18V7m6 14V13',
-    'm12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
-    'M3 5h18M12 5v14M8 19h8',
-  ];
-  const icon = i => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[i]}"/></svg>`;
-
   // One continuous selector. The lens follows the hand while held and settles
   // onto a committed selection only when the gesture is released.
   function glassSelector(rail, labels, select, initial = 0) {
     rail.innerHTML = `<span class="selection-glass" aria-hidden="true"></span>` + labels.map((label, i) =>
-      `<button type="button">${rail.classList.contains('inspector-nav') ? icon(i) : ''}<span>${label}</span></button>`).join('');
+      `<button type="button"><span>${label}</span></button>`).join('');
     const buttons = [...rail.querySelectorAll('button')];
     const lens = rail.firstElementChild;
     let selected = initial;
@@ -117,45 +108,13 @@ const {createDrenDemo, glassSelector} = (() => {
     window.addEventListener('blur', e => finish(e, true));
     new ResizeObserver(() => { if (rail.clientWidth) align(); }).observe(rail);
     commit(initial);
-  }
-
-  function inspector(app) {
-    const sections = [
-      ['Model identity', [
-        ['Architecture', 'qwen3'], ['File format','SAFETENSORS'], ['Capabilities','Text, Tools'],
-        ['Quantization','NF4'], ['Vocabulary entries','151,936'], ['License','apache-2.0']
-      ]],
-      ['Architecture', [
-        ['Hidden size','2,560'], ['Feed-forward size','9,728'], ['Attention heads','32'],
-        ['KV heads','8'], ['Head dimension','128'], ['RoPE base','5,000,000']
-      ]],
-      ['Tokenizer', [
-        ['Tokenizer family','Qwen2Tokenizer'], ['Vocabulary entries','151,936'],
-        ['End token','<|im_end|>'], ['End token ID','151,645'], ['Padding token','<|vision_pad|>'], ['Padding ID','151,654']
-      ]]
-    ];
-    const stats = [['Parameters','4.02B'],['Storage','2.47 GiB'],['Layers','36'],['Max context','262,144']];
-    app.innerHTML = `${title('Qwen3-4B')}
-      <div class="app-panel app-stats">${stats.map(([label, value]) => `<div>${label}<b>${value}</b></div>`).join('')}</div>
-      <div class="inspector-layout">
-        <div class="app-panel workspace"><strong>Model insights</strong>
-          <div class="glass-rail inspector-nav" role="group" aria-label="Model details"></div>
-        </div>
-        <div class="app-panel app-details" aria-live="polite"></div>
-      </div>`;
-    const details = app.querySelector('.app-details');
-    glassSelector(app.querySelector('.glass-rail'), ['Overview','Architecture','Tokenizer'], i => {
-      const [heading, rows] = sections[i];
-      details.innerHTML = `<strong>${heading}</strong><dl>${rows.map(([key]) =>
-        `<div><dt>${key}</dt><dd></dd></div>`).join('')}</dl>`;
-      details.querySelectorAll('dd').forEach((dd, j) => dd.textContent = rows[j][1]);
-    });
+    return commit;
   }
 
   // Carry over values from the paused recording until the visitor makes
   // their own edits. Re-entering a demo then restores their work.
   function onTakeover(app, fps, sync) {
-    function follow(event) { sync(Math.floor(event.detail * fps)); }
+    function follow(event) { sync(event.detail * fps); }
     app.addEventListener('demoenter', follow);
     const keep = () => app.removeEventListener('demoenter', follow);
     app.addEventListener('input', keep, {once:true});
@@ -163,55 +122,8 @@ const {createDrenDemo, glassSelector} = (() => {
     app.addEventListener('keydown', keep, {once:true});
   }
 
-  function memory(app) {
-    const weights = 2653133894;
-    const bytesPerElement = {F16:2, Q8_0:1.0625, Q4_0:.5625};
-    app.innerHTML = `<div class="app-panel planner">
-      ${title('Memory planner')}
-      <div class="app-fields">
-        <label>Context tokens<input type="number" value="4096" min="256" max="262144" inputmode="numeric"></label>
-        <label>KV-cache type<select>${options(Object.keys(bytesPerElement))}</select></label>
-      </div>
-      <div class="app-estimates" aria-live="polite">
-        <div class="memory-bar" aria-hidden="true"><i></i></div>
-        <div>Weight proxy<b>${size(weights)}</b></div>
-        <div>Attention KV estimate<b class="kv"></b></div>
-        <div>Combined estimate<b class="combined"></b></div>
-      </div>
-      <small>Qwen3-4B estimates exclude working buffers and runtime overhead.</small>
-    </div>`;
-    const tokens = app.querySelector('input[type=number]');
-    const format = app.querySelector('select');
-    let length = 4096;
-    function calculate() {
-      // K and V, 36 layers, 8 KV heads, 128 numbers per head.
-      const kv = length * 2 * 36 * 8 * 128 * bytesPerElement[format.value];
-      app.querySelector('.kv').textContent = size(kv);
-      app.querySelector('.combined').textContent = size(kv + weights);
-      app.querySelector('.memory-bar i').style.width = (100 * weights / (kv + weights)) + '%';
-    }
-    // Match the native spin box and popup at their recorded frame numbers.
-    onTakeover(app, 50, frame => {
-      const edits = [[0, 4096], [69, 327], [72, 3276], [76, 32768], [410, 409], [415, 4096]];
-      length = edits.filter(([start]) => frame >= start).pop()[1];
-      tokens.value = length;
-      format.value = frame >= 207 && frame < 343 ? 'Q8_0' : 'F16';
-      calculate();
-    });
-    tokens.addEventListener('input', () => {
-      if (tokens.value && tokens.validity.valid) { length = tokens.valueAsNumber; calculate(); }
-    });
-    tokens.addEventListener('change', () => {
-      length = tokens.value ? Math.max(256, Math.min(262144, Math.round(tokens.valueAsNumber))) : length;
-      tokens.value = length;
-      calculate();
-    });
-    format.addEventListener('change', calculate);
-    calculate();
-  }
-
   function tensors(app) {
-    app.innerHTML = `${title('Tensors')}
+    app.innerHTML = `
       <div class="search-row">
         <input type="search" aria-label="Filter tensors by name" placeholder="Search e.g. q_proj" autocomplete="off" autocorrect="off" spellcheck="false">
         <select aria-label="Tensor data type"><option value="">All types</option>${options(['BF16','F32','U8'])}</select>
@@ -251,7 +163,8 @@ const {createDrenDemo, glassSelector} = (() => {
         detail.textContent = 'No matching tensors';
       } else {
         const [name, dtype, shape, bytes, logical] = matches[i];
-        detail.innerHTML = `<b>${name}</b><span>${logical ? 'Logical shape ' + dims(logical) : dims(shape)} in ${dtype} (${size(bytes)})</span>`;
+        detail.innerHTML = `<b>${name}</b><span>${logical ? 'NF4 ' + dims(logical) : dtype + ' ' + dims(shape)} (${size(bytes)})</span>`;
+        samples(detail, drenSamples[name]);
         if (i * height < list.scrollTop) list.scrollTop = i * height;
         if ((i+1)*height > list.scrollTop + list.clientHeight) list.scrollTop = (i+1)*height - list.clientHeight;
       }
@@ -271,11 +184,7 @@ const {createDrenDemo, glassSelector} = (() => {
       layout();
       choose(0);
     }
-    onTakeover(app, 30, frame => {
-      const typed = [46, 56, 65, 69, 74, 78].filter(start => frame >= start).length;
-      search.value = frame >= 256 ? '' : 'q_proj'.slice(0, typed);
-      filter();
-    });
+    search.value = 'q_proj';
     search.addEventListener('input', filter);
     type.addEventListener('change', filter);
     list.addEventListener('scroll', draw, {passive:true});
@@ -295,86 +204,171 @@ const {createDrenDemo, glassSelector} = (() => {
     new ResizeObserver(layout).observe(list);
   }
 
-  function tune(app) {
-    const documents = [
-      'A lens bends light as it passes between materials with different refractive indices.',
-      'A shorter exposure records less motion blur from a moving subject.',
-      'The aperture sets the diameter of the opening that admits light.',
-      'A focal plane is the surface on which a lens brings light into focus.'
-    ];
-    const targets = ['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'];
-    const factors = [6656,3584,3584,6656,12288,12288,12288];
-    app.innerHTML = `${title('Model Workshop')}
-      <div class="glass-rail tune-switch" role="group" aria-label="Fine-tuning panels"></div>
-      <div class="tune-panels">
-        <div class="app-panel sample-data">
-          <strong>Training data</strong>
-          <small>Separate documents with a blank line.</small>
-          <textarea aria-label="Training samples" spellcheck="false" maxlength="10000"></textarea>
-          <output class="validation"></output>
-          <div class="sample-actions">
-            <button class="app-action validate" type="button">Validate dataset</button>
-            <button class="app-action restore" type="button">Reset</button>
-          </div>
-        </div>
-        <div class="app-panel settings">
-          <strong>Adapter settings</strong>
-          <label class="rank">Rank<select>${options([4,8,16,32,64,128])}</select></label>
-          <fieldset><legend>Target modules</legend><div class="target-grid">${targets.map(name =>
-            `<label><input type="checkbox" checked>${name}</label>`).join('')}</div></fieldset>
-          <div class="blocks">
-            <label>First block<input type="number" min="0" max="35" value="0" inputmode="numeric"></label>
-            <label>Last block<input type="number" min="0" max="35" value="35" inputmode="numeric"></label>
-          </div>
-          <output class="adapter-count"></output>
-        </div>
-      </div>`;
-    const text = app.querySelector('textarea');
-    const status = app.querySelector('.validation');
-    const rank = app.querySelector('select');
-    const checks = [...app.querySelectorAll('[type=checkbox]')];
-    const [first, last] = app.querySelectorAll('[type=number]');
-    const out = app.querySelector('.adapter-count');
-    rank.value = '16';
-    function validate() {
-      const samples = text.value.trim().split(/\n\s*\n/).filter(Boolean);
-      const chars = samples.reduce((n,s) => n + [...s].length, 0);
-      status.textContent = samples.length
-        ? `${number(chars)} character${chars === 1 ? '' : 's'} across ${samples.length} document${samples.length === 1 ? '' : 's'}`
-        : 'Enter at least one document.';
-    }
-    function reset() {
-      text.value = documents.join('\n\n');
-      text.scrollTop = 0;
-      validate();
-    }
-    text.addEventListener('input', () => status.textContent = 'Changes not yet validated');
-    app.querySelector('.validate').addEventListener('click', validate);
-    app.querySelector('.restore').addEventListener('click', reset);
-    function estimate() {
-      const lo = first.valueAsNumber, hi = last.valueAsNumber;
-      if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo < 0 || hi > 35 || lo > hi) {
-        out.textContent = 'Choose a block range from 0 to 35.';
+  function inspector(app) {
+    app.innerHTML = `<select aria-label="Recorded prompt">${options(drenRuns.map(r=>r.prompt))}</select>
+      <div class="measured"><small>Qwen3-4B</small><div></div></div>
+      <div class="glass-rail" role="group" aria-label="Inspection view"></div>
+      <div class="readout"></div>`;
+    const prompts = app.querySelector('select');
+    const view = app.querySelector('.readout');
+    let tab = 0, layer = 1;
+    function render() {
+      const run = drenRuns[prompts.selectedIndex];
+      app.querySelector('.measured div').textContent = run.answer;
+      if (!tab) {
+        view.innerHTML = `<div class="pair"><span>First token</span><small>Entropy ${run.entropy.toFixed(3)} bits</small></div>
+          <div class="predictions">${run.candidates.map(([token,id,p])=>
+            `<div class="prediction" title="Token ${id}" style="--p:${100*p}%"><span>${token}</span><span>${p<.0001?'&lt;0.01':(p*100).toFixed(2)}%</span></div>`).join('')}</div>`;
         return;
       }
-      // The two low-rank matrices add rank × (input + output) weights per target.
-      const perRank = checks.reduce((n,box,i) => n + (box.checked ? factors[i] : 0),0);
-      const count = perRank * Number(rank.value) * (hi - lo + 1);
-      out.innerHTML = count ? `<b>${number(count)}</b> adapter parameters (${(100 * count / 4022468096).toFixed(3)}%)` : 'Select at least one target module.';
+      const names = run.layers.map((_,i) => i===0 ? 'Embeddings' : i===run.layers.length-1 ? 'Final normalization' : 'Block '+(i-1));
+      const peak = Math.max(...run.layers.map(row=>row[1]));
+      view.innerHTML = `<div class="pair"><span>RMS</span><small>Final prompt token</small></div>
+        <div class="bars">${run.layers.map((row,i)=>
+          `<i title="${names[i]}, RMS ${row[1].toFixed(4)}" style="--h:${100*row[1]/peak}%"></i>`).join('')}</div>
+        <select aria-label="Hidden state">${options(names)}</select><div class="stats"></div>`;
+      const choice=view.querySelector('select');
+      const bars=view.querySelector('.bars');
+      function show(i) {
+        layer = choice.selectedIndex = i;
+        [...bars.children].forEach((bar,j)=>bar.classList.toggle('lit',i===j));
+        view.querySelector('.stats').innerHTML = ['Mean','RMS','Std. dev.','Max |x|'].map((name,k)=>
+          `<div class="pair"><small>${name}</small><span>${run.layers[i][k].toFixed(5)}</span></div>`).join('');
+      }
+      choice.onchange=()=>show(choice.selectedIndex);
+      bars.onclick=e=>{
+        const rect=bars.getBoundingClientRect();
+        show(Math.max(0,Math.min(names.length-1,Math.floor((e.clientX-rect.left)*names.length/rect.width))));
+      };
+      show(layer);
     }
-    app.querySelector('.settings').addEventListener('input', estimate);
-    glassSelector(app.querySelector('.tune-switch'), ['Training data','Adapter settings'], i => {
-      app.dataset.tab = i ? 'settings' : 'data';
-    }, 1);
-    onTakeover(app, 30, frame => {
-      rank.value = frame >= 187 && frame < 280 ? '32' : '16';
-      estimate();
-    });
-    reset();
-    estimate();
+    prompts.onchange=render;
+    const select=glassSelector(app.querySelector('.glass-rail'),['Tokens','Hidden states'],i=>{tab=i; render();});
+    onTakeover(app,1,t=>select(t>=7.8&&t<10?1:0));
   }
 
-  const builders = {workspaces: inspector, memory, tensors, tune};
+  function doctor(app){
+    const original = ['{"text":"Mars has two moons."}', '{"text":"Venus has no moons.",}', '{"text":"Earth has one moon."}', '{"text":"Mars has two moons."}'].join('\n');
+    app.innerHTML = `<div class="pair"><strong>planets.jsonl</strong><button class="reset">Reset</button></div>
+      <textarea spellcheck="false" autocorrect="off" autocomplete="off" aria-label="JSONL training examples" maxlength="4096"></textarea>
+      <output aria-live="polite"></output><div class="findings"></div>`;
+    const text = app.querySelector('textarea'), list=app.querySelector('.findings');
+    const undo=app.querySelector('.reset');
+    function validate() {
+      const lines=text.value.split('\n'), seen=new Map(), issues=[];
+      lines.forEach((raw,index)=>{
+        const line=raw.trim(), n=index+1;
+        if (!line) return;
+        let data;
+        try { data=JSON.parse(line); } catch {
+          const fix=line.replace(/,\s*}$/, '}');
+          try { JSON.parse(fix); issues.push({index,title:'Trailing comma',fix}); }
+          catch { issues.push({index,title:'Invalid JSON'}); }
+          return;
+        }
+        if (typeof data?.text !== 'string' || !data.text.trim()) issues.push({index,title:'Missing text'});
+        else if (seen.has(data.text)) issues.push({index,title:'Duplicate of line '+seen.get(data.text)});
+        else seen.set(data.text,n);
+      });
+      undo.disabled=text.value===original;
+      app.querySelector('output').textContent=`${seen.size} valid ${seen.size===1?'example':'examples'}${issues.length?', '+issues.length+' to review':''}`;
+      list.replaceChildren();
+      issues.slice(0,2).forEach(({index,title,fix})=>{
+        const row=document.createElement('div');
+        row.className='finding';
+        row.innerHTML=`<small>Line ${index+1}</small><div class="pair"><span>${title}</span><button>${fix?'Accept repair':'Omit line'}</button></div>`;
+        if (fix) {
+          const preview=document.createElement('code');
+          preview.textContent=fix;
+          row.append(preview);
+        }
+        row.querySelector('button').onclick=()=>{
+          if (fix) lines[index]=fix;
+          else lines.splice(index,1);
+          text.value=lines.join('\n');
+          validate();
+          (list.querySelector('button')||undo).focus({preventScroll:true});
+        };
+        list.append(row);
+      });
+    }
+    undo.onclick=()=>{text.value=original;validate();};
+    text.oninput=validate;
+    text.value=original;
+    validate();
+  }
+
+  function samples(detail,sample){
+    if(!sample)return;
+    const peak=Math.max(...sample.bins);
+    const panel=document.createElement('div');
+    panel.className='sample';
+    panel.innerHTML=`<div class="bars" aria-label="Distribution of 256 decoded weights">${sample.bins.map(n=>`<i title="${n} weights" style="--h:${n*100/peak}%"></i>`).join('')}</div>
+      <label class="pair">Weight <input aria-label="Weight offset" type="number" min="0" max="255" value="0"><output></output></label>`;
+    const field=panel.querySelector('input');
+    function lookup(){
+      const value=sample.values[field.valueAsNumber];
+      panel.querySelector('output').textContent=value===undefined?'0 – 255':value.toFixed(7);
+    }
+    field.oninput=lookup;
+    lookup();
+    detail.append(panel);
+  }
+
+  function tune(app){
+    const targets=['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'];
+    const factors=[6656,3584,3584,6656,12288,12288,12288];
+    app.innerHTML=`<div class="glass-rail" role="group" aria-label="LoRA panels"></div>
+      <div class="settings">
+        <label class="pair">Rank <select>${options([4,8,16,32,64,128])}</select></label>
+        <fieldset><legend>Target modules</legend><div class="target-grid">${targets.map(name=>
+          `<label><input type="checkbox" checked>${name}</label>`).join('')}</div></fieldset>
+        <div class="blocks">
+          <label>First block<input type="number" min="0" max="35" value="0"></label>
+          <label>Last block<input type="number" min="0" max="35" value="35"></label>
+        </div>
+        <output class="adapter-count"></output>
+      </div>
+      <div class="comparison">
+        <small>Illustrative example</small>
+        <strong>How many moons does Mars have? Reply with a digit.</strong>
+        <div class="responses"><div><small>Base model</small>Mars has two moons.</div><div><small>With adapter</small>2</div></div>
+        <label>Expected answer<input type="text" value="2" maxlength="80"></label>
+        <output></output>
+      </div>`;
+    const settings=app.querySelector('.settings'), compare=app.querySelector('.comparison');
+    const rank=settings.querySelector('select'), boxes=[...settings.querySelectorAll('[type=checkbox]')];
+    const [first,last]=settings.querySelectorAll('input[type=number]');
+    const out=settings.querySelector('output');
+    function estimate(){
+      const a=first.valueAsNumber,b=last.valueAsNumber;
+      if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b>35||a>b){
+        out.textContent='Choose a block range from 0 to 35.';
+        return;
+      }
+      const perRank=boxes.reduce((n,box,i)=>n+(box.checked?factors[i]:0),0);
+      const count=perRank*Number(rank.value)*(b-a+1);
+      out.innerHTML=count?`<b>${number(count)}</b> adapter parameters (${(100*count/4022468096).toFixed(3)}%)`:'Select a target module.';
+    }
+    function check(){
+      const expected=compare.querySelector('input').value.trim();
+      const result=expected==='2'?'Adapter matches exactly':expected==='Mars has two moons.'?'Base matches exactly':'No exact match';
+      compare.querySelector('output').textContent=expected?result:'Enter an answer to compare';
+    }
+    compare.oninput=check;
+    settings.oninput=estimate;
+    rank.value='16';
+    estimate();check();
+    const select=glassSelector(app.querySelector('.glass-rail'),['Adapter','Comparison'],i=>{
+      settings.hidden=i!==0; compare.hidden=i===0;
+    });
+    onTakeover(app,1,t=>{
+      rank.value=t>=2.54&&t<9.9?'32':'16';
+      estimate();select(t>=4.85&&t<9.85?1:0);
+    });
+  }
+
+  const builders = {inspect: inspector, tensors, doctor, tune};
   function createDrenDemo(film, container, label) {
     const app = document.createElement('div');
     app.className = 'dren-app app-' + film;
@@ -386,5 +380,5 @@ const {createDrenDemo, glassSelector} = (() => {
     builders[film](app);
     return app;
   }
-  return {createDrenDemo, glassSelector};
+  return {createDrenDemo};
 })();

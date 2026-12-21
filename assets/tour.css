@@ -53,7 +53,7 @@
   inset: 0 0 0 27%;
   overflow: clip;
   isolation: isolate;
-  background: radial-gradient(ellipse at 52% 55%, #4710768c, transparent 71%);
+  background: radial-gradient(ellipse at 52% 55%, #4d2c7629, transparent 71%);
 }
 .tour-plane, .tour-screen {
   position: absolute;
@@ -67,9 +67,9 @@
 }
 .tour-screen {
   border-radius: 67px;
-  background: #150931;
-  box-shadow: 0 0 1px 3px #e6c5ff77, 0 3px 1px 4px #512e89,
-              0 28px 4px #140e22, 0 32px 4px #8054a980, 0 64px 120px 20px #090412;
+  background: #08080b;
+  box-shadow: 0 0 1px 3px #e6c5ff77, 0 3px 1px 4px #3f344b,
+              0 28px 4px #140e22, 0 32px 4px #523b6655, 0 64px 120px 20px #090412;
 }
 .tour-screen.is-live {
   background: transparent;
@@ -115,7 +115,7 @@
 }
 .tour-chapters {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0 clamp(7px, 1vw, 20px);
   margin: clamp(5px, .6vw, 12px) 6.3% 0;
 }
@@ -131,7 +131,7 @@
   transition: color .22s ease;
 }
 .tour-chapters button:is([aria-current], :hover, :focus-visible) { color: #fff6ff; }
-.tour-chapters button[aria-current] { font-weight: 650; }
+.tour-chapters button[aria-current] { color: #edbfff; font-weight: 650; }
 .tour button:focus-visible { outline: 2px solid #ffadee; outline-offset: 3px; }
 .tour-toggle:focus-visible { outline-offset: -4px; }
 @media (max-width: 960px) {
@@ -161,8 +161,8 @@
     background: linear-gradient(#08080b, transparent 16%, transparent 80%, #08080b),
       radial-gradient(ellipse 76% 64%, transparent 42%, #08080bd6);
   }
-  .tour-chapters { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-inline: 5%; }
-  .tour-chapters button { font-size: clamp(11px, 3.12vw, 16px); }
+  .tour-chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: 5%; }
+  .tour-chapters button { font-size: clamp(13px, 3.55vw, 16px); }
 }
 @media (min-width: 590px) and (max-height: 540px) {
   .tour { scroll-margin-top: 6px; }

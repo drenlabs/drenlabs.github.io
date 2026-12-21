@@ -13,8 +13,8 @@
   <meta property="og:title" content="DREN Labs">
   <meta property="og:description" content="DREN Labs studies how language models learn. With DREN, you can inspect model weights, fine-tune with LoRA and run teams of AI agents on your desktop.">
   <meta property="og:url" content="https://drenlabs.github.io/">
-  <meta property="og:image" content="https://drenlabs.github.io/assets/native/workspaces.webp">
-  <meta property="og:image:alt" content="DREN desktop workspace selector and Model insights">
+  <meta property="og:image" content="https://drenlabs.github.io/assets/native/weight-edit.webp">
+  <meta property="og:image:alt" content="DREN weight edit example">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -33,7 +33,9 @@
           "@type": "Organization",
           "name": "DREN Labs",
           "url": "https://drenlabs.github.io/",
-          "sameAs": ["https://www.youtube.com/@DRENLabsAI"],
+          "sameAs": [
+            "https://www.youtube.com/@DRENLabsAI"
+          ],
           "description": "DREN Labs studies recursive self-improvement in large language models and develops the DREN desktop app."
         },
         "url": "https://drenlabs.github.io/"
@@ -49,39 +51,39 @@
         "video": [
           {
             "@type": "VideoObject",
-            "name": "DREN workspaces and local AI model insights",
-            "description": "Switch from Chat to Model insights to inspect the size and parameter count of a local language model.",
-            "thumbnailUrl": "https://drenlabs.github.io/assets/native/workspaces.webp",
-            "contentUrl": "https://drenlabs.github.io/assets/native/workspaces.mp4",
-            "uploadDate": "2026-12-17",
-            "duration": "PT9.6S"
+            "name": "DREN Model inspection",
+            "description": "Explore first-token probabilities and hidden states from three recorded Qwen3-4B responses.",
+            "thumbnailUrl": "https://drenlabs.github.io/assets/native/inspect-card.webp",
+            "contentUrl": "https://drenlabs.github.io/assets/native/inspect-card.mp4",
+            "duration": "PT10.4S",
+            "uploadDate": "2026-12-21"
           },
           {
             "@type": "VideoObject",
-            "name": "DREN tensor browser for Qwen3-4B",
-            "description": "Search 1,658 tensors by name or data type. Select a row to inspect its dimensions and storage size.",
-            "thumbnailUrl": "https://drenlabs.github.io/assets/native/tensors.webp",
-            "contentUrl": "https://drenlabs.github.io/assets/native/tensors.mp4",
-            "uploadDate": "2026-12-17",
-            "duration": "PT9.6S"
+            "name": "DREN Tensor explorer",
+            "description": "Find tensors by name and inspect samples of decoded weights from the first layer.",
+            "thumbnailUrl": "https://drenlabs.github.io/assets/native/tensors-card.webp",
+            "contentUrl": "https://drenlabs.github.io/assets/native/tensors-card.mp4",
+            "duration": "PT10.4S",
+            "uploadDate": "2026-12-21"
           },
           {
             "@type": "VideoObject",
-            "name": "DREN memory planner for Qwen3-4B",
-            "description": "Change the context length and KV-cache precision to see how much memory Qwen3-4B needs.",
-            "thumbnailUrl": "https://drenlabs.github.io/assets/native/memory.webp",
-            "contentUrl": "https://drenlabs.github.io/assets/native/memory.mp4",
-            "uploadDate": "2026-12-17",
-            "duration": "PT9.6S"
+            "name": "DREN Dataset Doctor",
+            "description": "Repair a malformed JSONL record and review a duplicate in a sample training dataset.",
+            "thumbnailUrl": "https://drenlabs.github.io/assets/native/doctor-card.webp",
+            "contentUrl": "https://drenlabs.github.io/assets/native/doctor-card.mp4",
+            "duration": "PT10.4S",
+            "uploadDate": "2026-12-21"
           },
           {
             "@type": "VideoObject",
-            "name": "Preparing a LoRA fine-tuning run in DREN",
-            "description": "Validate a sample dataset and change the LoRA rank to see the estimated number of adapter parameters.",
-            "thumbnailUrl": "https://drenlabs.github.io/assets/native/tune.webp",
-            "contentUrl": "https://drenlabs.github.io/assets/native/tune.mp4",
-            "uploadDate": "2026-12-17",
-            "duration": "PT9.6S"
+            "name": "DREN LoRA fine-tuning",
+            "description": "Estimate adapter size and try an exact answer check on an illustrative response pair.",
+            "thumbnailUrl": "https://drenlabs.github.io/assets/native/tune-card.webp",
+            "contentUrl": "https://drenlabs.github.io/assets/native/tune-card.mp4",
+            "duration": "PT10.4S",
+            "uploadDate": "2026-12-21"
           }
         ]
       }
@@ -89,14 +91,15 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
-  <link rel="stylesheet" href="assets/native-gallery.css?v=7bf8cb27">
-  <link rel="stylesheet" href="assets/explore.css?v=5eadeb0c">
-  <link rel="stylesheet" href="assets/tour.css?v=876608ba">
-  <script defer src="assets/tour.js?v=51984e52"></script>
-  <script defer src="assets/tensor-data.js?v=5da4870c"></script>
-  <script defer src="assets/explore.js?v=9b3dceb0"></script>
-  <script defer src="assets/native-gallery.js?v=b4759a0b"></script>
-  <script defer src="assets/glass-controls.js?v=c637a9c2"></script>
+  <link rel="stylesheet" href="assets/native-gallery.css?v=25f41604b6">
+  <link rel="stylesheet" href="assets/explore.css?v=9b9485eb33">
+  <link rel="stylesheet" href="assets/tour.css?v=9accbc10ed">
+  <script defer src="assets/tour.js?v=a516e377b5"></script>
+  <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
+  <script defer src="assets/measurements.js?v=ead0878119"></script>
+  <script defer src="assets/explore.js?v=776d441bc1"></script>
+  <script defer src="assets/native-gallery.js?v=7325ced240"></script>
+  <script defer src="assets/glass-controls.js?v=c637a9c2b1"></script>
 </head>
 <body>
   <main>
@@ -148,9 +151,9 @@
         <figure class="lab-shot">
           <div class="demo">
             <div class="media">
-              <video width="1440" height="900" poster="assets/native/weight-edit.webp?v=e22197e5" muted loop playsinline preload="none" aria-label="Run the built-in weight edit example">
-                <source src="assets/native/weight-edit.webm?v=cb7900d2" type='video/webm; codecs="vp9"'>
-                <source src="assets/native/weight-edit.mp4?v=cb35299a" type="video/mp4">
+              <video width="1440" height="900" poster="assets/native/weight-edit.webp?v=385eca0b45" muted loop playsinline preload="none" aria-label="Run the built-in weight edit example">
+                <source src="assets/native/weight-edit.webm?v=c375333360" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/weight-edit.mp4?v=24330c6127" type="video/mp4">
               </video>
             </div>
           </div>
@@ -164,9 +167,9 @@
         <figure class="lab-shot">
           <div class="demo">
             <div class="media">
-              <video width="1440" height="900" poster="assets/native/teaching.webp?v=07cb64a0" muted loop playsinline preload="none" aria-label="Set up a teaching experiment in DREN" aria-describedby="teaching-note">
-                <source src="assets/native/teaching.webm?v=bee0c0e0" type='video/webm; codecs="vp9"'>
-                <source src="assets/native/teaching.mp4?v=a994c5be" type="video/mp4">
+              <video width="1440" height="900" poster="assets/native/teaching.webp?v=015073a5f5" muted loop playsinline preload="none" aria-label="Set up a teaching experiment in DREN" aria-describedby="teaching-note">
+                <source src="assets/native/teaching.webm?v=c011aad03d" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/teaching.mp4?v=b2ad477268" type="video/mp4">
               </video>
             </div>
           </div>
@@ -179,66 +182,54 @@
       </div>
     </section>
 
-    <section class="gallery" id="demos" tabindex="-1" aria-label="DREN desktop demonstrations">
-      <figure class="demo" id="workspaces" data-film="workspaces">
-        <div class="media">
-          <video width="720" height="900" poster="assets/native/workspaces-card.webp?v=4fcc4173" aria-labelledby="workspaces-name" aria-describedby="workspaces-description" muted loop playsinline preload="none">
-            <source src="assets/native/workspaces-card.webm?v=010a0ae6" type='video/webm; codecs="vp9"'>
-            <source src="assets/native/workspaces-card.mp4?v=c3115de0" type="video/mp4">
-          </video>
-          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-        </div>
-        <figcaption>
-          <h2 id="workspaces-name">Model insights</h2>
-          <p id="workspaces-description">Explore Qwen3-4B’s architecture, storage size and tokenizer in the model inspector.</p>
-        </figcaption>
-        <noscript><a href="assets/native/workspaces.mp4?v=7a1547c1">Open the recording</a></noscript>
-      </figure>
-
-      <figure class="demo" id="tensors" data-film="tensors">
-        <div class="media">
-          <video width="720" height="900" poster="assets/native/tensors-card.webp?v=2968a026" aria-labelledby="tensors-name" aria-describedby="tensors-description" muted loop playsinline preload="none">
-            <source src="assets/native/tensors-card.webm?v=072a7c2c" type='video/webm; codecs="vp9"'>
-            <source src="assets/native/tensors-card.mp4?v=5d263df7" type="video/mp4">
-          </video>
-          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-        </div>
-        <figcaption>
-          <h2 id="tensors-name">Tensor browser</h2>
-          <p id="tensors-description">Search 1,658 tensors by name or data type. Select a row to inspect its dimensions and storage size.</p>
-        </figcaption>
-        <noscript><a href="assets/native/tensors.mp4?v=6b4d33f2">Open the recording</a></noscript>
-      </figure>
-
-      <figure class="demo" id="memory" data-film="memory">
-        <div class="media">
-          <video width="720" height="900" poster="assets/native/memory-card.webp" aria-labelledby="memory-name" aria-describedby="memory-description" muted loop playsinline preload="none">
-            <source src="assets/native/memory-card.webm" type='video/webm; codecs="vp9"'>
-            <source src="assets/native/memory-card.mp4" type="video/mp4">
-          </video>
-          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-        </div>
-        <figcaption>
-          <h2 id="memory-name">Memory planner</h2>
-          <p id="memory-description">Change the context length and KV-cache precision to see how much memory Qwen3-4B needs.</p>
-        </figcaption>
-        <noscript><a href="assets/native/memory.mp4">Open the recording</a></noscript>
-      </figure>
-
-      <figure class="demo" id="fine-tuning" data-film="tune">
-        <div class="media">
-          <video width="720" height="900" poster="assets/native/tune-card.webp?v=0bbdf8bc" aria-labelledby="tune-name" aria-describedby="tune-description" muted loop playsinline preload="none">
-            <source src="assets/native/tune-card.webm?v=1de90912" type='video/webm; codecs="vp9"'>
-            <source src="assets/native/tune-card.mp4?v=1dfcf038" type="video/mp4">
-          </video>
-          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-        </div>
-        <figcaption>
-          <h2 id="tune-name">LoRA fine-tuning</h2>
-          <p id="tune-description">Validate sample text and change the rank to see how many parameters DREN would train.</p>
-        </figcaption>
-        <noscript><a href="assets/native/tune.mp4?v=ad8e6a07">Open the recording</a></noscript>
-      </figure>
+    <section class="showcase" id="demos" aria-label="DREN desktop demonstrations">
+      <h2 class="encore"><span>Wait,</span> <span>there’s more!</span></h2>
+      <div class="gallery">
+        <figure class="demo" id="inspect" data-film="inspect">
+          <div class="media">
+            <video width="720" height="900" poster="assets/native/inspect-card.webp?v=1276b2a0b3" aria-labelledby="inspect-name" aria-description="Explore first-token probabilities and hidden states from three recorded Qwen3-4B responses." muted loop playsinline preload="none">
+              <source src="assets/native/inspect-card.webm?v=77447b03f6" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/inspect-card.mp4?v=a2f5f474f1" type="video/mp4">
+            </video>
+            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+          </div>
+          <figcaption><h3 id="inspect-name">Model inspection</h3></figcaption>
+          <noscript><a href="assets/native/inspect-card.mp4?v=a2f5f474f1">Open the recording</a></noscript>
+        </figure>
+        <figure class="demo" id="tensors" data-film="tensors">
+          <div class="media">
+            <video width="720" height="900" poster="assets/native/tensors-card.webp?v=d09d83bc14" aria-labelledby="tensors-name" aria-description="Find tensors by name and inspect samples of decoded weights from the first layer." muted loop playsinline preload="none">
+              <source src="assets/native/tensors-card.webm?v=e2cc46928a" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/tensors-card.mp4?v=635bf52792" type="video/mp4">
+            </video>
+            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+          </div>
+          <figcaption><h3 id="tensors-name">Tensor explorer</h3></figcaption>
+          <noscript><a href="assets/native/tensors-card.mp4?v=635bf52792">Open the recording</a></noscript>
+        </figure>
+        <figure class="demo" id="dataset-doctor" data-film="doctor">
+          <div class="media">
+            <video width="720" height="900" poster="assets/native/doctor-card.webp?v=788bc3812c" aria-labelledby="doctor-name" aria-description="Repair a malformed JSONL record and review a duplicate in a sample training dataset." muted loop playsinline preload="none">
+              <source src="assets/native/doctor-card.webm?v=548b0b986a" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/doctor-card.mp4?v=48a33816eb" type="video/mp4">
+            </video>
+            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+          </div>
+          <figcaption><h3 id="doctor-name">Dataset Doctor</h3></figcaption>
+          <noscript><a href="assets/native/doctor-card.mp4?v=48a33816eb">Open the recording</a></noscript>
+        </figure>
+        <figure class="demo" id="fine-tuning" data-film="tune">
+          <div class="media">
+            <video width="720" height="900" poster="assets/native/tune-card.webp?v=6ed570136a" aria-labelledby="tune-name" aria-description="Estimate adapter size and try an exact answer check on an illustrative response pair." muted loop playsinline preload="none">
+              <source src="assets/native/tune-card.webm?v=9cc1d2ffb5" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/tune-card.mp4?v=01aa8d410a" type="video/mp4">
+            </video>
+            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+          </div>
+          <figcaption><h3 id="tune-name">LoRA fine-tuning</h3></figcaption>
+          <noscript><a href="assets/native/tune-card.mp4?v=01aa8d410a">Open the recording</a></noscript>
+        </figure>
+      </div>
     </section>
 
     <section class="tour" id="tour" aria-label="DREN feature film" hidden>

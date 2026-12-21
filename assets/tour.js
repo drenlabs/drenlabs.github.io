@@ -1,4 +1,4 @@
-// Native DREN 2.66.2 captures. Playback follows the selected chapter.
+// Native DREN 2.68.4 captures. Playback follows the selected chapter.
 (() => {
   const root = document.querySelector('#tour');
   if (!root || !window.IntersectionObserver || !window.ResizeObserver) return;
@@ -12,29 +12,6 @@
   const ease = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
   const ramp = (value, a, b) => ease((value - a) / (b - a));
 
-  // Time, focus in the native 1320 × 800 window, landscape and portrait widths,
-  // pitch, yaw and roll. A smooth tangent through each key keeps the dolly moving.
-  const camera = [
-    [0, 516, 644, 694, 365, 17, -19, -6],
-    [.85, 571, 665, 490, 289, 10, -11, -3],
-    [1.36, 589, 730, 427, 241, 6, -6, -2],
-    [1.73, 576, 722, 415, 260, 4, -4, -1],
-    [2.22, 463, 619, 512, 344, 3, 6, 1],
-    [2.94, 464, 615, 535, 355, 4, 8, 1.6],
-    [3.55, 820, 620, 1030, 682, 13, 1, 1],
-    [4.11, 1181, 667, 305, 189, 5, -11, -4],
-    [4.38, 1196, 673, 243, 164, 4, -8, -3],
-    [5.95, 795, 386.5, 271, 172, 0, 0, 0],
-    [6.16, 795, 386.5, 305, 183, 0, 0, 0],
-    [6.49, 721, 324, 1080, 662, 6, 9, 3],
-    [6.85, 492, 133, 630, 397, 7, 13, 4],
-    [7.46, 449, 95, 434, 309, -9, 11, 3],
-    [7.89, 457, 92, 344, 260, -8, 7, 2],
-    [8.46, 481, 95, 390, 292, -4, 1, 0],
-    [9.09, 459, 145, 481, 336, -3, -6, -1],
-    [9.63, 445, 153, 504, 326, -3, -7, -1],
-    [9.75, 445, 153, 504, 326, -3, -7, -1]
-  ];
   function path(camera) {
     const slopes = camera.map((row, i) => row.map((v, k) => {
       const a = camera[i - 1], b = camera[i + 1];
@@ -51,25 +28,13 @@
         ((1 - u) * slopes[i - 1][k] - u * slopes[i][k]));
     };
   }
-  const lens = path(camera);
-
-  // Cursor pressure is keyed to the original press, drag and release events.
-  const gestures = [
-    [0, 730, 610], [.84, 640, 689], [1.04, 640, 689, 1], [1.25, 640, 689],
-    [1.53, 592, 761], [1.67, 592, 761, 1], [1.8, 592, 761], [2.12, 390, 636],
-    [2.21, 390, 636, 1], [2.51, 583, 660], [2.95, 611, 661],
-    [3.63, 1020, 619], [4.11, 1240, 690], [4.32, 1240, 690, 1], [4.52, 1240, 690],
-    [6.64, 723, 349], [7.48, 392, 61], [7.68, 392, 61, 1], [8.36, 491, 61, 1],
-    [8.52, 491, 61], [9.35, 463, 213], [9.67, 455, 210],
-    [9.75, 455, 210]
-  ];
   function cursor(t, width, gestures, opacity) {
     const i = Math.max(1, gestures.findIndex(row => row[0] >= t));
     const [ta, ax, ay, down = 0] = gestures[i - 1];
     const [tb, bx, by, up = 0] = gestures[i];
     const f = ramp(t, ta, tb);
     const arc = down && up ? 0 : Math.min(46, Math.abs(bx - ax) / 6) * Math.sin(f * Math.PI);
-    const size = Math.min(1.13, Math.max(.58, width / 590)) * (1 - .22 * mix(down, up, f));
+    const size = Math.min(1.09, Math.max(.47, width / 720)) * (1 - .22 * mix(down, up, f));
     const x = mix(ax, bx, f), y = mix(ay, by, f) - arc;
     pointer.style.transform = `translate(${x*3-9}px,${y*3-7}px) scale(${size})`;
     pointer.style.opacity = opacity;
@@ -94,31 +59,28 @@
     node.style.top = y * 3 + 'px';
     captures.set(name, {node, image, cols, width, height});
   };
-  make('chat');
-  make('mode', 521, 706, 142, 111);
-  make('agent');
-  make('hover', 1219, 670, 43, 42);
-  make('press', 1219, 670, 43, 42);
-  make('typing', 320, 615, 218, 37, 6, 6);
-  make('swarm');
-  make('blur', 282, 12, 1026, 749);
+  make('chat', 0, 120, 1000, 600);
+  make('mode', 438, 473, 142, 111);
+  make('ask', 0, 120, 1320, 600);
+  make('permissions', 993, 352, 201, 78);
+  make('agent', 0, 120, 1320, 600);
+  make('typing', 396, 416, 227, 40, 6, 6);
+  make('plus', 394, 505, 297, 175);
+  make('blur', 282, 12, 1026, 776);
   make('flight', 0, 0, 228, 228);
-  make('lens', 330, 30, 290, 66, 5, 6);
-  make('team', 0, 0, 1320, 528);
-  make('research', 0, 0, 1320, 760);
-  make('search-keys', 310, 217, 172, 26, 5, 3);
-  make('results', 0, 0, 1320, 760);
-  make('prompt', 0, 0, 1320, 760);
-  make('tokens', 0, 0, 1320, 760);
-  make('choose', 0, 0, 1320, 740);
-  make('weights', 0, 0, 1320, 740);
-  make('library', 747, 0, 573, 760);
-  make('doc0', 747, 0, 573, 760);
-  make('doc1', 747, 0, 573, 760);
-  make('generate', 0, 0, 1320, 720);
-  make('presets', 842, 141, 126, 122);
-  make('change', 836, 130, 137, 56);
-  make('precise', 0, 0, 1320, 720);
+  make('swarm');
+  make('lens', 325, 29, 299, 66, 5, 6);
+  make('team', 250, 0, 820, 413);
+  make('editor', 250, 0, 820, 413);
+  make('library', 700, 0, 620, 760);
+  make('doc0', 700, 0, 620, 760);
+  make('doc1', 700, 0, 620, 760);
+  make('browser');
+  make('markup');
+  make('bubble', 709, 353, 54, 54);
+  make('floating', 526, 125, 420, 510);
+  make('edge', 900, 245, 420, 510);
+  make('docked');
   make('capsule', 376, 318, 568, 165, 3, 8);
 
   const visible = new Set();
@@ -134,113 +96,147 @@
     return node;
   };
 
-  // Each chapter has its own edit in seconds. 'cut' maps the edited time back
-  // to the long desktop take. Inserts have independent camera and pointer keys.
+  // Coordinate keys follow the 1320 × 800 native window. The last five fields
+  // give horizontal framing for wide and tall stages, then pitch, yaw, roll.
+  function popup(name, t, start, end) {
+    if (t <= start || t >= end) return;
+    const k = ramp(t, start, start + .15) * (1 - ramp(t, end - .09, end));
+    const sheet = add(name, k);
+    sheet.style.transformOrigin = '22% top';
+    sheet.style.transform = 'scale(' + (.88 + .12 * k) + ')';
+  }
+
+  function draft(t) {
+    add('agent');
+    if (t > 0) add('typing', 1, Math.round(31 * clamp(t)));
+  }
+
   const film = [
     {
-      tab: 'Harness', title: ['Agent', 'Harness'], seconds: 5.6, still: 4.65,
-      caption: 'Choose the Optics folder and give the agent read-only access to review a training file.',
-      assets: 'chat mode agent typing',
-      cut: [[0,0], [1.1,.99], [2.2,1.55], [2.9,1.94], [4.5,3.07], [5.6,3.33]]
-    },
-    {
-      tab: 'Swarm', title: ['Agent', 'Swarm'], seconds: 7.4, still: 6.9,
-      caption: 'Select the pink icon beside Send to plan a multi-agent review.',
-      cue: 3.82, detail: 'An analyst, a critic and an editor each have a role in the review.',
-      assets: 'agent typing hover press blur flight swarm lens team',
-      cut: [[0,3.33], [1,4.34], [2.45,5.88], [3.08,6.16], [3.8,7.25], [5.4,8.44], [6.1,8.92], [7.4,9.69]]
-    },
-    {
-      tab: 'Web', title: ['Web', 'Access'], seconds: 6.5, still: 5.4,
-      caption: 'Search for “adaptive optics” with Mwmbl from inside DREN.',
-      cue: 3.43, detail: 'Each match includes a source link and an excerpt you can use in your prompt.',
-      assets: 'research search-keys results',
+      tab: 'Harness', title: ['Agent', 'Harness'], seconds: 7.2, still: 7.14,
+      caption: 'Give an agent read-only access to review a training file.',
+      assets: 'chat mode ask permissions agent typing',
       lens: [
-        [0,490,192,664,406,-10,16,4], [1.45,446,204,477,326,-4,7,2],
-        [2.9,534,305,560,395,3,-5,-2], [3.47,529,365,552,411,5,-8,-2],
-        [4.38,506,559,619,425,2,6,2], [6.5,486,604,475,338,-3,11,2.5]
+        [0,560,422,690,435,10,-14,-4], [.95,501,462,426,306,4,-8,-2],
+        [1.67,508,504,399,251,1,-6,-1], [2.36,705,425,1072,752,13,1,1],
+        [3.02,1078,346,527,349,3,9,2], [3.83,1096,363,467,334,3,7,2],
+        [4.45,830,394,1036,722,9,2,1], [5.23,501,431,588,362,2,-6,-1],
+        [7.2,505,448,512,351,3,-9,-2]
       ],
-      moves: [[0,627,321],[.8,408,230],[.96,408,230,1],[1.47,496,263],[2.18,509,265],
-        [2.89,539,356],[3.06,539,356,1],[3.24,539,356],[4.21,581,546],[6.5,596,582]],
+      moves: [[0,715,402],[.86,495,456],[1,495,456,1],[1.47,493,528],[1.73,493,528,1],
+        [1.92,506,520],[2.96,1139,334],[3.12,1139,334,1],[3.56,1058,372],[3.81,1058,372,1],
+        [4.03,1050,367],[5.01,439,430],[5.15,439,430,1],[5.53,544,465],[7.2,601,461]],
       shot(t) {
-        if (t < 3.53) {
-          add('research');
-          if (t > 1.04) add('search-keys', 1, Math.round(14 * clamp((t - 1.04) / 1.24)));
-        }
-        if (t > 3.25) add('results', ramp(t, 3.25, 3.53));
+        if (t < 1.96) add('chat');
+        if (t > 1.77 && t < 3.86) add('ask', ramp(t, 1.77, 1.96));
+        if (t >= 3.86) draft((t - 5.24) / 1.36);
+        popup('mode', t, 1.03, 1.86);
+        popup('permissions', t, 3.14, 3.93);
       }
     },
     {
-      tab: 'Documents', title: ['Document', 'Sources'], seconds: 5.9, still: 3.67,
-      caption: 'Choose which documents DREN can draw on when answering your next question.',
+      tab: 'Swarm', title: ['Agent', 'Swarm'], seconds: 10.3, still: 7.84,
+      caption: 'Open Agent Swarm from the + menu.',
+      cue: 5.58, detail: 'Preview the roles of the analyst, critic and editor.',
+      assets: 'agent typing plus blur flight swarm lens team editor',
+      lens: [
+        [0,505,448,512,351,3,-9,-2], [.88,455,484,372,266,4,-5,-1],
+        [1.64,531,555,530,385,5,6,2], [2.14,526,533,493,342,2,7,1],
+        [2.32,449,504,338,241,3,4,-1], [3.88,795,400,293,188,0,0,0],
+        [4.22,795,400,320,204,0,0,0], [4.85,703,304,1084,737,5,9,3],
+        [5.52,499,125,656,412,7,11,4], [6.21,451,83,450,319,6,9,2],
+        [7.11,465,90,415,295,2,6,1], [7.85,459,150,486,352,2,-4,-1],
+        [8.71,446,169,435,308,2,-6,-2], [10.3,482,172,528,363,4,-10,-3]
+      ],
+      moves: [[0,601,461],[.79,410,487],[.94,410,487,1],[1.38,487,530],[1.95,503,532],
+        [2.15,503,532,1],[2.32,505,531],[4.97,704,365],[6.1,396,61],[6.3,396,61,1],
+        [7.13,489,61,1],[7.28,489,61],[8.31,411,201],[8.64,411,201,1],[9.24,517,239],[10.3,525,242]],
+      pointer: t => (1-ramp(t,2.18,2.37)) + ramp(t,5.15,5.67),
+      shot(t) {
+        if (t < 3.86) draft(1);
+        popup('plus', t, .98, 2.25);
+        if (t >= 3.86 && t < 7.38) add('swarm');
+        // Keep the native SwarmEntrance arc and two-stage easing. Slow the
+        // original 590 ms reveal so the camera can follow the glass emblem.
+        if (t >= 2.32 && t < 4.88) {
+          const k = t < 3.88 ? .54 * (t - 2.32) / 1.56 : .54 + .46 * (t - 3.88);
+          const u = ease(k / .54), fade = 1 - ramp(k, .58, 1);
+          const bx = 411 + 384*u, by = 487 - 87*u - 136*u*(1-u);
+          const size = 34 + 85 * (1 - (1-u)**2) - 10 * ramp(k,.42,.61);
+          add('blur', ease(k/.44) * fade);
+          const emblem = add('flight', fade * ramp(t, 2.32, 2.44));
+          emblem.style.transform = `translate(${3*(bx-114)}px,${3*(by-114)}px) scale(${size/111.656})`;
+          if (t < 3.88) return [bx + 38*(1-u), by + 17*(1-u), 115*Math.sin(Math.PI*u)];
+        }
+        if (t > 7.13 && t < 8.86) add('team', ramp(t, 7.13, 7.38));
+        if (t >= 8.64) add('editor', ramp(t, 8.64, 8.86));
+        if (t >= 6.30 && t < 7.34) {
+          const pos = t < 7.13 ? 24*ramp(t,6.30,7.13) : 24+5*(t-7.13)/.21;
+          add('lens',1,Math.round(pos));
+        }
+      }
+    },
+    {
+      tab: 'Documents', title: ['Document', 'Sources'], seconds: 5.9, still: 3.74,
+      caption: 'Choose which notes DREN can use in the next reply.',
       assets: 'library doc0 doc1',
       lens: [
-        [0,1102,288,590,370,-8,-9,-3], [1.27,1087,353,442,359,-3,6,1],
-        [2.63,1094,403,428,354,2,4,1], [3.67,1108,432,462,358,4,-6,-2],
-        [5.21,1109,585,499,392,2,-7,-1.5], [5.9,1109,590,525,400,2,-4,-1]
+        [0,1109,257,618,417,-7,-10,-4],[1.35,1095,296,505,369,-3,5,2],
+        [2.68,1098,349,455,349,2,4,1],[3.74,1108,376,507,376,4,-6,-2],
+        [5.22,1111,573,521,391,2,-7,-1],[5.9,1117,580,547,412,2,-6,-1]
       ],
-      moves: [[0,1202,251],[1.32,986,376],[1.51,986,376,1],[1.75,999,392],
-        [2.69,986,420],[2.85,986,420,1],[3.4,1163,479],[5.9,1223,609]],
+      moves: [[0,1190,245],[1.32,990,317],[1.49,990,317,1],[1.78,997,331],
+        [2.58,990,361],[2.80,990,361,1],[3.4,1160,399],[5.9,1210,600]],
       shot(t) {
-        if (t < 1.65) add('library');
-        if (t > 1.48 && t < 3.06) add('doc0', ramp(t, 1.48, 1.65));
-        if (t > 2.86) add('doc1', ramp(t, 2.86, 3.06));
+        if (t < 1.70) add('library');
+        if (t >= 1.49 && t < 3.01) add('doc0', ramp(t,1.49,1.70));
+        if (t >= 2.80) add('doc1', ramp(t,2.80,3.01));
       }
     },
     {
-      tab: 'Tokens', title: ['Prompt', 'Tokens'], seconds: 5.7, still: 4.8,
-      caption: 'Qwen splits the request into seven tokens, each with its own vocabulary ID.',
-      assets: 'prompt tokens',
+      tab: 'Web', title: ['Web', 'Access'], seconds: 7.6, still: 1.41,
+      caption: 'Inspect the visible structure of a page in DREN’s browser.',
+      assets: 'browser markup',
       lens: [
-        [0,1021,315,722,526,-7,-12,-3], [1.12,1001,336,524,388,-3,-5,-1],
-        [2.21,1033,397,592,449,3,6,2], [2.92,852,493,872,610,8,-3,0],
-        [3.8,495,606,614,472,3,8,2], [5.7,489,630,549,452,0,3,1]
+        [0,565,314,853,615,5,-12,-4],[1.56,748,416,1168,770,5,-6,-2],
+        [2.5,1117,207,855,519,-3,10,3],[3.34,1222,150,352,215,-5,9,3],
+        [3.68,1212,154,397,275,-4,6,1],[4.57,862,382,1309,972,5,1,0],
+        [5.64,528,565,669,440,4,-8,-1],[7.60,502,594,520,388,2,-7,-1]
       ],
-      moves: [[0,1179,274],[1.26,1135,337],[2,1046,452],[2.18,1046,452,1],
-        [2.39,1046,451],[3.83,593,580],[5.7,535,657]],
+      moves:[[0,552,294],[1.5,713,417],[3.09,1257,142],[3.33,1257,142,1],
+        [3.62,1240,154],[5.45,517,534],[7.6,600,635]],
       shot(t) {
-        if (t < 2.62) add('prompt');
-        if (t > 2.32) add('tokens', ramp(t, 2.32, 2.62));
+        if (t < 3.61) add('browser');
+        if (t >= 3.37) add('markup',ramp(t,3.37,3.61));
       }
     },
     {
-      tab: 'Generation', title: ['Generation', 'Controls'], seconds: 6, still: 5.12,
-      caption: 'Switch from Balanced to Precise to change how the model picks its next token.',
-      cue: 3.09, detail: 'At zero temperature, DREN picks the most likely next token instead of sampling.',
-      assets: 'generate presets change precise',
+      tab: 'Desktop', title: ['Floating', 'Chat'], seconds: 7.65, still: 6.99,
+      caption: 'Drag the floating chat to either side of DREN to dock it.',
+      assets: 'browser bubble floating edge docked',
       lens: [
-        [0,759,204,844,462,-7,9,3], [1.09,932,188,459,323,-8,-6,-1],
-        [2.01,956,196,408,311,-6,-9,-2], [2.94,949,206,517,355,-4,-5,-1],
-        [3.74,642,321,927,585,6,8,2], [4.68,544,385,685,524,3,5,1],
-        [6,553,401,649,507,2,2,0]
+        [0,703,414,889,529,4,-12,-4],[1.02,734,377,355,237,3,-5,-1],
+        [2.04,730,363,758,508,4,-4,-1],[2.76,716,348,566,384,3,-3,0],
+        [3.62,708,173,574,378,2,6,1],[4.86,971,236,999,628,3,9,2],
+        [5.47,1070,332,951,610,3,7,2],[6.89,1049,509,765,506,4,10,3],
+        [7.65,1023,519,918,563,4,8,2]
       ],
-      moves: [[0,691,228],[.97,950,159],[1.16,950,159,1],[1.83,938,189],
-        [2.01,938,189,1],[2.29,963,188],[2.86,1033,158],[3.06,1033,158,1],
-        [3.45,959,205],[4.88,702,423],[6,732,454]],
+      moves:[[0,577,333],[1.01,737,381],[1.22,737,381,1],[1.84,765,437],
+        [2.76,801,438],[3.59,708,143],[3.87,708,143,1],[5.20,1082,263,1],
+        [5.42,1082,263],[6.31,1159,392],[7.65,1180,553]],
       shot(t) {
-        if (t < 3.33) add('generate');
-        if (t > 1.16 && t < 2.14) {
-          const alpha = ramp(t, 1.16, 1.32) * (1 - ramp(t, 2.03, 2.14));
-          add('presets', alpha).style.transform = 'scale(' + (.93 + .07 * alpha) + ')';
+        if (t < 5.69) add('browser');
+        const open=ramp(t,1.23,1.67);
+        if (open < 1) add('bubble',1-open);
+        if (open > 0 && t < 5.69) {
+          const drag = ramp(t,3.87,5.20), dock = ramp(t,5.22,5.57);
+          const name = t < 5.1 ? 'floating' : 'edge';
+          const card = add(name,open*(1-ramp(t,5.48,5.69)));
+          const dx = 374*drag - 8*dock - (name==='edge' ? 374 : 0);
+          const dy = 120*drag + 37*dock - (name==='edge' ? 120 : 0);
+          card.style.transform = `translate(${3*dx}px,${3*dy}px) scale(${.4+.6*open})`;
         }
-        if (t >= 2.05 && t < 3.33) add('change');
-        if (t > 3.09) add('precise', ramp(t, 3.09, 3.33));
-      }
-    },
-    {
-      tab: 'Inspection', title: ['Model', 'Inspection'], seconds: 5.9, still: 4.9,
-      caption: 'Inspect the distribution of 256 decoded weights from the first layer’s query projection.',
-      assets: 'choose weights',
-      lens: [
-        [0,825,260,1100,678,-7,10,3], [1.1,906,275,734,454,-3,6,1],
-        [2.17,1139,283,496,346,1,-8,-3], [2.9,988,413,894,540,6,-9,-3],
-        [4.09,1030,483,676,515,3,-7,-1], [5.9,1032,477,611,511,0,2,.5]
-      ],
-      moves: [[0,730,351],[1.16,862,286],[1.99,1200,285],[2.14,1200,285,1],
-        [2.37,1197,291],[3.81,1098,548],[5.9,1222,605]],
-      shot(t) {
-        if (t < 2.76) add('choose');
-        if (t > 2.34) add('weights', ramp(t, 2.34, 2.76));
+        if (t >= 5.48) add('docked',ramp(t,5.48,5.69));
       }
     },
     {
@@ -264,59 +260,11 @@
   ];
 
   function paint(chapter, time) {
-    const t = chapter.cut ? chapter.track(time)[1] : time;
-    const [, cx, cy, wide, narrow, pitch, yaw, roll] = chapter.cut ? lens(t) : chapter.track(t);
+    const [, cx, cy, wide, narrow, pitch, yaw, roll] = chapter.track(time);
     const portrait = ramp(aspect, 1.50, .90);
-    let width = mix(wide, narrow, portrait);
-    let x = cx, y = cy;
     visible.clear();
-
-    function menu(name, from, to) {
-      if (t <= from || t >= to) return;
-      const progress = ramp(t, from, from + .16) * (1 - ramp(t, to - .08, to));
-      const sheet = add(name, progress);
-      sheet.style.transformOrigin = name === 'mode' ? '80% top' : '60% 40%';
-      sheet.style.transform = 'scale(' + (.82 + .18 * progress) + ')';
-    }
-    function drag(name, from, to) {
-      if (t < from || t >= to + .16) return;
-      const i = t < to ? 24 * ramp(t, from, to) : 24 + 5 * (t - to) / .16;
-      add(name, 1, Math.round(i));
-    }
-
-    if (chapter.shot) {
-      chapter.shot(t);
-    } else {
-      if (t < 5.89) {
-        if (t < 1.87) add('chat');
-        if (t > 1.69) add('agent', ramp(t, 1.69, 1.87));
-        menu('mode', 1.05, 1.76);
-        if (t > 2.24) add('typing', 1, Math.round(31 * clamp((t - 2.24) / .83)));
-      }
-      if (t > 4.05 && t < 4.72) add('hover', ramp(t, 4.05, 4.13) * (1 - ramp(t, 4.48, 4.72)));
-      if (t > 4.23 && t < 4.41) add('press', ramp(t, 4.23, 4.30) * (1 - ramp(t, 4.36, 4.41)));
-
-      // The 590 ms SwarmEntrance timing curve, captured blur and glass emblem.
-      // Track the actual arc in window space so it stays framed through the dive.
-      if (t >= 4.38 && t < 6.76) {
-        const k = t < 5.95 ? .54 * (t - 4.38) / 1.57 : .54 + .46 * (t - 5.95) / .81;
-        const u = ease(k / .54), fade = 1 - ramp(k, .58, 1);
-        const bx = 1239 - 444 * u, by = 689 - 302.5 * u - 136 * u * (1 - u);
-        const size = 34 + 85 * (1 - (1 - u) ** 2) - 10 * ramp(k, .42, .61);
-        if (t < 5.95) {
-          x = bx - 43 * (1 - u);
-          y = by - 16 * (1 - u);
-          width += Math.sin(Math.PI * u) * (115 - 65 * portrait);
-        }
-        if (t >= 5.89) add('swarm');
-        add('blur', ease(k / .44) * fade);
-        const emblem = add('flight', fade * ramp(t, 4.38, 4.46));
-        emblem.style.transform = `translate(${3*(bx - 114)}px,${3*(by - 114)}px) scale(${size/111.656})`;
-      }
-      if (t >= 6.76 && t < 8.56) add('swarm');
-      if (t > 8.36) add('team', ramp(t, 8.36, 8.56));
-      drag('lens', 7.68, 8.36);
-    }
+    const [x, y, extra] = chapter.shot(time) || [cx, cy, 0];
+    const width = mix(wide, narrow, portrait) + extra * (1 - .57 * portrait);
 
     let i = 0;
     for (const node of visible) {
@@ -326,9 +274,9 @@
     while (screen.children.length > i) screen.lastChild.remove();
     const zoom = frameWidth / (3 * width);
     plane.style.transform = `perspective(${frameWidth * 1.12}px) rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${roll}deg) scale(${zoom}) translate(${-3*x}px,${-3*y}px)`;
-    const visibility = chapter.moves ? 1 :
-      (1 - ramp(t, 4.4, 4.63) + ramp(t, 6.85, 7.35));
-    cursor(t, width, chapter.moves || gestures, visibility * (chapter.tab === 'Live' ? 1 - ramp(time, 3.2, 4.05) : 1 - ramp(time, chapter.seconds - .70, chapter.seconds)));
+    const visibility = chapter.pointer ? chapter.pointer(time) : 1;
+    const hideAt = chapter.tab === 'Live' ? 3.2 : chapter.seconds - .65;
+    cursor(time, width, chapter.moves, visibility * (1 - ramp(time, hideAt, hideAt + .65)));
   }
 
   const rail = root.querySelector('.tour-chapters');
@@ -349,7 +297,7 @@
             else resolve();
           };
           source.image.onerror = reject;
-          source.image.src = 'assets/tour-' + name + '.webp';
+          source.image.src = 'assets/tour-' + name + '.webp?v=2684';
         });
       }
       return source.pending;
@@ -434,7 +382,7 @@
   }
 
   film.forEach((chapter, i) => {
-    chapter.track = path(chapter.cut || chapter.lens);
+    chapter.track = path(chapter.lens);
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = chapter.tab;
