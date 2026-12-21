@@ -21,6 +21,14 @@
   pointer-events: none;
 }
 .tour-copy h2 {
+  font-size: clamp(17px, 1.6vw, 25px);
+  font-weight: 480;
+  letter-spacing: -.026em;
+  color: #d5c6de;
+  margin-bottom: .85em;
+}
+.tour-copy h3 {
+  margin: 0;
   font-size: clamp(43px, 5.25vw, 96px);
   line-height: .97;
   font-weight: 580;
@@ -28,7 +36,7 @@
   letter-spacing: -.062em;
   text-wrap: balance;
 }
-.tour-copy h2 span {
+.tour-copy h3 span {
   display: block;
   width: max-content;
   padding: 0 .08em .1em 0;
@@ -136,24 +144,24 @@
 .tour-toggle:focus-visible { outline-offset: -4px; }
 @media (max-width: 960px) {
   .tour-copy { left: 4.5%; width: 33%; }
-  .tour-copy h2 { font-size: 5.6vw; }
+  .tour-copy h3 { font-size: 5.6vw; }
   .tour-chapters { margin-inline: 4.5%; }
   .tour-chapters button { font-size: 13px; }
 }
 @media (max-width: 760px) and (min-height: 541px), (max-width: 589px) {
-  .tour { scroll-margin-top: max(12px, 4svh); }
+  .tour { margin-top: clamp(64px, 9svh, 96px); scroll-margin-top: max(12px, 4svh); }
   .tour-stage { height: auto; }
   .tour-copy {
     position: relative;
     inset: auto;
     width: auto;
-    height: clamp(137px, 22vw, 157px);
+    min-height: clamp(163px, 27vw, 197px);
     margin: 0 6%;
     transform: none;
     text-align: center;
   }
-  .tour-copy h2 { font-size: clamp(29px, 8.65vw, 50px); white-space: nowrap; }
-  .tour-copy h2 span { display: inline; }
+  .tour-copy h3 { font-size: clamp(29px, 8.65vw, 50px); white-space: nowrap; }
+  .tour-copy h3 span { display: inline; }
   .tour-copy p { font-size: clamp(15px, 3.75vw, 18px); max-width: 27em; margin: 14px auto 0; text-wrap: balance; }
   .tour-frame { position: relative; inset: auto; height: min(53svh, 93vw); }
   .tour-plane { left: 50%; }
@@ -168,7 +176,8 @@
   .tour { scroll-margin-top: 6px; }
   .tour-stage { height: max(238px, calc(100svh - 74px)); }
   .tour-copy { left: 4%; width: 32%; }
-  .tour-copy h2 { font-size: min(5.25vw, 11svh); }
+  .tour-copy h2 { font-size: 15px; margin-bottom: .53em; }
+  .tour-copy h3 { font-size: min(5.25vw, 11svh); }
   .tour-copy p { font-size: clamp(12px, 1.94vw, 16px); line-height: 1.32; min-height: 5.28em; }
   .tour-chapters { margin: 0 3%; gap: .8vw; }
   .tour-chapters button { font-size: clamp(10px, 1.68vw, 15px); }
@@ -178,7 +187,7 @@
   .tour-chapters button { transition: none; }
 }
 @media (forced-colors: active) {
-  .tour-copy h2 span { -webkit-text-fill-color: currentColor; }
+  .tour-copy h3 span { -webkit-text-fill-color: currentColor; }
   .tour-chapters button[aria-current] { text-decoration: underline; }
 }
 @media print { .tour { display: none; } }
