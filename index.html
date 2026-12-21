@@ -91,14 +91,14 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
-  <link rel="stylesheet" href="assets/native-gallery.css?v=25f41604b6">
+  <link rel="stylesheet" href="assets/native-gallery.css?v=97695dfbdb">
   <link rel="stylesheet" href="assets/explore.css?v=9b9485eb33">
-  <link rel="stylesheet" href="assets/tour.css?v=9accbc10ed">
-  <script defer src="assets/tour.js?v=a516e377b5"></script>
+  <link rel="stylesheet" href="assets/tour.css?v=fa0064ae1e">
+  <script defer src="assets/tour.js?v=dbf4f789be"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
   <script defer src="assets/measurements.js?v=ead0878119"></script>
   <script defer src="assets/explore.js?v=776d441bc1"></script>
-  <script defer src="assets/native-gallery.js?v=7325ced240"></script>
+  <script defer src="assets/native-gallery.js?v=7c994de14f"></script>
   <script defer src="assets/glass-controls.js?v=c637a9c2b1"></script>
 </head>
 <body>
@@ -135,11 +135,14 @@
     </div>
 
     <section class="research" id="research" aria-labelledby="research-title">
+      <header class="research-intro">
+        <h2 id="research-title">Can intelligence improve <em>its own ability to improve?</em></h2>
+        <p>DREN is an experimental desktop app for studying recursive self-improvement (RSI). Our goal is to develop open-source methods that scale to larger models and harder tasks.</p>
+      </header>
       <div class="lab-tour">
         <div class="lab-story">
-          <h2 id="research-title">Approach to Recursive Self-Improvement</h2>
-          <h3>DREN has demonstrated <em>bounded RSI.</em></h3>
-          <p id="bounded-rsi-definition">We use “bounded recursive self-improvement” for a measured gain within a fixed task and training budget, where a model’s changes affect how it makes later changes or teaches its successors.</p>
+          <h3>Neural self-editing</h3>
+          <p id="bounded-rsi-definition"><strong>DREN has demonstrated bounded RSI.</strong> We use this term for a measurable gain on a fixed task within a fixed training budget, where a model’s changes affect how it makes later changes or teaches its successors.</p>
           <nav class="evidence" aria-label="Research evidence">
             <a href="assets/bounded-rsi.html#data">Experimental Data</a>
             <a href="assets/bounded-rsi.html#methodology">Evaluation Methodology</a>
@@ -160,8 +163,9 @@
         </figure>
 
         <div class="lab-story">
-          <h3>Our goal is <em>open-source RSI</em> that scales.</h3>
-          <p>Can a model learn to teach a better teacher? In a Portuguese request-matching task, each new student took over as teacher. After 48 handoffs, a second student in a separate test scored 62.79%, up from 53.17% with the original teacher.</p>
+          <h3>Recursive teaching</h3>
+          <p>A model paired Portuguese requests with the same intent. A student learned from those matches and took over as teacher. We repeated this handoff 48 times.</p>
+          <p>We then let the final teacher train a new student, who trained a second student. That second student matched requests with 62.79% accuracy, compared with 53.17% when the original teacher started the chain.</p>
           <p>We then trained entire language models. Replacing the teacher after round four helped in 13 of 32 small-model trials and 4 of 8 larger trials. Neither comparison showed a clear advantage.</p>
         </div>
         <figure class="lab-shot">
@@ -176,14 +180,30 @@
           <figcaption id="teaching-note">Super deep mode reveals the settings for each teaching handoff.</figcaption>
         </figure>
       </div>
-      <div class="research-goal">
-        <h3>Can intelligence improve <span>its own ability to improve,</span> <em>generation after generation?</em></h3>
-        <p>DREN is an experimental desktop app. We’re still testing whether larger language models can sustain these gains as the tasks get harder.</p>
+    </section>
+
+    <section class="tour" id="tour" aria-labelledby="tour-title" hidden>
+      <div class="tour-stage">
+        <div class="tour-copy">
+          <h2 id="tour-title">Inside DREN</h2>
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="tour-frame">
+          <div class="tour-plane" aria-hidden="true">
+            <div class="tour-screen"></div>
+            <svg class="tour-pointer" width="84" height="96" viewBox="0 0 28 32" fill="none">
+              <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" stroke="#130c20" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" fill="white" stroke="white" stroke-width=".75" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <button class="tour-toggle" type="button" aria-label="Pause feature film"></button>
+        </div>
       </div>
+      <nav class="tour-chapters" aria-label="Film chapters"></nav>
     </section>
 
     <section class="showcase" id="demos" aria-label="DREN desktop demonstrations">
-      <h2 class="encore"><span>Wait,</span> <span>there’s more!</span></h2>
       <div class="gallery">
         <figure class="demo" id="inspect" data-film="inspect">
           <div class="media">
@@ -230,26 +250,6 @@
           <noscript><a href="assets/native/tune-card.mp4?v=01aa8d410a">Open the recording</a></noscript>
         </figure>
       </div>
-    </section>
-
-    <section class="tour" id="tour" aria-label="DREN feature film" hidden>
-      <div class="tour-stage">
-        <div class="tour-copy">
-          <h2></h2>
-          <p></p>
-        </div>
-        <div class="tour-frame">
-          <div class="tour-plane" aria-hidden="true">
-            <div class="tour-screen"></div>
-            <svg class="tour-pointer" width="84" height="96" viewBox="0 0 28 32" fill="none">
-              <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" stroke="#130c20" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" fill="white" stroke="white" stroke-width=".75" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <button class="tour-toggle" type="button" aria-label="Pause feature film"></button>
-        </div>
-      </div>
-      <nav class="tour-chapters" aria-label="Film chapters"></nav>
     </section>
 
     <section class="behind" id="behind" aria-labelledby="behind-title">
