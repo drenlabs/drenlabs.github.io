@@ -2,7 +2,7 @@ const gallery = document.querySelector(".gallery");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const cards = [...document.querySelectorAll(".gallery .demo[data-film], .lab-shot .demo")].map(element => ({
-  name: element.querySelector("h2")?.textContent ?? element.querySelector("video").getAttribute("aria-label"),
+  name: element.querySelector("h3")?.textContent ?? element.querySelector("video").getAttribute("aria-label"),
   shot: element.closest(".lab-shot"),
   container: element.querySelector(".media"),
   video: element.querySelector("video"),
@@ -162,7 +162,7 @@ function installDemo(card) {
   action.type = 'button';
   action.className = 'demo-action';
   action.setAttribute('aria-controls', app.id);
-  figure.querySelector('h2').after(action);
+  figure.querySelector('h3').after(action);
   let mode = '';
   let ignoreHover = false;
   let leaveTimer;
@@ -267,7 +267,9 @@ for (const card of cards) {
   card.video.setAttribute("role", "button");
   card.video.removeAttribute("aria-labelledby");
   card.video.setAttribute("aria-keyshortcuts", "Enter Space");
-  if (card.film && typeof createDrenDemo === 'function' && (card.film !== 'tensors' || typeof drenTensors !== 'undefined')) {
+  if (card.film && typeof createDrenDemo === 'function'
+      && (card.film !== 'inspect' || typeof drenRuns !== 'undefined')
+      && (card.film !== 'tensors' || typeof drenSamples !== 'undefined') && (card.film !== 'tensors' || typeof drenTensors !== 'undefined')) {
     card.video.setAttribute("aria-label", 'Try ' + card.name + '. Space toggles playback.');
     installDemo(card);
   } else {
@@ -385,3 +387,11 @@ reducedMotion.addEventListener("change", () => {
   }
   updateCards();
 });
+
+const handoff = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) if (isIntersecting) {
+    target.classList.add('arrived');
+    handoff.unobserve(target);
+  }
+}, { threshold: .5 });
+handoff.observe(document.querySelector('.encore'));

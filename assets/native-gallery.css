@@ -365,7 +365,7 @@ h1 {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: calc(var(--corner) - var(--pad));
-  background: #0c0433;
+  background: #08080b;
   box-shadow: 0 0 0 1px #0b0716ad, 0 1px 1px 1px #e9d9ff63, 0 -1px 4px 1px #0b061c7a;
 }
 .media video { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -392,7 +392,7 @@ h1 {
   height: clamp(42px, 4.5vw, 56px);
   overflow: hidden;
   border-radius: 14px;
-  background: linear-gradient(128deg, #8216e8ef, #320ad8f0 48%, #090429f5);
+  background: linear-gradient(128deg, #3e354dee, #292337f0 48%, #15131af5);
   box-shadow: 0 0 0 1px #18053588, 0 3px 11px #10032469;
   pointer-events: none;
   opacity: 0;
@@ -809,3 +809,36 @@ figcaption p {
 @media (max-width: 545px) {
   .site-footer nav { flex-direction: column; align-items: center; gap: 2px; }
 }
+
+/* One short beat between the open research question and the desktop. */
+.showcase {
+  margin: clamp(55px,9svh,118px) auto 0;
+  max-width: 1860px;
+  scroll-margin-top: clamp(30px,6svh,75px);
+}
+.encore {
+  --size:clamp(30px,5vw,74px);
+  font-size:var(--size);
+  line-height:1.08;
+  font-weight:565;
+  letter-spacing:-.058em;
+  text-align:center;
+  margin:0 auto clamp(28px,4.6svh,55px);
+  color:#faedfc;
+}
+.encore span {display:inline-block}
+.encore span+span {
+  background:linear-gradient(109deg,#ffb3df,#fde9fb 42%,#c9afff);
+  background-clip:text;
+  color:transparent;
+  padding-right:.07em;
+}
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled) {
+  .encore.arrived span { animation: enter-copy .52s cubic-bezier(.18,.75,.19,1) both; }
+  .encore.arrived span+span { animation-delay:.24s; }
+  @keyframes enter-copy { from { opacity:0; transform:translateY(.13em); filter:blur(4px) } }
+}
+.gallery .demo { --pad:6px; --corner:21px; }
+.gallery figcaption { padding: clamp(14px,5cqi,21px) 3.1cqi; }
+.gallery figcaption h3 { margin:0; font-weight:570; font-size:clamp(16px,6.3cqi,25px); line-height:1.08; letter-spacing:-.043em; }
+@media (forced-colors:active) { .encore span+span { color:CanvasText; } }
