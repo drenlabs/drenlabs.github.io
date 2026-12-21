@@ -6,27 +6,53 @@
   align-items: center;
 }
 .demo figcaption p { grid-column: 1 / -1; }
-.demo-action {
-  font: 530 clamp(13px,4cqi,16px)/1.1 "Bricolage Grotesque",sans-serif;
-  background: none;
-  border: 0;
-  color: #d2c6f2;
-  padding: 7px 2px 7px 6px;
-  margin: -4px 0;
-  cursor: pointer;
+.demo-action, .back-to-film {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
+  gap: .38em;
+  min-height: 36px;
+  padding: .48em .76em;
+  border: 1px solid #dcc1ff38;
+  border-radius: 1.15em;
+  background: linear-gradient(160deg, #f1cbff1a, #c796f311);
+  color: #f0dbff;
+  font: 540 clamp(14px, 4.6cqi, 16px)/1.15 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  cursor: pointer;
 }
 .demo-action::before {
   content: "";
-  width: 1.06em;
-  height: 1.06em;
+  width: 1.02em;
+  height: 1.02em;
   background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.2 7.2 18 11.1l-4.7 2.2L11.1 18 7.2 7.2ZM7 1v2M1 7h2M2.5 2.5l1.6 1.6M11 4l1.6-1.6M4 11l-1.6 1.6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 17 8 12M3 11v6h6M17 3 12 8M17 9V3h-6' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.demo-action[aria-expanded=true]::before { content:none; }
-.demo-action:hover { color:#fff; }
+.demo-action:hover, .back-to-film:hover { color: white; background-color: #a781c831; }
+.demo-action:focus-visible { outline-offset: 1px; }
+.demo:has([data-interactive]) {
+  --glass-rim: linear-gradient(135deg, #fff, #ffa6dfa6 32%, #934ffc9e 76%, #e5c7ff);
+}
+/* Widen the live controls without pushing the rest of the row around. */
+@media (min-width: 1200px) {
+  .gallery { overflow: visible; }
+  .gallery figcaption { height: 68px; padding-block: 0; }
+  .gallery .demo:has([data-interactive]) {
+    --room: clamp(0px, 377px - 22.65vw, 106px);
+    --left: .5;
+    z-index: 4;
+    --lift: min(2.1vw, var(--room) * .625);
+    margin-block: calc(0px - var(--lift)) calc(var(--lift) - var(--room) * 1.25);
+    margin-inline: calc(var(--room) * (0 - var(--left))) calc(var(--room) * (var(--left) - 1));
+    box-shadow: 0 6px 42px #03010bd1, 0 8px 34px #943bca2b;
+  }
+  .gallery .demo:first-child:has([data-interactive]) { --left: 0; }
+  .gallery .demo:last-child:has([data-interactive]) { --left: 1; }
+}
+@media (min-width:1200px) and (prefers-reduced-motion:no-preference) {
+  .gallery .demo { transition: margin .22s cubic-bezier(.16,.81,.22,1); }
+}
 .media { container-type:inline-size; }
 /* Recessed tray. Keep the raised lens below the labels so highlights
    can move independently of text, hit targets and keyboard focus. */
@@ -142,7 +168,7 @@
   flex-direction:column;
   gap:var(--s);
   border-radius:inherit;
-  font:450 4.24cqi/1.28 "Bricolage Grotesque",sans-serif;
+  font:450 clamp(15px,4.62cqi,19px)/1.28 "Bricolage Grotesque",sans-serif;
   font-variant-numeric:tabular-nums;
   letter-spacing:-.01em;
   color:#f6f5fa;
@@ -152,7 +178,7 @@
   user-select:none;
   visibility:hidden;
   opacity:0;
-  transform:scale(1.035);
+  transform:scale(.975);
   transition:opacity .18s ease,transform .32s cubic-bezier(.21,.75,.22,1),visibility 0s .18s;
   pointer-events:none;
 }
@@ -190,7 +216,7 @@
 .dren-app strong {font-weight:590;letter-spacing:-.015em}
 .dren-app .pair {display:flex;align-items:center;justify-content:space-between;gap:.6em}
 .dren-app .glass-rail {border:1px solid #ffffff14; box-shadow:inset 0 1px 4px #0004,0 1px #ffffff19;}
-.measured {min-height:4.08em;padding:0 .25em;user-select:text}
+.measured {min-height:3.25em;padding:0 .25em;user-select:text}
 .measured small {color:var(--lavender);display:block;margin-bottom:.22em}
 .readout,.predictions,.stats,.comparison,.settings {
   flex:1;min-height:0;
@@ -202,7 +228,7 @@
   display:flex;align-items:center;justify-content:space-between;flex:1;
   position:relative;isolation:isolate;padding-inline:.54em;
   background:#fcf7ff06;
-  font-size:.93em;border-radius:.34em;overflow:hidden;
+  font-size:.95em;border-radius:.34em;overflow:hidden;
 }
 .prediction::before {
   content:""; position:absolute;inset:0;
@@ -222,7 +248,7 @@
 :is(.tensor-row,.tensor-header)>span:last-child,.tensor-prefix {display:none}
 .tensor-list {
   position:relative;flex:1;min-height:0;overflow-y:auto;
-  font:400 .82em/1.2 ui-monospace,monospace;
+  font:430 .86em/1.2 ui-monospace,monospace;
   scrollbar-width:thin;
   scrollbar-color:#ada4c7 #1b1625;
   border-block:var(--line)
@@ -235,14 +261,14 @@
 .tensor-row[aria-selected="true"] {background:linear-gradient(95deg,#62557cbd,#58498273)}
 .tensor-detail {font-size:.9em;user-select:text}
 .tensor-detail b {display:block;overflow-wrap:anywhere;font-weight:550}
-.tensor-detail>span {color:var(--muted);display:block;margin-top:.16em;font-size:.93em}
+.tensor-detail>span {color:var(--muted);display:block;margin-top:.16em}
 .sample .bars {height:3.15em;margin:.46em 0}
 .dren-app .sample input[type=number] {width:5.5em;height:2.38em}
 .sample output {color:var(--lavender);min-width:6em;text-align:right}
 .app-doctor {gap:.64em}
 .dren-app.app-doctor textarea {
   height:7.86em;resize:none;flex:none;white-space:pre;overflow:auto;
-  font:.87em/1.62 ui-monospace,monospace;
+  font:.86em/1.62 ui-monospace,monospace;
   padding:.6em;border-radius:.76em;
 }
 .app-doctor button {
@@ -274,3 +300,71 @@
 .responses small {display:block;color:var(--lavender);margin-bottom:.5em}
 @media(prefers-reduced-motion:reduce){.dren-app {transition:none}}
 @media(forced-colors:active){.dren-app .bars i{background:CanvasText}.tensor-row[aria-selected=true]{outline:1px solid Highlight}}
+
+/* Expanded demo. The panel is the same live instance as the hover preview. */
+html:has(.demo-window[open]) { overflow: hidden; }
+.demo-window {
+  width: min(94vw, 590px);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  background: #111017;
+  border-radius: 24px;
+  border: 1px solid #edd8ff59;
+  color: #fff7fd;
+  box-shadow: 0 24px 110px #020103df, 0 0 80px #9551fd22, inset 0 1px 2px #ffebfa20;
+  overscroll-behavior: contain;
+}
+.demo-window::backdrop { background: #050409bc; backdrop-filter: blur(14px); }
+.demo-window header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px clamp(12px, 4vw, 24px);
+  background: linear-gradient(128deg,#e2aaff16,#2a1f351a);
+}
+.demo-window h2 { font-size: clamp(18px, 4vw, 25px); letter-spacing: -.04em; }
+.back-to-film { font-size: clamp(14px, 3vw, 16px); min-height: 40px; }
+.back-to-film svg { width: 1em; fill: currentColor; }
+.expanded-app {
+  position: relative;
+  container-type: inline-size;
+  height: clamp(474px, 76dvh, 635px);
+  border-top: 1px solid #fff2;
+}
+.expanded-app .dren-app { gap: .82em; padding: clamp(14px, 4.6cqi, 26px); overflow: auto; }
+.expanded-app .app-tensors { gap: .44em; }
+@media (max-height: 719px) {
+  .expanded-app .dren-app { font-size: clamp(15px, 4.62cqi, 17px); gap: .58em; padding: 14px; }
+}
+.expanded-app .app-tensors .tensor-list { min-height: 84px; }
+.expanded-app .tensor-row, .expanded-app .tensor-header { grid-template-columns:minmax(0,1fr) 14% 32%; }
+.expanded-app .app-doctor textarea { height: 9.1em; }
+.expanded-app .app-tune output { min-height: 3.5em; }
+.expanded-app .readout .bars { min-height: 36px; }
+.expanded-app .prediction { min-height: 1.38em; }
+@container (max-width: 339px) {
+  .dren-app { --control: 2.25em; padding: 3.6cqi; gap: .38em; }
+  .dren-app .glass-rail button { padding-inline: .35em; height: 2.33em; }
+  .app-doctor button { padding: .46em; }
+  .app-doctor .pair { gap: .22em; }
+  .finding { padding: .3em 0; }
+  .app-tune output { padding-top: .35em; min-height: 2.75em; }
+  .target-grid { gap: .12em .5em; }
+  .comparison strong { font-size: 1.06em; }
+  .responses>div { padding: .48em; min-height: 5.8em; }
+  .stats { gap: .08em; }
+  .dren-app .sample .bars { height: 2.2em; }
+}
+@media (max-width: 390px) {
+  .demo-window header { padding: 10px 12px; }
+  .back-to-film { padding: .5em .7em; }
+  .back-to-film svg { display: none; }
+  .expanded-app .app-doctor textarea { white-space: pre-wrap; height: 12em; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .demo-window[open] { animation: expand-demo .26s cubic-bezier(.16,.78,.25,1); }
+  @keyframes expand-demo { from { opacity:0; transform:translateY(8px) scale(.965); } }
+}

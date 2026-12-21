@@ -1,9 +1,9 @@
 const gallery = document.querySelector(".gallery");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-const cards = [...document.querySelectorAll(".gallery .demo[data-film], .lab-shot .demo")].map(element => ({
+const cards = [...document.querySelectorAll(".gallery .demo[data-film], .lab-shot .demo, .desktop-preview")].map(element => ({
   name: element.querySelector("h3")?.textContent ?? element.querySelector("video").getAttribute("aria-label"),
-  shot: element.closest(".lab-shot"),
+  shot: element.closest(".lab-shot, .desktop-preview"),
   container: element.querySelector(".media"),
   video: element.querySelector("video"),
   film: element.dataset.film,
@@ -41,7 +41,7 @@ function pauseCard(card) {
 
 function updateCard(card) {
   const visible = card.shot ? card.inView && !card.shot.inert : galleryVisible;
-  if (!visible || !pageActive || document.hidden || card.failed || card.exploring || !wantsPlayback(card)) {
+  if (preview.open || !visible || !pageActive || document.hidden || card.failed || card.exploring || !wantsPlayback(card)) {
     pauseCard(card);
     return;
   }
@@ -153,6 +153,16 @@ function attachFrameSurface(card) {
 
 // The film keeps its place underneath the working controls. Changing a setting
 // only affects this demo, and leaving it never restarts a manually paused film.
+const preview = document.querySelector('.demo-window');
+const expandedApp = preview.querySelector('.expanded-app');
+const back = preview.querySelector('.back-to-film');
+back.addEventListener('click', () => preview.close());
+preview.addEventListener('click', event => {
+  if (event.target !== preview) return;
+  const rect = preview.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) preview.close();
+});
 let activeDemo;
 function installDemo(card) {
   const {container, video, name, film} = card;
@@ -162,18 +172,19 @@ function installDemo(card) {
   action.type = 'button';
   action.className = 'demo-action';
   action.setAttribute('aria-controls', app.id);
+  action.setAttribute('aria-haspopup', 'dialog');
   figure.querySelector('h3').after(action);
   let mode = '';
   let ignoreHover = false;
   let leaveTimer;
   function label() {
-    action.textContent = card.exploring ? 'Back to video' : 'Try it';
-    action.setAttribute('aria-expanded', String(card.exploring));
-    action.setAttribute('aria-label', card.exploring ? 'Back to video' : 'Try ' + name);
+    action.textContent = card.exploring ? 'Expand' : 'Try it';
+    action.setAttribute('aria-expanded', String(mode === 'expanded'));
+    action.setAttribute('aria-label', action.textContent + ' — ' + name);
   }
   function close(focus = false) {
     clearTimeout(leaveTimer);
-    if (!card.exploring) return;
+    if (!card.exploring || mode === 'expanded') return;
     if (focus) ignoreHover = true;
     activeDemo = null;
     mode = '';
@@ -189,28 +200,45 @@ function installDemo(card) {
   }
   function open(reason) {
     clearTimeout(leaveTimer);
-    if (card.exploring) return;
-    activeDemo?.close();
-    mode = reason;
-    activeDemo = {figure, close};
-    card.exploring = true;
-    pauseCard(card);
-    video.tabIndex = -1;
-    app.dispatchEvent(new CustomEvent('demoenter', {detail:video.currentTime}));
-    app.inert = false;
-    container.dataset.interactive = '';
-    label();
-    if (reason === 'hover') container.dataset.preview = '';
-    if (reason === 'keyboard') {
-      const fields = app.querySelectorAll('button[tabindex="0"],input,select,textarea');
-      [...fields].find(field => field.getClientRects().length)?.focus({preventScroll:true});
+    if (mode === 'expanded' || (card.exploring && reason === 'hover')) return;
+    if (!card.exploring) {
+      activeDemo?.close();
+      activeDemo = {figure, close};
+      card.exploring = true;
+      pauseCard(card);
+      video.tabIndex = -1;
+      app.dispatchEvent(new CustomEvent('demoenter', {detail:video.currentTime}));
+      app.inert = false;
+      container.dataset.interactive = '';
+      label();
     }
+    mode = reason;
+    if (reason === 'hover') {
+      container.dataset.preview = '';
+      return;
+    }
+
+    // Move the live panel so expanding keeps the same edits and selection.
+    preview.querySelector('h2').textContent = name;
+    expandedApp.append(app);
+    container.removeAttribute('data-preview');
+    preview.addEventListener('close', () => {
+      container.append(app);
+      mode = '';
+      close();
+      ignoreHover = container.matches(':hover');
+      action.focus({preventScroll:true});
+      updateCards();
+    }, {once:true});
+    label();
+    preview.showModal();
+    updateCards();
   }
   function leave() {
     if (mode !== 'hover') return;
     clearTimeout(leaveTimer);
     leaveTimer = setTimeout(() => {
-      if (mode === 'hover' && !container.matches(':hover') && !action.matches(':hover')) close();
+      if (mode === 'hover' && !figure.matches(':hover')) close();
     }, 120);
   }
   container.addEventListener('pointermove', e => {
@@ -220,15 +248,12 @@ function installDemo(card) {
   app.addEventListener('pointerdown', () => container.removeAttribute('data-preview'));
   app.addEventListener('focusin', event => {
     container.removeAttribute('data-preview');
-    if (event.target.matches('input, textarea, select, [role=listbox]')) mode = 'keyboard';
+    if (mode !== 'expanded' && event.target.matches('input, textarea, select, [role=listbox]')) mode = 'keyboard';
   });
-  action.addEventListener('pointerleave', leave);
-  action.addEventListener('click', () => {
-    if (card.exploring) close(true);
-    else open('keyboard');
-  });
+  figure.addEventListener('pointerleave', leave);
+  action.addEventListener('click', () => open('expanded'));
   video.addEventListener('click', e => {
-    if (!e.defaultPrevented) open(e.detail ? 'touch' : 'keyboard');
+    if (!e.defaultPrevented) open('expanded');
   });
   // Reveal the whole panel when keyboard focus moves into the clipped part of the row.
   figure.addEventListener('focusin', e => {
@@ -245,7 +270,7 @@ function installDemo(card) {
       close(true);
     } else if (e.target === video && e.key === 'Enter') {
       e.preventDefault();
-      if (!e.repeat) open('keyboard');
+      if (!e.repeat) open('expanded');
     } else if (card.exploring && e.key === 'Tab') mode = 'keyboard';
   });
   figure.addEventListener('focusout', e => {
@@ -258,11 +283,11 @@ function installDemo(card) {
   label();
 }
 document.addEventListener('pointerdown', e => {
-  if (activeDemo && !activeDemo.figure.contains(e.target)) activeDemo.close();
+  if (!preview.open && activeDemo && !activeDemo.figure.contains(e.target)) activeDemo.close();
 }, true);
 
 for (const card of cards) {
-  attachFrameSurface(card);
+  if (!card.shot?.matches(".desktop-preview")) attachFrameSurface(card);
   card.video.tabIndex = 0;
   card.video.setAttribute("role", "button");
   card.video.removeAttribute("aria-labelledby");
@@ -319,20 +344,20 @@ const view = new IntersectionObserver(entries => {
 }, {threshold:[0, .001]});
 view.observe(gallery);
 
+const visible = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const card = cards.find(item => item.container === entry.target);
+    card.inView = entry.isIntersecting;
+    updateCard(card);
+  }
+});
+for (const card of cards) if (card.shot) visible.observe(card.container);
+
 // Let scroll position choose the demonstration. Each film keeps its own clock.
 function installLabTour(tour) {
-  const shots = cards.filter(card => card.shot);
+  const shots = cards.filter(card => card.shot && tour.contains(card.shot));
   const wide = matchMedia('(min-width: 940px) and (min-height: 580px)');
   const boundary = tour.querySelectorAll('.lab-story')[1];
-  const visible = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const card = shots.find(item => item.container === entry.target);
-      card.inView = entry.isIntersecting;
-      updateCard(card);
-    }
-  });
-  for (const card of shots) visible.observe(card.container);
-
   function setHidden(card, hidden) {
     if (card.shot.inert === hidden) return;
     card.shot.inert = hidden;
