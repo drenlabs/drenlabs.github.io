@@ -264,29 +264,13 @@ h1 {
     from { opacity: 0; transform: translateY(-7px) scale(.98); }
   }
 }
-/* One row at every width. Allow the next film to peek in on small screens. */
 .gallery {
   scroll-margin-top: 16px;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: clamp(14px, 1.4vw, 26px);
-  padding: 3px var(--gutter) 36px;
-  overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
   scrollbar-color: #ddafff91 transparent;
-  scrollbar-width: thin;
-}
-@media (width < 1200px) {
-  .gallery { grid-auto-columns: clamp(340px, 34vw, 390px); }
-}
-@media (width < 680px) {
-  .gallery { grid-auto-columns: min(94%, 388px); }
-}
-@media (pointer: coarse) {
-  .gallery { scrollbar-width: none; }
 }
 .demo {
   --pad: 8px;
@@ -544,7 +528,7 @@ figcaption p {
 }
 .research-intro {
   text-align: center;
-  padding-block: clamp(72px, 13svh, 148px) clamp(20px, 3vw, 54px);
+  padding-block: clamp(36px, 7svh, 82px) 0;
 }
 .research-intro h2 {
   font-size: clamp(26px, 7.55vw, 78px);
@@ -552,16 +536,8 @@ figcaption p {
   font-weight: 525;
   letter-spacing: -.06em;
 }
-.research-intro em {
-  display: block;
-  width: fit-content;
-  margin: .04em auto 0;
-  padding: 0 .08em .13em;
-  font: italic 1.045em/1.1 Georgia, "Times New Roman", serif;
-  letter-spacing: -.055em;
-}
 .research-intro p {
-  margin: clamp(18px, 2.25vw, 31px) auto 0;
+  margin: clamp(15px, 1.45vw, 22px) auto 0;
   max-width: 60ch;
   text-wrap: balance;
 }
@@ -572,6 +548,7 @@ figcaption p {
   .lab-story p { max-width: 58ch; }
   .lab-shot figcaption { max-width: 54ch; }
 }
+.research-intro p + p { margin-top: .4em; }
 /* Scroll carries the second recording across the first in one fixed viewport. */
 .lab-tour[data-pinned] .lab-shot {
   grid-area: 1 / 2 / 3 / 3;

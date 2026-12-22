@@ -7,86 +7,91 @@
   const rail = root.querySelector('.tour-chapters');
   const heading = root.querySelector('.tour-copy h3');
   const description = root.querySelector('.tour-copy p');
-  const clock = root.querySelector('h2 span');
+  const clock = root.querySelector('.tour-time span');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const clips = [
-  {
-    "title": "Floating Chat",
-    "text": "Drag the icon to either side for half the screen, or to the top for full view.",
-    "duration": 19.167,
-    "mp4": "assets/native/floating-chat.mp4?v=494190b580",
-    "webm": "assets/native/floating-chat.webm?v=c5a8556edc",
-    "webp": "assets/native/floating-chat.webp?v=25af29d74e"
-  },
-  {
-    "title": "Harness Inspector",
-    "text": "Compare two runs of the same prompt to see why one stopped before answering.",
-    "duration": 10.033,
-    "mp4": "assets/native/harness.mp4?v=ee05ea7129",
-    "webm": "assets/native/harness.webm?v=2628683b4e",
-    "webp": "assets/native/harness.webp?v=ee233271ca"
-  },
-  {
-    "title": "Model Controls",
-    "text": "Choose how much detail you want in the answer and how much effort the agent can spend.",
-    "duration": 8.333,
-    "mp4": "assets/native/model-menu.mp4?v=9593357e3f",
-    "webm": "assets/native/model-menu.webm?v=98e755c477",
-    "webp": "assets/native/model-menu.webp?v=3586089375"
-  },
-  {
-    "title": "Agent Harness",
-    "text": "Set the agent to read only before asking it to check for scheduling conflicts.",
-    "duration": 9.8,
-    "mp4": "assets/native/agent-harness.mp4?v=73ae44386b",
-    "webm": "assets/native/agent-harness.webm?v=eb2dad6835",
-    "webp": "assets/native/agent-harness.webp?v=92837c473e"
-  },
-  {
-    "title": "Agent Swarm",
-    "text": "Choose a memory mode and set the agent limit to fit your hardware.",
-    "duration": 13.433,
-    "mp4": "assets/native/agent-swarm.mp4?v=0cc19979b8",
-    "webm": "assets/native/agent-swarm.webm?v=81ad268c40",
-    "webp": "assets/native/agent-swarm.webp?v=132b1bd686"
-  },
-  {
-    "title": "Document Sources",
-    "text": "Give Chat the schedule and the draft announcement to compare.",
-    "duration": 10.5,
-    "mp4": "assets/native/sources.mp4?v=382d1ad168",
-    "webm": "assets/native/sources.webm?v=b278f8e5cc",
-    "webp": "assets/native/sources.webp?v=2367ce1294"
-  },
-  {
-    "title": "Web Access",
-    "text": "Inspect the links on a page and follow the schedule inside DREN.",
-    "duration": 8.867,
-    "mp4": "assets/native/web-access.mp4?v=3058a3cc9b",
-    "webm": "assets/native/web-access.webm?v=6d341976a8",
-    "webp": "assets/native/web-access.webp?v=42024099c1"
-  },
-  {
-    "title": "DREN Live",
-    "text": "Control your computer by voice or ask for guidance. This experimental feature is still in development.",
-    "duration": 8.267,
-    "mp4": "assets/native/dren-live.mp4?v=6f3cea3797",
-    "webm": "assets/native/dren-live.webm?v=2f1eb97851",
-    "webp": "assets/native/dren-live.webp?v=36e41a0e21"
-  }
-];
+    {
+      "title": "Harness Inspector",
+      "text": "Compare two runs of the same prompt. See why one hit its token limit before answering.",
+      "duration": 10.033,
+      "mp4": "assets/native/harness.mp4?v=ee05ea7129",
+      "webm": "assets/native/harness.webm?v=2628683b4e",
+      "webp": "assets/native/harness.webp?v=ee233271ca"
+    },
+    {
+      "title": "Swarm Capacity",
+      "text": "Set the agent limit to fit your model and available memory.",
+      "duration": 13.433,
+      "mp4": "assets/native/agent-swarm.mp4?v=0cc19979b8",
+      "webm": "assets/native/agent-swarm.webm?v=81ad268c40",
+      "webp": "assets/native/agent-swarm.webp?v=132b1bd686"
+    },
+    {
+      "title": "Agent Harness",
+      "text": "Give the agent read-only access to check a schedule for conflicts.",
+      "duration": 9.8,
+      "mp4": "assets/native/agent-harness.mp4?v=73ae44386b",
+      "webm": "assets/native/agent-harness.webm?v=eb2dad6835",
+      "webp": "assets/native/agent-harness.webp?v=92837c473e"
+    },
+    {
+      "title": "Document Sources",
+      "text": "Attach a schedule and a draft announcement for Chat to compare.",
+      "duration": 10.5,
+      "mp4": "assets/native/sources.mp4?v=382d1ad168",
+      "webm": "assets/native/sources.webm?v=b278f8e5cc",
+      "webp": "assets/native/sources.webp?v=2367ce1294"
+    },
+    {
+      "title": "Model Controls",
+      "text": "Choose the level of effort and how detailed the answer should be.",
+      "duration": 8.333,
+      "mp4": "assets/native/model-menu.mp4?v=9593357e3f",
+      "webm": "assets/native/model-menu.webm?v=98e755c477",
+      "webp": "assets/native/model-menu.webp?v=3586089375"
+    },
+    {
+      "title": "DREN Live",
+      "text": "Voice control for your computer is still in development. This preview shows setup.",
+      "duration": 8.267,
+      "mp4": "assets/native/dren-live.mp4?v=6f3cea3797",
+      "webm": "assets/native/dren-live.webm?v=2f1eb97851",
+      "webp": "assets/native/dren-live.webp?v=36e41a0e21"
+    }
+  ];
   const video = document.createElement('video');
   video.className = 'tour-clip';
-  video.muted = video.loop = video.playsInline = true;
+  video.muted = video.playsInline = true;
   video.setAttribute('aria-hidden', 'true');
   video.preload = 'none';
   frame.prepend(video);
   const format = video.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
   let current = -1, visible = false, paused = motion.matches;
-  let fallback = false;
+  const total = Math.round(clips.reduce((sum, item) => sum + item.duration, 0));
+  const minutes = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  let fallback = false, finished = false, offset = 0;
+  function updateTime() {
+    const elapsed = finished ? total : Math.min(total - 1, Math.floor(offset + video.currentTime));
+    const label = minutes(elapsed) + ' / ' + minutes(total);
+    if (clock.textContent !== label) clock.textContent = label;
+  }
+  video.addEventListener('timeupdate', updateTime);
+  video.addEventListener('ended', () => {
+    if (current + 1 < clips.length) {
+      select(current + 1);
+    } else {
+      finished = paused = true;
+      updateTime();
+      sync();
+    }
+  });
+
   function sync() {
     const play = !paused && visible && !document.hidden && !document.querySelector('dialog[open]');
-    toggle.setAttribute('aria-label', paused ? 'Resume feature clip' : 'Pause feature clip');
+    frame.toggleAttribute('data-paused', paused);
+    frame.toggleAttribute('data-ended', finished);
+    const action = finished ? 'Replay' : paused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', action + ' video tour, ' + clips[current].title);
     if (play) {
       const source = video.src;
       video.play().catch(e => {
@@ -97,24 +102,26 @@
       });
     } else video.pause();
   }
-  function select(index) {
+  function select(index, play = !paused) {
     const i = (index + clips.length) % clips.length;
     frame.dispatchEvent(new Event('chapterchange'));
     if (current !== -1) clips[current].button.removeAttribute('aria-current');
     current = i;
     const clip = clips[i];
-    paused = motion.matches;
+    finished = false;
+    paused = !play;
     clip.button.setAttribute('aria-current', 'true');
     const words = clip.title.split(' ');
     const highlight = document.createElement('span');
     highlight.textContent = words.pop();
     heading.replaceChildren(words.join(' ') + ' ', highlight);
     description.textContent = clip.text;
-    clock.textContent = Math.round(clip.duration) + 's';
+    offset = clips.slice(0,i).reduce((sum, item) => sum + item.duration, 0);
     video.pause();
     fallback = format === 'mp4';
     video.poster = clip.webp;
     video.src = clip[format];
+    updateTime();
     if (!motion.matches) {
       heading.animate([{opacity:.15,transform:'translateY(7px)'},{opacity:1,transform:'none'}],
                       {duration:280,easing:'ease-out'});
@@ -131,7 +138,7 @@
     clip.button = document.createElement('button');
     clip.button.type = 'button';
     clip.button.textContent = clip.title;
-    clip.button.addEventListener('click', () => select(i));
+    clip.button.addEventListener('click', () => select(i, true));
     rail.append(clip.button);
   });
   root.addEventListener('keydown', event => {
@@ -160,15 +167,20 @@
   });
   toggle.addEventListener('click',e => {
     if (swiped && e.detail) return;
+    if (finished) { select(0, true); return; }
     paused = !paused;
     sync();
   });
-  motion.addEventListener('change', () => {paused = motion.matches; sync();});
+  motion.addEventListener('change', () => {paused = finished || motion.matches; sync();});
   document.addEventListener('visibilitychange',sync);
   for (const modal of document.querySelectorAll('dialog')) {
     new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['open']});
   }
   root.hidden = false;
   select(0);
-  new IntersectionObserver(entries => {visible = entries.at(-1).isIntersecting; sync();}).observe(frame);
+  // Start when the frame is in view, not while it just peeks below the demos.
+  new IntersectionObserver(entries => {
+    visible = entries.at(-1).intersectionRatio >= .65;
+    sync();
+  }, {threshold:[0, .65]}).observe(frame);
 })();
