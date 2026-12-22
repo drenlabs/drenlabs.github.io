@@ -1,0 +1,33 @@
+.welcome p {max-width: 44ch}
+.intro-links a.download { color:#2a0849; }
+.intro-links .availability { color:#f7edff; }
+.intro-links .availability:hover { color:#fff; }
+.intro-links .availability svg { color:#ffbce7; }
+@supports not (selector(:popover-open)) {
+  .intro-links a.download { display:inline-flex; }
+  .intro-links .availability { display:none; }
+}
+.intro-panel a + a { margin-inline-start: 1em; }
+@media (max-width: 610px) {
+  .intro-links { display: flex; gap: 2px clamp(8px, 3.1vw, 24px); }
+  .intro-links::before { content: ""; flex-basis: 100%; order: -1; }
+  .intro-links .download { order:-2; }
+  .intro-links a:not(.download), .intro-links .availability {font-size:clamp(13px,3.7vw,16px)}
+  .intro-links .availability svg {display:none}
+}
+.gallery .demo { scroll-margin-top: 16px; }
+
+.gallery .demo figcaption {
+  height:auto;
+  padding:13px 3.3cqi 16px;
+  align-content:start;
+  row-gap: 8px;
+}
+.gallery .demo figcaption p {
+  margin:0;
+  font-size:clamp(14px,4.55cqi,17px);
+  letter-spacing:-.012em;
+  line-height:1.32;
+  color:#d4cddb;
+}
+#demos + .tour {margin-top:clamp(50px,6vw,104px);margin-bottom:0}

@@ -3,7 +3,7 @@
   const section = document.getElementById('swarm');
   if (!section) return;
   const availability = document.querySelector('#download-info');
-  availability.querySelector('a[href="#demos"]').addEventListener('click', () => availability.hidePopover?.());
+  availability?.querySelector('a[href="#demos"]').addEventListener('click', () => availability.hidePopover?.());
 
   const work = section.querySelector('.swarm-workspace');
   const panel = work.querySelector('.agent-pane');

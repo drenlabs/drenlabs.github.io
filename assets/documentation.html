@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08080B">
   <title>DREN documentation | DREN Labs</title>
-  <meta name="description" content="Explore DREN’s desktop tour and four interactive examples for model inspection, tensor values, dataset repair and LoRA settings.">
+  <meta name="description" content="Explore DREN’s feature clips and four interactive examples for model inspection, tensor values, dataset repair and LoRA settings.">
   <link rel="canonical" href="https://drenlabs.github.io/assets/documentation.html">
   <link rel="icon" href="dren-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="native-gallery.css">
@@ -54,13 +54,27 @@
     <section>
       <h2>Getting started</h2>
       <div>
-        <p>Watch the <a href="../#tour">desktop tour</a> or <a href="../#demos">try the four demos</a> in your browser. Press and hold to magnify the desktop preview, swarm film, Harness Inspector, Model Controls or either research video.</p>
-        <p>Hover over an interactive demo to use its controls in place. Choose <strong>Try it</strong> or <strong>Expand</strong> for a larger view.</p>
+        <p>Watch the <a href="../#tour">feature clips</a> or <a href="../#demos">try the four demos</a> in your browser. Press and hold to magnify the opening film, web clips, any feature clip or either research video.</p>
+        <p>The videos show the full DREN desktop window. Hover over a Try DREN recording to switch to a simplified, interactive web example. Choose <strong>Try it</strong> or <strong>Expand</strong> for a larger view.</p>
         <p>With a keyboard, press <kbd>Tab</kbd> to reach a demo and <kbd>Enter</kbd> to open it. Press <kbd>Escape</kbd> or choose <strong>Back to video</strong> to return to the recording.</p>
       </div>
     </section>
+    <section id="night-sky">
+      <h2><a href="../#swarm">Night Sky Live <span aria-hidden="true">↗</span></a></h2>
+      <div>
+        <p>We recorded a complete run in DREN 2.68.22 with Qwen2.5 Coder 14B. The prompt supplied a fictional announcement and a listing for viewers. The model compared the time and channel and returned a revised sentence. No announcement was sent.</p>
+        <p>We tried four prompts. The first run changed the day, the second asked for clarification and was stopped, and the third kept the wrong start time. The recording shows the fourth run, which used a shorter official listing. The Lead and workers returned the same sentence. Choose <strong>View replies</strong> to compare the original assignments and replies.</p>
+      </div>
+    </section>
+    <section id="browsing">
+      <h2><a href="../#web">Web browsing <span aria-hidden="true">↗</span></a></h2>
+      <div>
+        <p>These separate recordings use a local demonstration site and Qwen2.5 Coder 14B. In Chat the user asked DREN to open the site and click Schedule, then shared the page with the model to find the start time. DREN handled the named link directly. Less specific requests did not reliably reach the schedule.</p>
+        <p>In Agent Swarm the Lead delegated the job. The worker opened the site, followed the link and read the schedule. The prompt requested a fresh read after the click. The first two attempts only read the home page. In the third, the worker clicked Schedule but didn’t read it again. The fourth attempt returned the right channel. We removed three waits from this recording. Chat plays in full.</p>
+      </div>
+    </section>
     <section id="caption-test">
-      <h2><a href="../#swarm">Agent Swarm <span aria-hidden="true">↗</span></a></h2>
+      <h2><a href="../captions.html">Caption review <span aria-hidden="true">↗</span></a></h2>
       <div>
         <p>Watch the investigation or choose <strong>Task</strong> to read the full prompt. Select an agent, then <strong>Assignment</strong> to compare its instructions with its reply. On desktop, drag the handle above the conversation to swap sides. On a phone, open <strong>Notes</strong> for the test data.</p>
         <p>We recorded a local DREN 2.68.20 run with Qwen2.5 Coder 14B. The first attempt skipped Calculator. The second prompt explicitly requested four calculations. The Lead wrote the assignments, and all five roles used the same model. The recorded replies include the agents’ mistakes. The web panels replay those replies in DREN 2.68.21.</p>
@@ -74,6 +88,7 @@
       <div>
         <p><strong>Harness Inspector</strong> compares two recorded local Qwen3 4B runs with the same prompt and seed. At a 512-token limit the model reached the cap with no visible answer. At a 3,072-token limit it finished after 2,636 generated tokens. Generated tokens can include internal reasoning.</p>
         <p><strong>Model Controls</strong> shows an unsent draft. Answer detail sets the requested response length. Agent effort sets the scope of permitted research. The menu demonstration did not send a web request.</p>
+        <p>We used automated mouse and keyboard input on an isolated desktop. The inspection views replay earlier measurements. DREN Live shows setup only. The research videos show the built-in example and protocol controls. They do not reproduce the reported studies.</p>
       </div>
     </section>
     <section>

@@ -13,8 +13,8 @@
   <meta property="og:title" content="DREN Labs">
   <meta property="og:description" content="DREN Labs studies how language models learn. With DREN, you can inspect model weights, fine-tune with LoRA and run teams of AI agents on your desktop.">
   <meta property="og:url" content="https://drenlabs.github.io/">
-  <meta property="og:image" content="https://drenlabs.github.io/assets/native/desktop.webp">
-  <meta property="og:image:alt" content="DREN desktop with chat and model inspection">
+  <meta property="og:image" content="https://drenlabs.github.io/assets/native/night-sky.webp">
+  <meta property="og:image:alt" content="DREN reviewing the Night Sky Live announcement">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -52,7 +52,7 @@
           {
             "@type": "VideoObject",
             "name": "DREN Model inspection",
-            "description": "Explore first-token probabilities and hidden states from three recorded Qwen3-4B responses.",
+            "description": "Inspect token probabilities and layers for a recorded Qwen3-4B response.",
             "thumbnailUrl": "https://drenlabs.github.io/assets/native/inspect-card.webp",
             "contentUrl": "https://drenlabs.github.io/assets/native/inspect-card.mp4",
             "duration": "PT10.4S",
@@ -64,7 +64,7 @@
             "description": "Find tensors by name and inspect samples of decoded weights from the first layer.",
             "thumbnailUrl": "https://drenlabs.github.io/assets/native/tensors-card.webp",
             "contentUrl": "https://drenlabs.github.io/assets/native/tensors-card.mp4",
-            "duration": "PT10.4S",
+            "duration": "PT16S",
             "uploadDate": "2026-12-21"
           },
           {
@@ -79,10 +79,10 @@
           {
             "@type": "VideoObject",
             "name": "DREN LoRA fine-tuning",
-            "description": "Estimate adapter size and try an exact answer check on an illustrative response pair.",
+            "description": "Change the adapter rank and compare the trainable parameter counts.",
             "thumbnailUrl": "https://drenlabs.github.io/assets/native/tune-card.webp",
             "contentUrl": "https://drenlabs.github.io/assets/native/tune-card.mp4",
-            "duration": "PT10.4S",
+            "duration": "PT12S",
             "uploadDate": "2026-12-21"
           }
         ]
@@ -93,15 +93,16 @@
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
   <link rel="stylesheet" href="assets/native-gallery.css?v=3d5fbe7242">
   <link rel="stylesheet" href="assets/explore.css?v=71dc702f05">
-  <link rel="stylesheet" href="assets/tour.css?v=53886bbc12">
-  <link rel="stylesheet" href="assets/spotlight.css?v=684dd39a74">
-  <script defer src="assets/tour.js?v=8d77a11b7b"></script>
+  <link rel="stylesheet" href="assets/tour.css?v=6c598ebe13">
+  <link rel="stylesheet" href="assets/showtime-base.css?v=0e970a1295">
+  <script defer src="assets/tour.js?v=7f8e79973e"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
   <script defer src="assets/measurements.js?v=ead0878119"></script>
-  <script defer src="assets/explore.js?v=135e4bd8eb"></script>
-  <script defer src="assets/native-gallery.js?v=944a0676d4"></script>
+  <script defer src="assets/explore.js?v=ec8dbb6b72"></script>
+  <script defer src="assets/native-gallery.js?v=e5e08a6390"></script>
   <script defer src="assets/glass-controls.js?v=6786350d19"></script>
-  <script defer src="assets/spotlight.js?v=5cc5424ea3"></script>
+  <script defer src="assets/showtime.js?v=afe4ac6e29"></script>
+  <link rel="stylesheet" href="assets/showtime.css?v=9c8e087f63">
 </head>
 <body>
   <main>
@@ -139,90 +140,64 @@
       </button>
     </div>
 
-    <figure class="desktop-preview demo" aria-label="DREN desktop preview">
+    <figure class="desktop-preview demo" id="swarm" aria-label="Check a livestream announcement">
       <div class="media">
-        <video width="2064" height="1212" poster="assets/native/desktop.webp?v=2bfa5094b6" muted loop playsinline preload="metadata" aria-label="DREN desktop workspace">
-          <source src="assets/native/desktop.webm?v=2edbf0577c" type='video/webm; codecs="vp9"'>
-          <source src="assets/native/desktop.mp4?v=6516294753" type="video/mp4">
-        </video>
-        <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-      </div>
-    </figure>
-
-    <section id="swarm" aria-labelledby="swarm-title">
-      <h2 id="swarm-title">Agent Swarm</h2>
-      <p class="swarm-lead">Four agents check which captioning system to use for a livestream.</p>
-      <figure class="swarm-run">
-        <div class="run-tabs glass-rail" role="group" aria-label="Watch the film or inspect the recorded run" hidden></div>
-        <div class="run-screen">
-          <video class="run-film" muted loop playsinline preload="none" width="1600" height="984"
-               poster="assets/native/caption-review.webp" aria-label="Watch the captioning decision" aria-describedby="run-description">
-          <source media="(max-width: 899px)" src="assets/native/caption-review-mobile.webm" type='video/webm; codecs="vp9"'>
-          <source media="(max-width: 899px)" src="assets/native/caption-review-mobile.mp4" type="video/mp4">
-          <source src="assets/native/caption-review.webm" type='video/webm; codecs="vp9"'>
-          <source src="assets/native/caption-review.mp4" type="video/mp4">
+          <video width="1320" height="800" poster="assets/native/night-sky.webp?v=8bc48fc75b" data-recording="night-sky" muted loop playsinline preload="metadata" aria-label="Check a livestream announcement with Agent Swarm">
+            <source src="assets/native/night-sky.webm?v=e9e0c797a2" type='video/webm; codecs="vp9"'>
+            <source src="assets/native/night-sky.mp4?v=35d31359bd" type="video/mp4">
           </video>
           <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
         </div>
-        <span id="run-description" hidden>The synthetic report recommends B at 91% overall. A got 84%. A was five percentage points better in both rooms, but B got four times as many quiet studio lines. With the expected 20% studio and 80% noisy venue mix, A scores 84% and B scores 79%. The Lead chooses A and suggests a venue test.</span>
-        <div class="swarm-workspace" hidden>
-          <div class="trial-notes">
-            <img src="assets/native/review/swarm-notes.webp" width="1044" height="1972" loading="lazy" draggable="false"
-                 alt="Synthetic caption test. In the quiet studio A got 20 of 20 and B got 76 of 80. At the noisy venue A got 64 of 80 and B got 15 of 20. Tomorrow’s forecast is 20% studio and 80% venue.">
-            <div class="run-math">
-              <table>
-                <caption>Calculator results</caption>
-                <thead><tr><th scope="col">Studio / venue</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">50% / 50%</th><td data-result="agent2">90%</td><td data-result="agent3">85%</td></tr>
-                  <tr><th scope="row">20% / 80%</th><td data-result="agent4">84%</td><td data-result="agent5">79%</td></tr>
-                </tbody>
-              </table>
-              <p>B got four times as many quiet lines. With the same mix, A leads by five points.</p>
-            </div>
-          </div>
-          <div class="agent-pane" data-view="task">
-            <button class="pane-grip" hidden type="button" aria-label="Swap the swarm and notes" title="Drag or click to switch sides"></button>
-            <div class="run-shots">
-              <img data-shot="task" src="assets/native/review/swarm-task.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Which captioning system should we use for tomorrow’s livestream? The synthetic evaluation recommends B. Correctly transcribed caption lines out of lines tested: Quiet studio — A 20/20, B 76/80. Noisy venue — A 64/80, B 15/20. Tomorrow we expect 20% studio and 80% venue. Delegate four independent checks using the shared data: one per system for an illustrative 50% studio / 50% venue mix and one per system for tomorrow’s mix. Start each assignment with “Use Calculator” so DREN invokes the tool. Each worker should calculate a single weighted accuracy percentage with one expression and report that measurement. As lead, audit the recommendation using the measurements and both environments. Explain what matters, decide and propose the next test. Be concise. Four Calculator calls completed.">
-              <img data-shot="lead" src="assets/native/review/swarm-lead.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Lead — Based on the weighted accuracy percentages calculated by the workers: - System A with a 50% studio and 50% venue mix: 90% - System B with a 50% studio and 50% venue mix: 85% - System A with a 20% studio and 80% venue mix: 84% - System B with a 20% studio and 80% venue mix: 79% System A performs better in both environments. Therefore, we should use System A for tomorrow’s livestream. Next, we should test System A in a noisy venue to ensure it meets our requirements for tomorrow’s event.">
-              <img data-shot="leadassignment" src="assets/native/review/swarm-leadassignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Lead assignment — Which captioning system should we use for tomorrow’s livestream? The synthetic evaluation recommends B. Correctly transcribed caption lines out of lines tested: Quiet studio — A 20/20, B 76/80. Noisy venue — A 64/80, B 15/20. Tomorrow we expect 20% studio and 80% venue. Delegate four independent checks using the shared data: one per system for an illustrative 50% studio / 50% venue mix and one per system for tomorrow’s mix. Start each assignment with “Use Calculator” so DREN invokes the tool. Each worker should calculate a single weighted accuracy percentage with one expression and report that measurement. As lead, audit the recommendation using the measurements and both environments. Explain what matters, decide and propose the next test. Be concise.">
-              <img data-shot="agent2" src="assets/native/review/swarm-agent2.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 2 — The weighted accuracy percentage for System A with a 50% studio and 50% venue mix is 90%. The synthetic evaluation recommends System B. Let&#x27;s audit this recommendation using the measurements and both environments. For System A with a 20% studio and 80% venue mix, the expression is (0.2 * 20/20) + (0.8 * 64/80) = 0.88. For System B with a 50% studio and 50% venue mix, the expression is (0.5 * 76/80) + (0.5 * 15/20) = 0.535. For System B with a 20% studio and 80% venue mix, the expression is (0.2 * 76/80) + (0.8 * 15/20) = 0.37. System A performs better in both environments. Therefore, we should use System A for tomorrow’s livestream. Next, we should test System A in a noisy venue to ensure it meets our requirements for tomorrow’s event.">
-              <img data-shot="agent2assignment" src="assets/native/review/swarm-agent2assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 2 assignment — Use Calculator to determine the weighted accuracy percentage for System A with a 50% studio and 50% venue mix. Expression: (0.5 * 20/20) + (0.5 * 64/80)">
-              <img data-shot="agent3" src="assets/native/review/swarm-agent3.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 3 — The weighted accuracy percentage for System B with a 50% studio and 50% venue mix is 85%. Based on the measurements and both environments, System B appears to be the better choice for tomorrow’s livestream. It has a higher weighted accuracy percentage compared to System A in both the illustrative 50% studio / 50% venue mix and the expected 20% studio / 80% venue mix. Next, we should propose a test with System B in the actual expected environment to confirm its performance and make a final decision.">
-              <img data-shot="agent3assignment" src="assets/native/review/swarm-agent3assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 3 assignment — Use Calculator to determine the weighted accuracy percentage for System B with a 50% studio and 50% venue mix. Expression: (0.5 * 76/80) + (0.5 * 15/20)">
-              <img data-shot="agent4" src="assets/native/review/swarm-agent4.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 4 — The weighted accuracy percentage for System A with a 20% studio and 80% venue mix is 84%. The synthetic evaluation recommends System B. To audit this recommendation, we need the weighted accuracy percentage for System B with a 50% studio and 50% venue mix, as well as for tomorrow’s mix (20% studio and 80% venue). Next, we should request the weighted accuracy percentage for System A with the 50% studio / 50% venue mix and for System B with tomorrow’s mix.">
-              <img data-shot="agent4assignment" src="assets/native/review/swarm-agent4assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 4 assignment — Use Calculator to determine the weighted accuracy percentage for System A with a 20% studio and 80% venue mix. Expression: (0.2 * 20/20) + (0.8 * 64/80)">
-              <img data-shot="agent5" src="assets/native/review/swarm-agent5.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 5 — The weighted accuracy percentage for System B with a 20% studio and 80% venue mix is 79%. Based on the measurements and both environments, System B appears to be the better choice for tomorrow’s livestream. It has a higher weighted accuracy percentage in both the 50/50 mix and the expected 20/80 mix. The next test should focus on evaluating System B in a real-world scenario that closely mimics the expected conditions for tomorrow’s livestream. This will help ensure that the system performs as expected under actual use.">
-              <img data-shot="agent5assignment" src="assets/native/review/swarm-agent5assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 5 assignment — Use Calculator to determine the weighted accuracy percentage for System B with a 20% studio and 80% venue mix. Expression: (0.2 * 76/80) + (0.8 * 15/20)">
-            </div>
-            <div class="run-targets">
-              <button data-pick="task" aria-label="Show the task"></button>
-              <button data-pick="agents" aria-label="Show the last selected agent"></button>
-              <button data-pick="lead" aria-label="Lead"></button>
-              <button data-pick="agent2" aria-label="Agent 2"></button>
-              <button data-pick="agent3" aria-label="Agent 3"></button>
-              <button data-pick="agent4" aria-label="Agent 4"></button>
-              <button data-pick="agent5" aria-label="Agent 5"></button>
-              <button data-pick="assignment" aria-label="Show assignment" title="Show assignment"></button>
-            </div>
-          </div>
+      <figcaption class="hero-credit">
+        <span>Agent Swarm <time datetime="PT49S">0:49</time></span>
+        <button class="read-run" aria-haspopup="dialog">View replies <span aria-hidden="true">↗</span></button>
+      </figcaption>
+    </figure>
+    <dialog id="replay" aria-labelledby="recording-title">
+      <header><h2 id="recording-title">Night Sky Live</h2><button type="button" aria-label="Close the run" autofocus>×</button></header>
+      <p>These are the original replies from DREN 2.68.22 using Qwen2.5 Coder 14B. The event is fictional.</p>
+      <div class="glass-rail replay-tabs" role="group" aria-label="Recorded messages"></div>
+      <div class="recorded-copy" tabindex="0"><article><h3>Original request</h3><pre>Check this livestream announcement.
+Draft: &quot;Watch Night Sky Live on Friday at 6 PM on Channel 1.&quot;
+
+Official listing for viewers
+Night Sky Live | Friday | 7 PM | Channel 2
+
+Ask one worker to check the start time and a second worker to check the channel. Compare the draft against the official listing. Return the corrected announcement in one sentence using the listing exactly. Use only the information above. No questions or external actions.</pre></article><article hidden><h3>Assignment</h3><pre>Check the start time of the Night Sky Live event.</pre><h3>Reply</h3><pre>Watch Night Sky Live on Friday at 7 PM on Channel 2.</pre></article><article hidden><h3>Assignment</h3><pre>Check the channel number for the Night Sky Live event.</pre><h3>Reply</h3><pre>Watch Night Sky Live on Friday at 7 PM on Channel 2.</pre></article><article hidden><h3>Assignment</h3><pre>Check the start time of the Night Sky Live event.</pre><h3>Reply</h3><pre>Watch Night Sky Live on Friday at 7 PM on Channel 2.</pre></article><article hidden><h3>Final answer</h3><pre>Watch Night Sky Live on Friday at 7 PM on Channel 2.</pre></article></div>
+      <a href="captions.html">See the illustrated caption study <span aria-hidden="true">↗</span></a>
+    </dialog>
+    <section id="web" aria-labelledby="web-title">
+      <h2 id="web-title">Web browsing</h2>
+      <div class="web-pair">
+        <figure class="demo web-demo" id="chat-web" aria-label="Chat browser recording">
+          <div class="media">
+          <video width="1980" height="1200" poster="assets/native/chat-web.webp?v=99624a49ba" data-recording="chat-web" muted loop playsinline preload="none" aria-label="When does the show start?">
+            <source src="assets/native/chat-web.webm?v=427b8ef8fb" type='video/webm; codecs="vp9"'>
+            <source src="assets/native/chat-web.mp4?v=8ee8d45b8e" type="video/mp4">
+          </video>
+          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
         </div>
-        <figcaption>
-          <p>Recorded with Qwen2.5 Coder 14B on synthetic data. <a href="assets/documentation.html#caption-test">How the run worked</a></p>
-        </figcaption>
-      </figure>
+          <figcaption>
+            <h3>Chat</h3>
+            <p>Ask DREN to open the schedule. Share the page with Chat to find the start time.</p>
+            <div class="glass-rail web-steps" role="group" aria-label="Chat replay steps"></div>
+          </figcaption>
+        </figure>
+        <figure class="demo web-demo" id="swarm-web" aria-label="Agent Swarm browser recording">
+          <div class="media">
+          <video width="1980" height="1200" poster="assets/native/swarm-web.webp?v=ce82f675b9" data-recording="swarm-web" muted loop playsinline preload="none" aria-label="Where can I watch?">
+            <source src="assets/native/swarm-web.webm?v=d2a40e0a26" type='video/webm; codecs="vp9"'>
+            <source src="assets/native/swarm-web.mp4?v=03e356bd1a" type="video/mp4">
+          </video>
+          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+        </div>
+          <figcaption>
+            <h3>Agent Swarm</h3>
+            <p>The lead sends an agent to the site to follow the schedule link and find the channel.</p>
+            <div class="glass-rail web-steps" role="group" aria-label="Agent Swarm replay steps"></div>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="showcase" id="demos" aria-labelledby="try-title">
@@ -230,47 +205,47 @@
       <div class="gallery">
         <figure class="demo" id="inspect" data-film="inspect">
           <div class="media">
-            <video width="720" height="900" poster="assets/native/inspect-card.webp?v=4287b61e50" aria-labelledby="inspect-name" aria-description="Explore first-token probabilities and hidden states from three recorded Qwen3-4B responses." muted loop playsinline preload="none">
-              <source src="assets/native/inspect-card.webm?v=72128e6d4c" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/inspect-card.mp4?v=2e1cbe4839" type="video/mp4">
+            <video width="1440" height="900" poster="assets/native/inspect-card.webp?v=30b0eef454" aria-labelledby="inspect-name" aria-description="Inspect token probabilities and layers for a recorded Qwen3-4B response." muted loop playsinline preload="none">
+              <source src="assets/native/inspect-card.webm?v=4551cd9130" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/inspect-card.mp4?v=764b43f80d" type="video/mp4">
             </video>
             <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
           </div>
           <figcaption><h3 id="inspect-name">Model inspection</h3><p>Change one word and compare the model’s predictions.</p></figcaption>
-          <noscript><a href="assets/native/inspect-card.mp4?v=2e1cbe4839">Open the recording</a></noscript>
+          <noscript><a href="assets/native/inspect-card.mp4?v=764b43f80d">Open the recording</a></noscript>
         </figure>
         <figure class="demo" id="tensors" data-film="tensors">
           <div class="media">
-            <video width="720" height="900" poster="assets/native/tensors-card.webp?v=9f76a116ad" aria-labelledby="tensors-name" aria-description="Find tensors by name and inspect samples of decoded weights from the first layer." muted loop playsinline preload="none">
-              <source src="assets/native/tensors-card.webm?v=2f0828f929" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/tensors-card.mp4?v=44be1f32ef" type="video/mp4">
+            <video width="1440" height="900" poster="assets/native/tensors-card.webp?v=13dd6357be" aria-labelledby="tensors-name" aria-description="Find tensors by name and inspect samples of decoded weights from the first layer." muted loop playsinline preload="none">
+              <source src="assets/native/tensors-card.webm?v=fcf9f9d3fd" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/tensors-card.mp4?v=13f32a7f63" type="video/mp4">
             </video>
             <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
           </div>
           <figcaption><h3 id="tensors-name">Tensor explorer</h3><p>Read individual weights from an attention layer.</p></figcaption>
-          <noscript><a href="assets/native/tensors-card.mp4?v=44be1f32ef">Open the recording</a></noscript>
+          <noscript><a href="assets/native/tensors-card.mp4?v=13f32a7f63">Open the recording</a></noscript>
         </figure>
         <figure class="demo" id="dataset-doctor" data-film="doctor">
           <div class="media">
-            <video width="720" height="900" poster="assets/native/doctor-card.webp?v=590316f2e8" aria-labelledby="doctor-name" aria-description="Repair a malformed JSONL record and review a duplicate in a sample training dataset." muted loop playsinline preload="none">
-              <source src="assets/native/doctor-card.webm?v=c0142cbcfe" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/doctor-card.mp4?v=33a1bf9e59" type="video/mp4">
+            <video width="1440" height="900" poster="assets/native/doctor-card.webp?v=1b9bbdfca5" aria-labelledby="doctor-name" aria-description="Repair a malformed JSONL record and review a duplicate in a sample training dataset." muted loop playsinline preload="none">
+              <source src="assets/native/doctor-card.webm?v=badc92c1c3" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/doctor-card.mp4?v=91cc4c7d07" type="video/mp4">
             </video>
             <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
           </div>
           <figcaption><h3 id="doctor-name">Dataset Doctor</h3><p>Repair a broken entry and remove a duplicate.</p></figcaption>
-          <noscript><a href="assets/native/doctor-card.mp4?v=33a1bf9e59">Open the recording</a></noscript>
+          <noscript><a href="assets/native/doctor-card.mp4?v=91cc4c7d07">Open the recording</a></noscript>
         </figure>
         <figure class="demo" id="fine-tuning" data-film="tune">
           <div class="media">
-            <video width="720" height="900" poster="assets/native/tune-card.webp?v=8f082ac4e5" aria-labelledby="tune-name" aria-description="Estimate adapter size and try an exact answer check on an illustrative response pair." muted loop playsinline preload="none">
-              <source src="assets/native/tune-card.webm?v=4353dafe50" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/tune-card.mp4?v=7501d05558" type="video/mp4">
+            <video width="1440" height="900" poster="assets/native/tune-card.webp?v=de3928f0c5" aria-labelledby="tune-name" aria-description="Change the adapter rank and compare the trainable parameter counts." muted loop playsinline preload="none">
+              <source src="assets/native/tune-card.webm?v=fc2b6e8dd4" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/tune-card.mp4?v=79693a60f9" type="video/mp4">
             </video>
             <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
           </div>
           <figcaption><h3 id="tune-name">LoRA fine-tuning</h3><p>See how rank changes the number of trainable parameters.</p></figcaption>
-          <noscript><a href="assets/native/tune-card.mp4?v=7501d05558">Open the recording</a></noscript>
+          <noscript><a href="assets/native/tune-card.mp4?v=79693a60f9">Open the recording</a></noscript>
         </figure>
       </div>
     </section>
@@ -291,24 +266,17 @@
         <div class="tour-copy">
           <h2 id="tour-title">
             <svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="4"/><path d="m10 7 5 3-5 3Z"/></svg>
-            Inside DREN <span aria-label="67 second film">1:07</span>
+            Inside DREN <span></span>
           </h2>
           <h3></h3>
           <p></p>
         </div>
         <div class="tour-frame">
-          <div class="tour-plane" aria-hidden="true">
-            <div class="tour-screen"></div>
-            <svg class="tour-pointer" width="84" height="96" viewBox="0 0 28 32" fill="none">
-              <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" stroke="#130c20" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" fill="white" stroke="white" stroke-width=".75" stroke-linejoin="round"/>
-            </svg>
-          </div>
           <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
           <button class="tour-toggle" type="button" aria-label="Pause feature film"></button>
         </div>
       </div>
-      <nav class="tour-chapters" aria-label="Film chapters"></nav>
+      <nav class="tour-chapters" aria-label="Feature clips"></nav>
     </section>
 
     <section class="research" id="research" aria-labelledby="research-title">
@@ -331,9 +299,9 @@
         <figure class="lab-shot">
           <div class="demo">
             <div class="media">
-              <video width="1440" height="900" poster="assets/native/weight-edit.webp?v=2d9c6ad437" muted loop playsinline preload="none" aria-label="Run the built-in weight edit example">
-                <source src="assets/native/weight-edit.webm?v=5114e20279" type='video/webm; codecs="vp9"'>
-                <source src="assets/native/weight-edit.mp4?v=51ef9e5251" type="video/mp4">
+              <video width="1320" height="800" poster="assets/native/weight-edit.webp?v=62c0978063" muted loop playsinline preload="none" aria-label="Run the built-in weight edit example">
+                <source src="assets/native/weight-edit.webm?v=cc2161d266" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/weight-edit.mp4?v=76e0d62d8b" type="video/mp4">
               </video>
               <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
             </div>
@@ -349,9 +317,9 @@
         <figure class="lab-shot">
           <div class="demo">
             <div class="media">
-              <video width="1440" height="900" poster="assets/native/teaching.webp?v=2867da16a7" muted loop playsinline preload="none" aria-label="Set up a teaching experiment in DREN" aria-describedby="teaching-note">
-                <source src="assets/native/teaching.webm?v=13489045b8" type='video/webm; codecs="vp9"'>
-                <source src="assets/native/teaching.mp4?v=25e0456d82" type="video/mp4">
+              <video width="1320" height="800" poster="assets/native/teaching.webp?v=9346691bb6" muted loop playsinline preload="none" aria-label="Set up a teaching experiment in DREN" aria-describedby="teaching-note">
+                <source src="assets/native/teaching.webm?v=6d80910314" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/teaching.mp4?v=0d65a0ed37" type="video/mp4">
               </video>
               <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
             </div>
