@@ -26,7 +26,7 @@
   for (const card of cards.filter(c=>c.video.dataset.recording)) {
     const video=card.video;
     let step=0;
-    const stops=video.dataset.recording==='chat-web'?[0,4,7,18.25]:[0,4.15,11.1,17.4];
+    const stops=[0,4.15,11.1,17.4];
     const rail=card.shot.querySelector('.web-steps');
     if(!rail)continue;
     let resume=null;

@@ -54,7 +54,7 @@
     <section>
       <h2>Getting started</h2>
       <div>
-        <p>Watch the <a href="../#tour">feature clips</a> or <a href="../#demos">try the four demos</a> in your browser. Press and hold to magnify the opening film, web clips, any feature clip or either research video.</p>
+        <p>Watch the <a href="../#tour">feature clips</a> or <a href="../#demos">try the four demos</a> in your browser. Press and hold to magnify the opening film, web demo, any feature clip or either research video.</p>
         <p>The videos show the full DREN desktop window. Hover over a Try DREN recording to switch to a simplified, interactive web example. Choose <strong>Try it</strong> or <strong>Expand</strong> for a larger view.</p>
         <p>With a keyboard, press <kbd>Tab</kbd> to reach a demo and <kbd>Enter</kbd> to open it. Press <kbd>Escape</kbd> or choose <strong>Back to video</strong> to return to the recording.</p>
       </div>
@@ -69,8 +69,8 @@
     <section id="browsing">
       <h2><a href="../#web">Web browsing <span aria-hidden="true">↗</span></a></h2>
       <div>
-        <p>These separate recordings use a local demonstration site and Qwen2.5 Coder 14B. In Chat the user asked DREN to open the site and click Schedule, then shared the page with the model to find the start time. DREN handled the named link directly. Less specific requests did not reliably reach the schedule.</p>
-        <p>In Agent Swarm the Lead delegated the job. The worker opened the site, followed the link and read the schedule. The prompt requested a fresh read after the click. The first two attempts only read the home page. In the third, the worker clicked Schedule but didn’t read it again. The fourth attempt returned the right channel. We removed three waits from this recording. Chat plays in full.</p>
+        <p>Chat and Agent Swarm can open websites and follow links. The recording shows Agent Swarm using Qwen2.5 Coder 14B on a local demonstration site.</p>
+        <p>In Agent Swarm the Lead delegated the job. The worker opened the site, followed the link and read the schedule. The prompt requested a fresh read after the click. The first two attempts only read the home page. In the third, the worker clicked Schedule but didn’t read it again. The fourth attempt returned the right channel. We removed three waits from this recording.</p>
       </div>
     </section>
     <section id="caption-test">
@@ -87,6 +87,8 @@
       <h2><a href="../#tour">Inside DREN <span aria-hidden="true">↗</span></a></h2>
       <div>
         <p><strong>Harness Inspector</strong> compares two recorded local Qwen3 4B runs with the same prompt and seed. At a 512-token limit the model reached the cap with no visible answer. At a 3,072-token limit it finished after 2,636 generated tokens. Generated tokens can include internal reasoning.</p>
+        <p><strong>Floating Chat</strong> keeps your draft as you move the window. Drag the floating icon or the panel handle to either side of the screen for a half-width view or to the top for full view. The tinted area shows where it will land. Right-click the handle for window sizes and docking options.</p>
+        <p><strong>Agent Swarm</strong> shows the Goal loop settings for a local Qwen3 4B model. Swarm capacity estimates how many agents can run at once from the model and available memory. Watch the estimate change as the agent limit goes from four to five. The clip ends with a switch to the Concurrent workflow.</p>
         <p><strong>Model Controls</strong> shows an unsent draft. Answer detail sets the requested response length. Agent effort sets the scope of permitted research. The menu demonstration did not send a web request.</p>
         <p>We used automated mouse and keyboard input on an isolated desktop. The inspection views replay earlier measurements. DREN Live shows setup only. The research videos show the built-in example and protocol controls. They do not reproduce the reported studies.</p>
       </div>

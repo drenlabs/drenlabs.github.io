@@ -16,17 +16,28 @@
  text-align:center;font-size:clamp(39px,4.75vw,76px);font-weight:555;line-height:1.07;
  letter-spacing:-.06em;margin:0 auto clamp(28px,3.4vw,54px);
 }
-.web-pair {
- width:min(92%,1350px);margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:clamp(16px,2.2vw,38px);
+#web h2 {margin-bottom:14px}
+.web-intro {
+  margin:0 auto clamp(24px,3vw,40px);width:90%;text-align:center;text-wrap:balance;
+  font-size:clamp(17px,1.64vw,23px);letter-spacing:-.022em;line-height:1.34;color:#d8d2e0;
 }
-.web-demo {display:flex;flex-direction:column;--corner:clamp(20px,2.05vw,32px);--pad:clamp(5px,.58vw,9px);}
-.web-demo .media {aspect-ratio:8/5;flex:none}
-.web-demo figcaption {flex:1;display:flex;align-items:flex-start;flex-direction:column;gap:10px;padding:clamp(14px,3.7cqi,26px);}
-.web-demo h3 {margin:0;font-size:clamp(25px,5.35cqi,39px);font-weight:570;line-height:1;letter-spacing:-.052em;color:var(--ink)}
+.web-demo {
+  width:min(94%,1000px,max(740px,105svh));margin-inline:auto;
+  --corner:clamp(16px,2.1vw,28px);--pad:clamp(4px,.6vw,9px);
+}
+.web-demo figcaption {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:clamp(12px,2cqi,20px) clamp(12px,2.1cqi,21px) clamp(8px,1.35cqi,14px);
+}
 .web-demo figcaption p {
- font-size:clamp(16px,3.3cqi,21px);color:#d8d2e0;font-weight:430;
- line-height:1.33;letter-spacing:-.018em;max-width:44ch;margin:0 0 8px;text-wrap:pretty;
+  margin:0;line-height:1.24;color:var(--ink);font-size:clamp(17px,2.55cqi,24px);
+  letter-spacing:-.03em;font-weight:500;text-wrap:balance;
+}
+.web-demo .web-steps {width:48%;flex-shrink:0;margin-top:0}
+.web-demo .web-steps button {min-height:42px}
+@container (max-width:720px) {
+  .web-demo figcaption {flex-direction:column;gap:12px;text-align:center}
+  .web-demo .web-steps {width:100%;max-width:440px}
 }
 .web-steps, .replay-tabs {width:100%;font-size:clamp(14px,3.4cqi,17px);margin-top:auto; border-radius:34px}
 .web-steps button,.replay-tabs button {font:inherit;min-width:0;height:2.65em;padding:0;cursor:pointer;color:#f6efff;border-radius:34px}
@@ -34,9 +45,6 @@
 .web-steps button:focus-visible,.replay-tabs button:focus-visible {outline:2px solid #efa2f9;}
 .web-demo .glass-lens{width:min(70%,280px);height:min(44%,118px);}
 @media(max-width:740px){
- .web-pair{width:100%;padding:4px 5vw 32px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:5vw;gap:3vw;scrollbar-width:thin;scrollbar-color:#5e4c68 transparent;}
- .web-demo{flex:0 0 min(92%,400px)}
-
  #web{margin-bottom:42px}
 }
 @media(max-width:660px){
