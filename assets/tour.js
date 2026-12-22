@@ -12,11 +12,11 @@
   const clips = [
   {
     "title": "Floating Chat",
-    "text": "Open the floating chat and dock it beside the schedule.",
-    "duration": 11.333,
-    "mp4": "assets/native/floating-chat.mp4?v=b591381df2",
-    "webm": "assets/native/floating-chat.webm?v=404593b480",
-    "webp": "assets/native/floating-chat.webp?v=87d90f3ec9"
+    "text": "Drag the icon to either side for half the screen, or to the top for full view.",
+    "duration": 19.167,
+    "mp4": "assets/native/floating-chat.mp4?v=494190b580",
+    "webm": "assets/native/floating-chat.webm?v=c5a8556edc",
+    "webp": "assets/native/floating-chat.webp?v=25af29d74e"
   },
   {
     "title": "Harness Inspector",
@@ -44,11 +44,11 @@
   },
   {
     "title": "Agent Swarm",
-    "text": "Open a swarm and choose Concurrent so agents can work in parallel.",
-    "duration": 10.7,
-    "mp4": "assets/native/agent-swarm.mp4?v=eea0e99da7",
-    "webm": "assets/native/agent-swarm.webm?v=18e587eef1",
-    "webp": "assets/native/agent-swarm.webp?v=1c8076b683"
+    "text": "Choose a memory mode and set the agent limit to fit your hardware.",
+    "duration": 13.433,
+    "mp4": "assets/native/agent-swarm.mp4?v=0cc19979b8",
+    "webm": "assets/native/agent-swarm.webm?v=81ad268c40",
+    "webp": "assets/native/agent-swarm.webp?v=132b1bd686"
   },
   {
     "title": "Document Sources",
