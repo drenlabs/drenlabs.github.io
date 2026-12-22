@@ -244,7 +244,7 @@ const {createDrenDemo, glassSelector} = (() => {
     }
     prompts.onchange=render;
     const select=glassSelector(app.querySelector('.glass-rail'),['Tokens','Hidden states'],i=>{tab=i; render();});
-    onTakeover(app,1,t=>select(t>=7.8&&t<10?1:0));
+    onTakeover(app,1,t=>select(t>=4.68&&t<7.36?1:0));
   }
 
   function doctor(app){
@@ -363,8 +363,8 @@ const {createDrenDemo, glassSelector} = (() => {
       settings.hidden=i!==0; compare.hidden=i===0;
     });
     onTakeover(app,1,t=>{
-      rank.value=t>=2.54&&t<9.9?'32':'16';
-      estimate();select(t>=4.85&&t<9.85?1:0);
+      rank.value=t>=4.84&&t<8.84?'32':'16';
+      estimate();select(0);
     });
   }
 

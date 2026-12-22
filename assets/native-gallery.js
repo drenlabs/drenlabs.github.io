@@ -1,9 +1,9 @@
 const gallery = document.querySelector(".gallery");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-const cards = [...document.querySelectorAll(".gallery .demo[data-film], .lab-shot .demo, .desktop-preview")].map(element => ({
+const cards = [...document.querySelectorAll(".gallery .demo[data-film], .lab-shot .demo, .desktop-preview, .web-demo")].map(element => ({
   name: element.querySelector("h3")?.textContent ?? element.querySelector("video").getAttribute("aria-label"),
-  shot: element.closest(".lab-shot, .desktop-preview"),
+  shot: element.closest(".lab-shot, .desktop-preview, .web-demo"),
   container: element.querySelector(".media"),
   video: element.querySelector("video"),
   film: element.dataset.film,
@@ -41,7 +41,7 @@ function pauseCard(card) {
 
 function updateCard(card) {
   const visible = card.shot ? card.inView && !card.shot.inert : galleryVisible;
-  if (preview.open || !visible || !pageActive || document.hidden || card.failed || card.exploring || !wantsPlayback(card)) {
+  if (preview.open || document.getElementById("replay")?.open || !visible || !pageActive || document.hidden || card.failed || card.exploring || !wantsPlayback(card)) {
     pauseCard(card);
     return;
   }
@@ -64,6 +64,7 @@ function updateCards() {
 
 function toggleCard(card) {
   if (card.failed) return;
+  if (card.returnToFilm) { card.returnToFilm(); return; }
   if (!card.video.paused || card.pendingPlay) {
     card.preference = "pause";
   } else {
@@ -178,7 +179,7 @@ function installDemo(card) {
   let ignoreHover = false;
   let leaveTimer;
   function label() {
-    action.textContent = card.exploring ? 'Expand' : 'Try it';
+    action.textContent = card.exploring ? 'Expand demo' : 'Try it';
     action.setAttribute('aria-expanded', String(mode === 'expanded'));
     action.setAttribute('aria-label', action.textContent + ' — ' + name);
   }
@@ -287,7 +288,7 @@ document.addEventListener('pointerdown', e => {
 }, true);
 
 for (const card of cards) {
-  if (!card.shot?.matches(".desktop-preview")) attachFrameSurface(card);
+  if (!card.shot?.matches(".desktop-preview,.web-demo")) attachFrameSurface(card);
   card.video.tabIndex = 0;
   card.video.setAttribute("role", "button");
   card.video.removeAttribute("aria-labelledby");
