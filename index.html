@@ -95,14 +95,14 @@
   <link rel="stylesheet" href="assets/explore.css?v=71dc702f05">
   <link rel="stylesheet" href="assets/tour.css?v=6c598ebe13">
   <link rel="stylesheet" href="assets/showtime-base.css?v=0e970a1295">
-  <script defer src="assets/tour.js?v=7f8e79973e"></script>
+  <script defer src="assets/tour.js?v=cede4a3019"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
   <script defer src="assets/measurements.js?v=ead0878119"></script>
   <script defer src="assets/explore.js?v=ec8dbb6b72"></script>
   <script defer src="assets/native-gallery.js?v=e5e08a6390"></script>
   <script defer src="assets/glass-controls.js?v=6786350d19"></script>
-  <script defer src="assets/showtime.js?v=afe4ac6e29"></script>
-  <link rel="stylesheet" href="assets/showtime.css?v=9c8e087f63">
+  <script defer src="assets/showtime.js?v=0ab788cef9"></script>
+  <link rel="stylesheet" href="assets/showtime.css?v=d9e0ffe544">
 </head>
 <body>
   <main>
@@ -168,36 +168,20 @@ Ask one worker to check the start time and a second worker to check the channel.
     </dialog>
     <section id="web" aria-labelledby="web-title">
       <h2 id="web-title">Web browsing</h2>
-      <div class="web-pair">
-        <figure class="demo web-demo" id="chat-web" aria-label="Chat browser recording">
-          <div class="media">
-          <video width="1980" height="1200" poster="assets/native/chat-web.webp?v=99624a49ba" data-recording="chat-web" muted loop playsinline preload="none" aria-label="When does the show start?">
-            <source src="assets/native/chat-web.webm?v=427b8ef8fb" type='video/webm; codecs="vp9"'>
-            <source src="assets/native/chat-web.mp4?v=8ee8d45b8e" type="video/mp4">
-          </video>
-          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-        </div>
-          <figcaption>
-            <h3>Chat</h3>
-            <p>Ask DREN to open the schedule. Share the page with Chat to find the start time.</p>
-            <div class="glass-rail web-steps" role="group" aria-label="Chat replay steps"></div>
-          </figcaption>
-        </figure>
-        <figure class="demo web-demo" id="swarm-web" aria-label="Agent Swarm browser recording">
-          <div class="media">
-          <video width="1980" height="1200" poster="assets/native/swarm-web.webp?v=ce82f675b9" data-recording="swarm-web" muted loop playsinline preload="none" aria-label="Where can I watch?">
+      <p class="web-intro">Chat and Agent Swarm can both open websites and follow links.</p>
+      <figure class="demo web-demo" id="swarm-web" aria-label="Agent Swarm browser recording">
+        <div class="media">
+          <video width="1980" height="1200" poster="assets/native/swarm-web.webp?v=ce82f675b9" data-recording="swarm-web" muted loop playsinline preload="none" aria-label="An agent follows the schedule link to find the livestream channel">
             <source src="assets/native/swarm-web.webm?v=d2a40e0a26" type='video/webm; codecs="vp9"'>
             <source src="assets/native/swarm-web.mp4?v=03e356bd1a" type="video/mp4">
           </video>
           <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
         </div>
-          <figcaption>
-            <h3>Agent Swarm</h3>
-            <p>The lead sends an agent to the site to follow the schedule link and find the channel.</p>
-            <div class="glass-rail web-steps" role="group" aria-label="Agent Swarm replay steps"></div>
-          </figcaption>
-        </figure>
-      </div>
+        <figcaption>
+          <p>Where can I watch Night Sky Live?</p>
+          <div class="glass-rail web-steps" role="group" aria-label="Web browsing replay steps"></div>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="showcase" id="demos" aria-labelledby="try-title">
