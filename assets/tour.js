@@ -1,4 +1,4 @@
-// Native DREN 2.68.4 captures. Playback follows the selected chapter.
+// The original six captures and two DREN 2.68.21 recordings share one chapter rail.
 (() => {
   const root = document.querySelector('#tour');
   if (!root || !window.IntersectionObserver || !window.ResizeObserver) return;
@@ -118,6 +118,16 @@
   }
 
   const film = [
+    {
+      title: ['Harness', 'Inspector'], clip: 'harness', seconds: 13,
+      caption: 'Qwen3 4B hit its 512-token limit without showing an answer. Compare two runs of the same prompt.',
+      cue: 7.9, detail: 'With a 3,072-token limit, Qwen finished after 2,636 tokens and returned an answer.'
+    },
+    {
+      title: ['Model', 'Controls'], clip: 'model-menu', seconds: 9,
+      caption: 'Choose Concise for a shorter answer.',
+      cue: 4.5, detail: 'Raise Agent effort to allow more research while keeping the reply short.'
+    },
     {
       title: ['Agent', 'Harness'], seconds: 7.2, still: 7.14,
       caption: 'Give an agent read-only access to review a training file.',
@@ -300,7 +310,33 @@
   let frameWidth, aspect, current = 0, elapsed = 0, previous = 0, request = 0;
   let active = false, paused = false, ready = false, selection = 0, initialized = false;
 
+  // Posters are enough for reduced motion. Wait until a chapter is visible
+  // to fetch its video, and use its playback clock to time the second caption.
+  function clipFor(chapter) {
+    if (chapter.video) return chapter.video;
+    const video = document.createElement('video');
+    video.className = 'tour-clip';
+    video.muted = video.playsInline = video.defaultMuted = true;
+    video.preload = 'none';
+    video.setAttribute('aria-hidden','true');
+    video.poster = 'assets/native/' + chapter.clip + '.webp';
+    for (const [ext,type] of [['webm','video/webm; codecs="vp9"'],['mp4','video/mp4']]) {
+      const source = document.createElement('source');
+      source.src = 'assets/native/' + chapter.clip + '.' + ext;
+      source.type = type;
+      video.append(source);
+    }
+    video.hidden = true;
+    frame.insertBefore(video, toggle);
+    chapter.video = video;
+    return video;
+  }
+
   function load(chapter) {
+    if (chapter.clip) {
+      clipFor(chapter);
+      return Promise.resolve();
+    }
     return Promise.all(chapter.assets.split(' ').map(name => {
       const source = captures.get(name);
       if (!source.pending) {
@@ -329,11 +365,20 @@
                             {duration: 350, easing: 'ease-out'});
       }
     }
-    paint(chapter, time);
+    if (!chapter.clip) paint(chapter, time);
   }
   function tick(now) {
     request = 0;
-    if (previous) elapsed += Math.min(.25, (now - previous) / 1000);
+    const chapter = film[current];
+    const video = chapter.video;
+    if (video && !chapter.stillOnly) {
+      elapsed = video.ended ? chapter.seconds : video.currentTime;
+      // Avoid stalling the whole tour if a host cannot serve the clip.
+      if (video.readyState < 2 && now - chapter.startedAt > 6000) {
+        chapter.stillOnly = true;
+        video.pause();
+      }
+    } else if (previous) elapsed += Math.min(.25, (now - previous) / 1000);
     previous = now;
     if (elapsed >= film[current].seconds) {
       select(current + 1, true);
@@ -346,9 +391,17 @@
     cancelAnimationFrame(request);
     request = previous = 0;
     toggle.setAttribute('aria-label', paused ? 'Resume feature film' : 'Pause feature film');
-    if (active && !paused && ready && !motion.matches && !document.hidden) {
-      request = requestAnimationFrame(tick);
+    const chapter = film[current];
+    const running = active && !paused && ready && !motion.matches && !document.hidden;
+    if (chapter.video) {
+      if (running && !chapter.stillOnly) {
+        chapter.startedAt = performance.now();
+        chapter.video.play().catch(error => {
+          if (error.name !== 'AbortError') chapter.stillOnly = true;
+        });
+      } else chapter.video.pause();
     }
+    if (running) request = requestAnimationFrame(tick);
   }
   function measure() {
     frameWidth = frame.clientWidth;
@@ -357,6 +410,7 @@
   }
 
   async function select(index, advance = false) {
+    frame.dispatchEvent(new Event('chapterchange'));
     const id = ++selection;
     const next = (index + film.length) % film.length;
     const chapter = film[next];
@@ -371,7 +425,15 @@
     }
     if (selection !== id) return;
     film[current].button.removeAttribute('aria-current');
+    if (film[current].video) film[current].video.hidden = true;
     current = next;
+    plane.hidden = Boolean(chapter.clip);
+    frame.classList.toggle('has-clip', Boolean(chapter.clip));
+    if (chapter.video) {
+      chapter.stillOnly = false;
+      if (chapter.video.readyState) chapter.video.currentTime = 0;
+      chapter.video.hidden = false;
+    }
     screen.classList.toggle('is-live', chapter.title[1] === 'Live');
     chapter.button.setAttribute('aria-current', 'true');
     const word = document.createElement('span');
@@ -385,7 +447,7 @@
       title.animate([{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}],
                     {duration: 510, easing: 'cubic-bezier(.16,.84,.28,1)'});
       // Harness and Swarm are a single uninterrupted camera move.
-      if (!advance || next !== 1) {
+      if (!advance || chapter.title[1] !== 'Swarm') {
         frame.animate([{opacity: .15, transform: 'translateX(1.7%) scale(.99)'}, {opacity: 1, transform: 'none'}],
                       {duration: 400, easing: 'cubic-bezier(.19,.76,.36,1)'});
       }
@@ -395,7 +457,7 @@
   }
 
   film.forEach((chapter, i) => {
-    chapter.track = path(chapter.lens);
+    if (chapter.lens) chapter.track = path(chapter.lens);
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = chapter.title.join(' ');
@@ -419,6 +481,7 @@
     select(next);
   });
   let down = null, swiped = false;
+  frame.addEventListener('lenshold', () => { down = null; });
   frame.addEventListener('pointerdown', event => {
     if (!event.isPrimary) return;
     swiped = false;
@@ -439,6 +502,10 @@
     paused = !paused;
     sync();
   });
+  const duration = Math.round(film.reduce((total, chapter) => total + chapter.seconds, 0));
+  const clock = copy.querySelector('h2 span');
+  clock.textContent = Math.floor(duration / 60) + ':' + String(duration % 60).padStart(2,'0');
+  clock.setAttribute('aria-label', duration + ' second film');
   root.hidden = false;
   // An inbound chapter link can arrive before the browser positions the page.
   if (location.hash === '#tour') {
@@ -446,13 +513,17 @@
     select(0);
   }
   new ResizeObserver(measure).observe(frame);
-  new IntersectionObserver(([entry]) => {
+  new IntersectionObserver(entries => {
+    // Anchor jumps can queue both the pre-scroll and final state together.
+    const entry = entries.at(-1);
     if (entry.isIntersecting && !initialized) {
       initialized = true;
       select(0);
     }
   }, {rootMargin: '250px 0px'}).observe(root);
-  new IntersectionObserver(([entry]) => {
+  new IntersectionObserver(entries => {
+    // Anchor jumps can queue both the pre-scroll and final state together.
+    const entry = entries.at(-1);
     active = entry.isIntersecting && entry.intersectionRatio >= .36;
     sync();
   }, {threshold: [0, .36]}).observe(frame);

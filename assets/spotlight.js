@@ -1,5 +1,4 @@
-// Two intact panes from the same DREN 2.68.19 run. Docking changes their
-// positions only. Replies are recorded, including the original draft's mistake.
+// One recorded Goal loop. The alternate views use DREN 2.68.21's native panels.
 (() => {
   const section = document.getElementById('swarm');
   if (!section) return;
@@ -38,26 +37,77 @@
   const tabs = section.querySelector('.run-tabs');
   const mobileTabs = tabs.cloneNode(false);
   tabs.after(mobileTabs);
-  const labels = ['Task','Planner','Critic','Editor'];
-  let view = 'planner';
-  let role = view;
-  function show(name) {
-    view = name;
-    if (name !== 'task' && name !== 'notes') role = name;
-    work.toggleAttribute('data-notes', name === 'notes');
-    panel.dataset.view = name;
-    shots.forEach(img => {
-      if (img.dataset.shot === name) img.removeAttribute('aria-hidden');
-      else img.setAttribute('aria-hidden','true');
-    });
+  const media = section.querySelector('.run-film');
+  const hint = panel.querySelector('[data-pick=assignment]');
+  const wide = ['Watch','Task','Agent 2','Agent 3','Agent 4','Agent 5','Lead'];
+  const small = ['Watch','Notes','Task','Agents','Lead'];
+  const keys = labels => labels.map(x => x.toLowerCase().replace(' ', ''));
+  const wideKeys = keys(wide), compactKeys = keys(small);
+  let view = 'watch', agent = 'agent3', role = agent;
+  let inView = false, playing = null;
+  const setPoster = () => {
+    media.poster = 'assets/native/caption-review' + (compact.matches ? '-mobile' : '') + '.webp';
+  };
+  function syncFilm() {
+    const run = inView && !document.hidden && view === 'watch' && (playing ?? !reduce.matches);
+    if (run) media.play().catch(() => {}); else media.pause();
   }
-  const useWide = glassSelector(tabs, labels, i => show(labels[i].toLowerCase()), 1);
-  const names = ['Notes', ...labels];
-  const useSmall = glassSelector(mobileTabs, names, i => show(names[i].toLowerCase()), 2);
+  function toggleFilm() {
+    playing = media.paused;
+    syncFilm();
+  }
+  function playbackState() {
+    media.setAttribute('aria-pressed', String(!media.paused));
+  }
+  media.tabIndex = 0;
+  media.setAttribute('role','button');
+  media.addEventListener('play',playbackState);
+  media.addEventListener('pause',playbackState);
+  media.addEventListener('click',toggleFilm);
+  media.addEventListener('keydown', e => {
+    if (!['Enter',' '].includes(e.key)) return;
+    e.preventDefault();
+    toggleFilm();
+  });
+  media.addEventListener('error', () => {
+    if (view === 'watch') choose('task');
+  });
+  setPoster();
+  playbackState();
+  new IntersectionObserver(entries => {
+    // Anchor jumps can queue both the pre-scroll and final state together.
+    const entry = entries.at(-1);
+    inView = entry.isIntersecting && entry.intersectionRatio >= .05;
+    syncFilm();
+  }, {threshold: 0.05}).observe(media);
+  reduce.addEventListener('change', () => { playing = null; syncFilm(); });
+  document.addEventListener('visibilitychange',syncFilm);
+
+  function show(name, assignment = false) {
+    view = name === 'agents' ? agent : name;
+    if (view.startsWith('agent')) agent = view;
+    if (view === 'lead' || view.startsWith('agent')) role = view;
+    work.hidden = view === 'watch';
+    media.hidden = !work.hidden;
+    work.toggleAttribute('data-notes', view === 'notes');
+    panel.dataset.view = view;
+    const capture = view + (assignment ? 'assignment' : '');
+    shots.forEach(img => { img.hidden = img.dataset.shot !== capture; });
+    const label = assignment ? 'Show reply' : 'Show assignment';
+    hint.setAttribute('aria-label', label);
+    hint.setAttribute('aria-pressed',String(assignment));
+    hint.title = label;
+    for (const cell of work.querySelectorAll('[data-result]')) {
+      cell.classList.toggle('measured',cell.dataset.result === view);
+    }
+    syncFilm();
+  }
+  const useWide = glassSelector(tabs, wide, i => show(wideKeys[i]));
+  const useSmall = glassSelector(mobileTabs, small, i => show(compactKeys[i]));
   function choose(name) {
-    const i = names.findIndex(n => n.toLowerCase() === name);
-    if (compact.matches) useSmall(i);
-    else useWide(i > 0 ? i - 1 : 1);
+    if (name.startsWith('agent')) agent = name;
+    if (compact.matches) useSmall(compactKeys.indexOf(name.startsWith('agent') ? 'agents' : name));
+    else useWide(wideKeys.indexOf(name));
   }
   function layout() {
     tabs.hidden = compact.matches;
@@ -68,7 +118,14 @@
   layout();
   panel.addEventListener('click', e => {
     const name = e.target.dataset.pick;
-    if (name) choose(name === 'agents' ? role : name);
+    if (name === 'assignment') show(role, hint.getAttribute('aria-pressed') !== 'true');
+    else if (name) choose(name === 'agents' ? role : name);
+  });
+  section.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !grab && view !== 'watch') {
+      choose('watch');
+      media.focus({preventScroll:true});
+    }
   });
 
   let grab = null;
@@ -118,67 +175,17 @@
     } else if (e.key === 'Escape') release(false);
   });
 
-  // Demonstrate the native side swap once, then leave the selected reply alone.
-  const pointer = document.querySelector('.tour-pointer').cloneNode(true);
-  pointer.setAttribute('class','swarm-pointer');
-  pointer.setAttribute('aria-hidden','true');
-  pointer.removeAttribute('height');
-  pointer.removeAttribute('width');
-  let started = false;
-  let stopped = false;
-  let sequence;
-  function stop() {
-    if (stopped) return;
-    stopped = true;
-    clearTimeout(sequence);
-    pointer.remove();
-    panel.classList.remove('lift');
-    observer.disconnect();
-  }
-  function cue(delay, fn) {
-    sequence = setTimeout(() => { if (!stopped) fn(); },delay);
-  }
-  function guide() {
-    if (reduce.matches || stopped || document.hidden) return;
-    if (!compact.matches) {
-      work.append(pointer);
-      pointer.animate([
-        {left:'61%',top:'38%',opacity:0,offset:0},
-        {left:'75.7%',top:'3.3%',opacity:1,offset:.23,easing:'ease-in-out'},
-        {left:'75.7%',top:'3.3%',opacity:1,offset:.32,easing:'cubic-bezier(.18,.84,.17,1)'},
-        {left:'27.15%',top:'3.3%',opacity:1,offset:.62},
-        {left:'27.15%',top:'3.3%',opacity:1,offset:.7,easing:'ease-in-out'},
-        {left:'12%',top:'34%',opacity:1,offset:.96},
-        {left:'12%',top:'34%',opacity:0}
-      ], {duration:2550,fill:'forwards'});
+  compact.addEventListener('change', () => {
+    release(false);
+    const at = media.currentTime;
+    setPoster();
+    if (media.currentSrc) {
+      media.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(at) && at > 0) media.currentTime = at;
+        syncFilm();
+      },{once: true});
+      media.load();
     }
-    cue(575, () => {
-      if (!compact.matches) panel.classList.add('lift');
-      cue(240, () => {
-        if (!compact.matches) work.setAttribute('data-left','');
-        cue(770, () => {
-          panel.classList.remove('lift');
-          cue(875, () => {
-            choose('critic');
-            cue(2900, () => { choose('editor'); stop(); });
-          });
-        });
-      });
-    });
-  }
-  const observer = new IntersectionObserver(([entry]) => {
-    if (started) {
-      if (!entry.isIntersecting) stop();
-    } else if (entry.intersectionRatio >= .58 && !document.hidden) {
-      started = true;
-      Promise.all([...work.querySelectorAll('img')].map(img => img.decode())).then(() => {
-        if (!stopped) cue(1800, guide);
-      },stop);
-    }
-  },{threshold:[0,.58]});
-  if (!reduce.matches) observer.observe(work);
-  for (const type of ['pointerdown','focusin','keydown']) section.addEventListener(type, stop, {once:true,capture:true});
-  compact.addEventListener('change', () => {stop(); release(false); layout();});
-  reduce.addEventListener('change',stop);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && started) stop(); });
+    layout();
+  });
 })();

@@ -93,15 +93,15 @@
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
   <link rel="stylesheet" href="assets/native-gallery.css?v=3d5fbe7242">
   <link rel="stylesheet" href="assets/explore.css?v=71dc702f05">
-  <link rel="stylesheet" href="assets/tour.css?v=7297e12bf4">
-  <link rel="stylesheet" href="assets/spotlight.css?v=704bc891af">
-  <script defer src="assets/tour.js?v=eb80a1d9df"></script>
+  <link rel="stylesheet" href="assets/tour.css?v=53886bbc12">
+  <link rel="stylesheet" href="assets/spotlight.css?v=796833e91a">
+  <script defer src="assets/tour.js?v=8d77a11b7b"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
   <script defer src="assets/measurements.js?v=ead0878119"></script>
   <script defer src="assets/explore.js?v=135e4bd8eb"></script>
   <script defer src="assets/native-gallery.js?v=944a0676d4"></script>
-  <script defer src="assets/glass-controls.js?v=c2359fab1b"></script>
-  <script defer src="assets/spotlight.js?v=b3c17faba4"></script>
+  <script defer src="assets/glass-controls.js?v=6786350d19"></script>
+  <script defer src="assets/spotlight.js?v=87ea35bc2b"></script>
 </head>
 <body>
   <main>
@@ -160,30 +160,76 @@
 
     <section id="swarm" aria-labelledby="swarm-title">
       <h2 id="swarm-title">Agent Swarm</h2>
-      <p class="swarm-lead">Follow a research claim from the planner’s draft through the critic’s review to the editor’s final answer.</p>
-      <figure class="swarm-run" aria-label="Recorded DREN session with Qwen2.5 Coder 14B">
-        <div class="swarm-workspace">
+      <p class="swarm-lead">Four agents check which captioning system to use for a livestream.</p>
+      <figure class="swarm-run">
+        <div class="run-tabs glass-rail" role="group" aria-label="Watch the film or inspect the recorded run" hidden></div>
+        <div class="run-screen">
+          <video class="run-film" muted loop playsinline preload="none" width="1600" height="984"
+               poster="assets/native/caption-review.webp" aria-label="Watch the captioning decision" aria-describedby="run-description">
+          <source media="(max-width: 899px)" src="assets/native/caption-review-mobile.webm" type='video/webm; codecs="vp9"'>
+          <source media="(max-width: 899px)" src="assets/native/caption-review-mobile.mp4" type="video/mp4">
+          <source src="assets/native/caption-review.webm" type='video/webm; codecs="vp9"'>
+          <source src="assets/native/caption-review.mp4" type="video/mp4">
+          </video>
+          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+        </div>
+        <span id="run-description" hidden>The synthetic report recommends B at 91% overall. A got 84%. A was five percentage points better in both rooms, but B got four times as many quiet studio lines. With the expected 20% studio and 80% noisy venue mix, A scores 84% and B scores 79%. The Lead chooses A and suggests a venue test.</span>
+        <div class="swarm-workspace" hidden>
           <div class="trial-notes">
-            <img src="assets/swarm-notes.webp?v=3107fb4f86" width="1044" height="1340" fetchpriority="low" draggable="false"
-              alt="Draft claim, “A new teacher usually helped.” Replacing the teacher after round four helped in 13 of 32 small-model trials and 4 of 8 larger-model trials.">
+            <img src="assets/native/review/swarm-notes.webp" width="1044" height="1972" loading="lazy" draggable="false"
+                 alt="Synthetic caption test. In the quiet studio A got 20 of 20 and B got 76 of 80. At the noisy venue A got 64 of 80 and B got 15 of 20. Tomorrow’s forecast is 20% studio and 80% venue.">
+            <div class="run-math">
+              <table>
+                <caption>Calculator results</caption>
+                <thead><tr><th scope="col">Studio / venue</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">50% / 50%</th><td data-result="agent2">90%</td><td data-result="agent3">85%</td></tr>
+                  <tr><th scope="row">20% / 80%</th><td data-result="agent4">84%</td><td data-result="agent5">79%</td></tr>
+                </tbody>
+              </table>
+              <p>B got four times as many quiet lines. With the same mix, A leads by five points.</p>
+            </div>
           </div>
-          <div class="agent-pane" data-view="planner">
+          <div class="agent-pane" data-view="task">
             <button class="pane-grip" hidden type="button" aria-label="Swap the swarm and notes" title="Drag or click to switch sides"></button>
             <div class="run-shots">
-              <img data-shot="task" src="assets/swarm-task.webp?v=8a817652cf" width="1132" height="1340" loading="lazy" draggable="false" alt="Revise this research claim: “A new teacher usually helped.” It helped in 13 of 32 small-model trials and 4 of 8 larger-model trials. Keep both counts. Remove unsupported conclusions. Respond in one short sentence, without percentages. A new teacher helped in 13 of 32 small-model trials and 4 of 8 larger-model trials." aria-hidden="true">
-              <img data-shot="planner" src="assets/swarm-planner.webp?v=4924a11960" width="1132" height="1340" loading="lazy" draggable="false" alt="A new teacher usually helped, as evidenced by 13 of 32 small-model trials and 4 of 8 larger-model trials.">
-              <img data-shot="critic" src="assets/swarm-critic.webp?v=71b7a2536c" width="1132" height="1340" loading="lazy" draggable="false" alt="A new teacher helped in 13 of 32 small-model trials and 4 of 8 larger-model trials." aria-hidden="true">
-              <img data-shot="editor" src="assets/swarm-editor.webp?v=f428979feb" width="1132" height="1340" loading="lazy" draggable="false" alt="A new teacher helped in 13 of 32 small-model trials and 4 of 8 larger-model trials." aria-hidden="true">
+              <img data-shot="task" src="assets/native/review/swarm-task.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Which captioning system should we use for tomorrow’s livestream? The synthetic evaluation recommends B. Correctly transcribed caption lines out of lines tested: Quiet studio — A 20/20, B 76/80. Noisy venue — A 64/80, B 15/20. Tomorrow we expect 20% studio and 80% venue. Delegate four independent checks using the shared data: one per system for an illustrative 50% studio / 50% venue mix and one per system for tomorrow’s mix. Start each assignment with “Use Calculator” so DREN invokes the tool. Each worker should calculate a single weighted accuracy percentage with one expression and report that measurement. As lead, audit the recommendation using the measurements and both environments. Explain what matters, decide and propose the next test. Be concise. Four Calculator calls completed.">
+              <img data-shot="lead" src="assets/native/review/swarm-lead.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Lead — Based on the weighted accuracy percentages calculated by the workers: - System A with a 50% studio and 50% venue mix: 90% - System B with a 50% studio and 50% venue mix: 85% - System A with a 20% studio and 80% venue mix: 84% - System B with a 20% studio and 80% venue mix: 79% System A performs better in both environments. Therefore, we should use System A for tomorrow’s livestream. Next, we should test System A in a noisy venue to ensure it meets our requirements for tomorrow’s event.">
+              <img data-shot="leadassignment" src="assets/native/review/swarm-leadassignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Lead assignment — Which captioning system should we use for tomorrow’s livestream? The synthetic evaluation recommends B. Correctly transcribed caption lines out of lines tested: Quiet studio — A 20/20, B 76/80. Noisy venue — A 64/80, B 15/20. Tomorrow we expect 20% studio and 80% venue. Delegate four independent checks using the shared data: one per system for an illustrative 50% studio / 50% venue mix and one per system for tomorrow’s mix. Start each assignment with “Use Calculator” so DREN invokes the tool. Each worker should calculate a single weighted accuracy percentage with one expression and report that measurement. As lead, audit the recommendation using the measurements and both environments. Explain what matters, decide and propose the next test. Be concise.">
+              <img data-shot="agent2" src="assets/native/review/swarm-agent2.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Agent 2 — The weighted accuracy percentage for System A with a 50% studio and 50% venue mix is 90%. The synthetic evaluation recommends System B. Let&#x27;s audit this recommendation using the measurements and both environments. For System A with a 20% studio and 80% venue mix, the expression is (0.2 * 20/20) + (0.8 * 64/80) = 0.88. For System B with a 50% studio and 50% venue mix, the expression is (0.5 * 76/80) + (0.5 * 15/20) = 0.535. For System B with a 20% studio and 80% venue mix, the expression is (0.2 * 76/80) + (0.8 * 15/20) = 0.37. System A performs better in both environments. Therefore, we should use System A for tomorrow’s livestream. Next, we should test System A in a noisy venue to ensure it meets our requirements for tomorrow’s event.">
+              <img data-shot="agent2assignment" src="assets/native/review/swarm-agent2assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Agent 2 assignment — Use Calculator to determine the weighted accuracy percentage for System A with a 50% studio and 50% venue mix. Expression: (0.5 * 20/20) + (0.5 * 64/80)">
+              <img data-shot="agent3" src="assets/native/review/swarm-agent3.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Agent 3 — The weighted accuracy percentage for System B with a 50% studio and 50% venue mix is 85%. Based on the measurements and both environments, System B appears to be the better choice for tomorrow’s livestream. It has a higher weighted accuracy percentage compared to System A in both the illustrative 50% studio / 50% venue mix and the expected 20% studio / 80% venue mix. Next, we should propose a test with System B in the actual expected environment to confirm its performance and make a final decision.">
+              <img data-shot="agent3assignment" src="assets/native/review/swarm-agent3assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Agent 3 assignment — Use Calculator to determine the weighted accuracy percentage for System B with a 50% studio and 50% venue mix. Expression: (0.5 * 76/80) + (0.5 * 15/20)">
+              <img data-shot="agent4" src="assets/native/review/swarm-agent4.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Agent 4 — The weighted accuracy percentage for System A with a 20% studio and 80% venue mix is 84%. The synthetic evaluation recommends System B. To audit this recommendation, we need the weighted accuracy percentage for System B with a 50% studio and 50% venue mix, as well as for tomorrow’s mix (20% studio and 80% venue). Next, we should request the weighted accuracy percentage for System A with the 50% studio / 50% venue mix and for System B with tomorrow’s mix.">
+              <img data-shot="agent4assignment" src="assets/native/review/swarm-agent4assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Agent 4 assignment — Use Calculator to determine the weighted accuracy percentage for System A with a 20% studio and 80% venue mix. Expression: (0.2 * 20/20) + (0.8 * 64/80)">
+              <img data-shot="agent5" src="assets/native/review/swarm-agent5.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Agent 5 — The weighted accuracy percentage for System B with a 20% studio and 80% venue mix is 79%. Based on the measurements and both environments, System B appears to be the better choice for tomorrow’s livestream. It has a higher weighted accuracy percentage in both the 50/50 mix and the expected 20/80 mix. The next test should focus on evaluating System B in a real-world scenario that closely mimics the expected conditions for tomorrow’s livestream. This will help ensure that the system performs as expected under actual use.">
+              <img data-shot="agent5assignment" src="assets/native/review/swarm-agent5assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
+                   alt="Agent 5 assignment — Use Calculator to determine the weighted accuracy percentage for System B with a 20% studio and 80% venue mix. Expression: (0.2 * 76/80) + (0.8 * 15/20)">
             </div>
-            <div class="run-targets" aria-hidden="true">
-              <span data-pick="task"></span><span data-pick="agents"></span>
-              <span data-pick="planner"></span><span data-pick="critic"></span><span data-pick="editor"></span>
+            <div class="run-targets">
+              <button data-pick="task" aria-label="Show the task"></button>
+              <button data-pick="agents" aria-label="Show the last selected agent"></button>
+              <button data-pick="lead" aria-label="Lead"></button>
+              <button data-pick="agent2" aria-label="Agent 2"></button>
+              <button data-pick="agent3" aria-label="Agent 3"></button>
+              <button data-pick="agent4" aria-label="Agent 4"></button>
+              <button data-pick="agent5" aria-label="Agent 5"></button>
+              <button data-pick="assignment" aria-label="Show assignment" title="Show assignment"></button>
             </div>
           </div>
         </div>
         <figcaption>
-          <div class="run-tabs glass-rail" role="group" aria-label="View recorded replies"></div>
-          <p>Recorded with Qwen2.5 Coder 14B.<span> Drag the top handle to move the swarm.</span></p>
+          <p>Recorded with Qwen2.5 Coder 14B on synthetic data. <a href="assets/documentation.html#caption-test">How the run worked</a></p>
         </figcaption>
       </figure>
     </section>
@@ -254,7 +300,7 @@
         <div class="tour-copy">
           <h2 id="tour-title">
             <svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="4"/><path d="m10 7 5 3-5 3Z"/></svg>
-            Inside DREN <span aria-label="45 second film">0:45</span>
+            Inside DREN <span aria-label="67 second film">1:07</span>
           </h2>
           <h3></h3>
           <p></p>
@@ -267,6 +313,7 @@
               <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" fill="white" stroke="white" stroke-width=".75" stroke-linejoin="round"/>
             </svg>
           </div>
+          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
           <button class="tour-toggle" type="button" aria-label="Pause feature film"></button>
         </div>
       </div>

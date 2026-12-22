@@ -69,7 +69,7 @@
 /* Each pane is an unwarped 2x capture from the same desktop session. */
 #swarm {
   margin:clamp(56px,6vw,99px) auto clamp(84px,9vw,144px);
-  width:min(1210px,92%);
+  width:min(1100px,92%,max(847px,106svh));
   text-align:center;
 }
 #swarm h2 {
@@ -79,8 +79,8 @@
   font-weight:555;
 }
 .swarm-lead {
-  margin:14px auto clamp(24px,2.65vw,42px);
-  max-width:52ch;
+  margin:10px auto clamp(19px,1.6vw,26px);
+  max-width:65ch;
   font-size:clamp(17px,1.56vw,22px);
   color:var(--muted);
   text-wrap:balance;
@@ -105,7 +105,7 @@
 .swarm-workspace {
   --side: 0;
   position:relative;
-  aspect-ratio:1100 / 456;
+  aspect-ratio:1100 / 808;
   container-type:inline-size;
   user-select:none;
   -webkit-user-select:none;
@@ -144,10 +144,9 @@
   width:100%;
   position:absolute;
   inset:0 auto auto 0;
-  aspect-ratio:566/670;
+  aspect-ratio:566/986;
 }
 .run-shots img {position:absolute;inset:0;opacity:1}
-.run-shots img[aria-hidden] {opacity:0}
 .pane-grip {
   z-index:3;
   display:block;
@@ -155,7 +154,7 @@
   top:0;
   left:32%;
   width:36%;
-  height:5%;
+  height:3.45%;
   padding:0;
   border:0;
   background:transparent;
@@ -182,18 +181,75 @@
   transform-origin: center;
 }
 .pane-grip:active {cursor:grabbing}
-.run-targets span {position:absolute;cursor:pointer;border-radius:6px}
-.run-targets span:hover {box-shadow:inset 0 0 0 1px #efcafe80; background:#efcafe12}
-[data-pick=task] {top:3.3%;left:10%;width:20.6%;height:6.4%}
-[data-pick=agents] {top:3.3%;left:30.6%;width:12%;height:6.4%}
-[data-pick=planner], [data-pick=critic], [data-pick=editor] {left:2.8%;width:94.4%;height:4.33%}
-[data-pick=planner] {top:16.57%}
-[data-pick=critic] {top:20.9%}
-[data-pick=editor] {top:25.23%}
-.agent-pane[data-view=task] .run-targets span:nth-child(n+3) {display:none}
+.run-screen {position:relative}
+.run-screen .glass-lens, .tour-frame .glass-lens {
+  width:min(74%,338px);
+  height:min(46%,135px);
+  box-shadow:0 0 0 1px #ffedff9e,0 12px 36px #02010699;
+}
+.run-film {
+  display:block;
+  touch-action:pan-y pinch-zoom;
+  -webkit-touch-callout:none;
+  width:100%;
+  aspect-ratio:1600/984;
+  height:auto;
+  border-radius:clamp(15px,2vw,30px);
+  box-shadow:0 0 0 1px #ead0ff42,0 20px 70px -44px #c95ff388;
+  object-fit:contain;
+  background:#09080d;
+  cursor:pointer;
+}
+.run-film:focus-visible {outline:2px solid #ffa6ed;outline-offset:3px}
+.swarm-run [hidden] {display:none!important}
+.run-targets button {
+  position:absolute;
+  display:block;
+  border:0;
+  border-radius:6px;
+  padding:0;
+  background:transparent;
+  cursor:pointer;
+}
+.run-targets button:hover {box-shadow:inset 0 0 0 1px #efcafe80; background:#efcafe12}
+.run-targets button:focus-visible {outline:2px solid #ffa5ec;outline-offset:-2px}
+[data-pick=task] {top:2.1%;left:10%;width:20.14%;height:4.56%}
+[data-pick=agents] {top:2.1%;left:30.21%;width:12.72%;height:4.56%}
+.run-targets button:nth-child(n+3) {left:2.83%;width:94.34%;height:2.94%}
+[data-pick=lead] {top:11.36%}
+[data-pick=agent2] {top:14.30%}
+[data-pick=agent3] {top:17.24%}
+[data-pick=agent4] {top:20.18%}
+[data-pick=agent5] {top:23.12%}
+.run-targets button[data-pick=assignment] {top:26.87%;left:75.44%;width:21.73%;height:3.96%}
+[data-pick=assignment][aria-pressed=true] {
+  color:#f7eefa;
+  font:500 1.3cqi/1 system-ui,sans-serif;
+  background:#262231;
+  box-shadow:inset 0 0 0 1px #c7ade344;
+}
+[data-pick=assignment][aria-pressed=true]::before {content:"Reply"}
+.agent-pane[data-view=task] .run-targets button:nth-child(n+3) {display:none}
+.run-math {
+  position:absolute;
+  inset:auto 8.9% 4.4%;
+  color:#ebe6ef;
+  font:450 1.59cqi/1.4 system-ui,sans-serif;
+  text-align:left;
+  letter-spacing:-.012em;
+}
+.run-math table {width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.run-math caption {font-weight:600;color:#e6caf7;font-size:1.16em;text-align:left;margin-bottom:.32em}
+.run-math th,.run-math td {padding:.38em .25em;border-bottom:1px solid #ffffff21;font-weight:450}
+.run-math th:first-child {text-align:left;padding-left:0}
+.run-math td {width:22%}
+.run-math td.measured {background:#d77bff30;color:#ffd6f3;font-weight:650}
+.run-math p {margin:1em 0 0;color:#d9cfde;line-height:1.36}
+.swarm-run figcaption a {color:#efccff;text-decoration-color:#d988fa6e;text-underline-offset:.2em}
+.swarm-run figcaption a:hover {text-decoration-color:currentColor}
 .swarm-run figcaption {padding:clamp(16px,2vw,28px) 0 0}
 .swarm-run figcaption p {
-  margin:14px auto 0;
+  margin:0 auto;
   color:#bdb5c9;
   font-size:clamp(14px,1.18vw,17px);
   line-height:1.4;
@@ -201,8 +257,8 @@
 }
 .run-tabs {
   font-size:clamp(15px,1.24vw,18px);
-  width:min(100%, 27em);
-  margin:auto;
+  width:min(100%, 46em);
+  margin:0 auto clamp(16px,2vw,25px);
   border-radius:1.6em;
   padding:4px;
   gap:0;
@@ -219,24 +275,25 @@
 }
 .run-tabs[hidden], .pane-grip[hidden] { display:none; }
 .run-tabs button:focus-visible {outline-offset:0}
-.swarm-pointer {
-  position:absolute;left:0;top:0;width:2.6%;height:auto;z-index:4;
-  pointer-events:none;filter:drop-shadow(0 2px 3px #0009);
-}
 @media (prefers-reduced-motion:no-preference) {
   .agent-pane, .trial-notes {transition:transform .62s cubic-bezier(.18,.84,.17,1),scale .24s ease,box-shadow .32s}
   .agent-pane.held {transition:none}
-  .run-shots img {transition:opacity .18s}
+  .run-shots img:not([hidden]) {animation:enter-shot .18s ease-out}
+  @keyframes enter-shot {from {opacity:.75}}
 }
 @media (max-width:899px) {
   #swarm {width:min(94%,604px)}
-  .swarm-workspace {aspect-ratio:566/487}
+  .swarm-workspace {aspect-ratio:566/808}
   .trial-notes,.agent-pane {width:100%;transform:none;border-radius:4.2cqi}
-  .trial-notes,.pane-grip,.swarm-run figcaption p span,.swarm-pointer {display:none}
+  .trial-notes,.pane-grip,.swarm-run figcaption p span {display:none}
   .swarm-workspace[data-notes] .agent-pane {display:none}
   .swarm-workspace[data-notes] .trial-notes {display:block}
   .run-tabs {font-size:clamp(13px,3.53vw,16px)}
   .run-tabs button {height:42px;padding:0}
+  .run-film {aspect-ratio:800 / 956}
+  .run-math {font-size:3.33cqi}
+  .run-targets button[data-pick=assignment] {font-size:2.6cqi}
+  .swarm-workspace[data-notes] {aspect-ratio:522 / 808}
   .swarm-lead {margin-inline:8px}
 }
 .gallery .demo figcaption {

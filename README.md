@@ -6,7 +6,9 @@ Hover over a recording or tap **Try it** to explore its controls. Move away from
 
 Each demo runs in the browser using model metadata and sample data. Settings and edits stay on the page. Model inspection uses recorded Qwen3-4B outputs. The LoRA demo counts trainable parameters and shows an illustrative comparison. No training runs in the browser.
 
-The [six-chapter tour](https://drenlabs.github.io/#tour) shows the agent harness, Agent Swarm, documents, web access, floating chat and the experimental DREN Live interface.
+The [swarm replay](https://drenlabs.github.io/#swarm) lets visitors inspect one real DREN run using synthetic caption data. Choose a role and compare its recorded assignment and reply with the Calculator results.
+
+The [eight-chapter tour](https://drenlabs.github.io/#tour) shows Harness Inspector, Model Controls, the agent harness, Agent Swarm, documents, web access, floating chat and the experimental DREN Live interface.
 
 The page uses plain HTML, CSS and JavaScript. Open `index.html` in a browser to preview the site. The fonts, logo and [demo recordings](assets/native/) are bundled with the page.
 
