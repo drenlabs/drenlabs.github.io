@@ -79,16 +79,25 @@ html:has(#replay[open]){overflow:hidden;}
 #swarm.desktop-preview .media, .web-demo .media, .lab-shot .media, .gallery .media {
   border-radius:clamp(5px,1.45cqi,16px);
 }
+/* Leave only complete demos inside the viewport at every resting position. */
 .gallery {
-  grid-auto-columns:clamp(510px,41vw,745px);
-  gap:clamp(15px,1.65vw,32px);
-  overflow-x:auto;
-  scrollbar-width:thin;
-  padding-bottom:22px;
+  --gap: clamp(15px,1.65vw,32px);
+  grid-auto-columns: calc((100% - var(--gap)) / 2);
+  gap: var(--gap);
+  width: min(calc(100% - 2 * var(--gutter)), 1480px);
+  margin-inline: auto;
+  padding: 3px 0 22px;
+  scroll-padding-inline: 0;
+  overflow-x: auto;
+  overflow-anchor: none;
+  scrollbar-width: thin;
 }
-#demos .gallery .demo:has([data-interactive]) {margin:0;}
-@media(max-width:620px) {
-  .gallery{grid-auto-columns:96%;scrollbar-width:none}
+#demos .gallery .demo:has([data-interactive]) { margin: 0; }
+@media (max-width: 899px) {
+  .gallery { width: min(calc(100% - 2 * var(--gutter)), 655px); grid-auto-columns: 100%; }
+}
+@media (pointer:coarse) {
+  .gallery { scrollbar-width: none; }
 }
 .gallery .media .dren-app {
   --s:.48em;

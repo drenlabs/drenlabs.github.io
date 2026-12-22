@@ -197,6 +197,7 @@ function installDemo(card) {
     video.tabIndex = card.failed ? -1 : 0;
     label();
     if (focus && !card.failed) video.focus({preventScroll:true});
+    gallery.dispatchEvent(new Event('democlosed'));
     updateCard(card);
   }
   function open(reason) {
@@ -336,6 +337,73 @@ for (const card of cards) {
   syncCard(card);
 }
 
+// Move one complete demo at a time. Native snapping also handles swipes and
+// trackpads. At the end, recycle only a card already outside the viewport.
+function installDemoCarousel() {
+  let timer;
+  let visible = false;
+  let hovering = false;
+  let touching = false;
+  const dwell = 5500;
+  function ready() {
+    return visible && !reducedMotion.matches && !document.hidden && pageActive &&
+      !hovering && !touching && !activeDemo && !document.querySelector('dialog[open]') &&
+      !gallery.matches(':focus-within') && !gallery.querySelector(':target');
+  }
+  function schedule(delay = dwell) {
+    clearTimeout(timer);
+    if (ready()) timer = setTimeout(advance, delay);
+  }
+  function advance() {
+    if (!ready()) return;
+    const [first, second] = gallery.children;
+    const stride = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const max = gallery.scrollWidth - gallery.clientWidth;
+    if (max < stride - 1) return;
+    const end = gallery.scrollLeft >= max - 1;
+    if (end) {
+      // Preserve focus, demo edits and playheads. No duplicate controls or videos.
+      if (gallery.moveBefore) gallery.moveBefore(first, null);
+      else {
+        gallery.append(first);
+        updateCards();
+      }
+      gallery.scrollLeft = max - stride;
+    }
+    const next = end ? max : gallery.scrollLeft + stride;
+    requestAnimationFrame(() => {
+      if (ready()) gallery.scrollTo({left: next, behavior: 'smooth'});
+    });
+    schedule();
+  }
+  new IntersectionObserver(entries => {
+    visible = entries.at(-1).intersectionRatio >= .32;
+    schedule();
+  }, {threshold:[0, .32]}).observe(gallery);
+  gallery.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'touch' && !hovering) { hovering = true; schedule(); }
+  }, {passive:true});
+  gallery.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+  gallery.addEventListener('pointerdown', () => { touching = true; schedule(); }, {passive:true});
+  function release() {
+    if (!touching) return;
+    touching = false;
+    schedule();
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  gallery.addEventListener('scroll', () => schedule(), {passive:true});
+  gallery.addEventListener('focusin', () => schedule());
+  gallery.addEventListener('focusout', () => requestAnimationFrame(() => schedule()));
+  gallery.addEventListener('democlosed', () => schedule());
+  for (const modal of document.querySelectorAll('dialog')) modal.addEventListener('close', () => schedule());
+  document.addEventListener('visibilitychange', () => schedule());
+  reducedMotion.addEventListener('change', () => schedule());
+  window.addEventListener('pageshow', () => schedule());
+  window.addEventListener('hashchange', () => schedule());
+}
+installDemoCarousel();
+
 // A deep link or a fast scroll can deliver several visibility changes together.
 // This observer watches one element, so only its last entry is current.
 const view = new IntersectionObserver(entries => {
@@ -371,12 +439,12 @@ function installLabTour(tour) {
     const y = boundary.getBoundingClientRect().top / window.innerHeight;
     if (last === y) return;
     // A small dead zone keeps touchpad jitter from repeatedly switching films.
-    const teach = last === null ? y < .5 : y < (shots[0].shot.inert ? .54 : .46);
+    const showSecond = last === null ? y < .5 : y < (shots[0].shot.inert ? .54 : .46);
     last = y;
     const t = Math.max(0, 1 - Math.abs(.5 - y) / .32);
     tour.style.setProperty('--depth', t * t * (3 - 2 * t));
-    setHidden(shots[0], teach);
-    setHidden(shots[1], !teach);
+    setHidden(shots[0], showSecond);
+    setHidden(shots[1], !showSecond);
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(position);
