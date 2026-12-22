@@ -1,14 +1,21 @@
-# DREN 2.68.4 desktop recordings
+# DREN desktop recordings
 
-The 13.5-second desktop preview uses a DREN 2.68.4 workspace and a recorded Qwen3-4B exchange about optics. The session titles and pointer movements are staged.
+The 17 homepage clips show the full DREN 2.68.22 desktop window on a private Linux display. The app uses Obsidian with motion enabled. Scripted keyboard and mouse input drives the controls. Each silent recording retains the desktop layout, operating system pointer and native transitions. The MP4 and WebM versions have the same framing at 30 fps. WebP posters come from the recordings.
 
-The two 1440 × 900, 10-second research clips show a built-in linear weight-edit example and the teaching protocol settings. They illustrate the interface. The linked research materials document the experiments.
+## Livestream announcement
 
-Four 720 × 900 clips loop for 10.4 seconds. Native widgets are arranged for portrait capture. All use Obsidian, Immersive glass and motion. The pointer, cuts and camera moves are edited.
+The opening film shows an entire local Agent Swarm session using Qwen2.5 Coder 14B. The fourth prompt provided the draft and a single official listing for a fictional show. See **View replies** for the agent assignments and original replies. Nothing was posted.
 
-- Model inspection replays a local Qwen3-4B-Instruct-2507 NF4 response. The interactive view contains three recorded prompts, raw first-token probabilities before sampling and hidden-state statistics at the final input token.
-- Tensor explorer uses the checkpoint inventory and 256 decoded values at offset zero for each of seven first-layer projections.
-- Dataset Doctor reviews a trailing comma and duplicate entry in a four-record JSONL example.
-- LoRA fine-tuning calculates parameters from the selected rank, target modules and block range. The paired replies are an illustrative example. Changing settings does not train a model or regenerate replies.
+The Chat recording follows a user-specified link, then the user shares the schedule with the model. In the Agent Swarm browser recording the prompt asks an agent to click Schedule and read the new page. Three waits are omitted from the latter recording. Both examples use a local demonstration site.
 
-Both video formats are silent. WebP posters support reduced motion.
+## Try DREN and Inside DREN
+
+Model inspection and Harness Inspector display previously recorded measurements. Tensor explorer reads the local checkpoint. Dataset Doctor uses an example file. LoRA shows configuration and parameter counts without training. The interactive exercises on the website use separate browser controls. DREN Live shows the setup screen only.
+
+## Research
+
+The two videos show a built-in weight edit example and the teaching protocol editor. The research evidence and evaluation methods are linked separately.
+
+## Archive
+
+The captioning case study is an illustrated edit of an earlier DREN run. Its diagrams and staged desktop explain the comparison. The earlier desktop introduction is retained for older links.
