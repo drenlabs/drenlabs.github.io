@@ -13,8 +13,8 @@
   <meta property="og:title" content="DREN Labs">
   <meta property="og:description" content="DREN Labs studies how language models learn. With DREN, you can inspect model weights, fine-tune with LoRA and run teams of AI agents on your desktop.">
   <meta property="og:url" content="https://drenlabs.github.io/">
-  <meta property="og:image" content="https://drenlabs.github.io/assets/native/weight-edit.webp">
-  <meta property="og:image:alt" content="DREN weight edit example">
+  <meta property="og:image" content="https://drenlabs.github.io/assets/native/desktop.webp">
+  <meta property="og:image:alt" content="DREN desktop with chat and model inspection">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -94,16 +94,18 @@
   <link rel="stylesheet" href="assets/native-gallery.css?v=3d5fbe7242">
   <link rel="stylesheet" href="assets/explore.css?v=71dc702f05">
   <link rel="stylesheet" href="assets/tour.css?v=7297e12bf4">
-  <script defer src="assets/tour.js?v=7cc3eaf7b1"></script>
+  <link rel="stylesheet" href="assets/spotlight.css?v=704bc891af">
+  <script defer src="assets/tour.js?v=eb80a1d9df"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
   <script defer src="assets/measurements.js?v=ead0878119"></script>
-  <script defer src="assets/explore.js?v=776d441bc1"></script>
+  <script defer src="assets/explore.js?v=135e4bd8eb"></script>
   <script defer src="assets/native-gallery.js?v=944a0676d4"></script>
   <script defer src="assets/glass-controls.js?v=c2359fab1b"></script>
+  <script defer src="assets/spotlight.js?v=b3c17faba4"></script>
 </head>
 <body>
   <main>
-    <div class="intro">
+    <div class="intro" id="top">
       <h1 aria-label="DREN Labs">
         <span class="wordmark" aria-hidden="true"><img src="assets/dren-mark.svg" alt="" width="256" height="256"><span>RΞЛ</span></span>
         <span class="labs" aria-hidden="true">Labs</span>
@@ -112,11 +114,12 @@
 
     <div class="welcome">
       <h2>Meet DREN</h2>
-      <p>An experimental AI development platform investigating the mechanisms of recursive self-improvement.</p>
+      <p>Run AI agents and study the language models behind them in one desktop app.</p>
       <div class="intro-links" data-nosnippet>
-        <button class="download" type="button" popovertarget="download-info" aria-haspopup="dialog" aria-describedby="download-title">
+        <a class="download" href="#demos">Try DREN</a>
+        <button class="availability" type="button" popovertarget="download-info" aria-haspopup="dialog" aria-describedby="download-title">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15v3.5A2.5 2.5 0 0 0 6 21h12a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
-          Download DREN
+          Download
         </button>
         <a class="research-link" href="#research">Explore Research</a>
         <a class="discord" href="https://discord.gg/EWHa7p6uqk">
@@ -129,6 +132,7 @@
     <div id="download-info" class="intro-panel" data-nosnippet popover role="dialog" aria-labelledby="download-title" aria-describedby="download-copy">
       <h2 id="download-title">Downloads aren’t available yet</h2>
       <p id="download-copy">You can try the demos in your browser without installing DREN.</p>
+      <a href="#demos">Try the demos</a>
       <a href="assets/roadmap.html">Development roadmap</a>
       <button type="button" popovertarget="download-info" popovertargetaction="hide" aria-label="Close" autofocus>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
@@ -144,6 +148,130 @@
         <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
       </div>
     </figure>
+
+    <nav class="page-rail" aria-label="On this page">
+      <a href="#top" aria-label="Back to top"><img src="assets/dren-mark.svg" width="26" height="26" alt=""></a>
+      <a href="#swarm">Swarm</a>
+      <a href="#demos">Demos</a>
+      <a href="#tour">Tour</a>
+      <a href="#research">Research</a>
+      <a href="assets/documentation.html">Docs</a>
+    </nav>
+
+    <section id="swarm" aria-labelledby="swarm-title">
+      <h2 id="swarm-title">Agent Swarm</h2>
+      <p class="swarm-lead">Follow a research claim from the planner’s draft through the critic’s review to the editor’s final answer.</p>
+      <figure class="swarm-run" aria-label="Recorded DREN session with Qwen2.5 Coder 14B">
+        <div class="swarm-workspace">
+          <div class="trial-notes">
+            <img src="assets/swarm-notes.webp?v=3107fb4f86" width="1044" height="1340" fetchpriority="low" draggable="false"
+              alt="Draft claim, “A new teacher usually helped.” Replacing the teacher after round four helped in 13 of 32 small-model trials and 4 of 8 larger-model trials.">
+          </div>
+          <div class="agent-pane" data-view="planner">
+            <button class="pane-grip" hidden type="button" aria-label="Swap the swarm and notes" title="Drag or click to switch sides"></button>
+            <div class="run-shots">
+              <img data-shot="task" src="assets/swarm-task.webp?v=8a817652cf" width="1132" height="1340" loading="lazy" draggable="false" alt="Revise this research claim: “A new teacher usually helped.” It helped in 13 of 32 small-model trials and 4 of 8 larger-model trials. Keep both counts. Remove unsupported conclusions. Respond in one short sentence, without percentages. A new teacher helped in 13 of 32 small-model trials and 4 of 8 larger-model trials." aria-hidden="true">
+              <img data-shot="planner" src="assets/swarm-planner.webp?v=4924a11960" width="1132" height="1340" loading="lazy" draggable="false" alt="A new teacher usually helped, as evidenced by 13 of 32 small-model trials and 4 of 8 larger-model trials.">
+              <img data-shot="critic" src="assets/swarm-critic.webp?v=71b7a2536c" width="1132" height="1340" loading="lazy" draggable="false" alt="A new teacher helped in 13 of 32 small-model trials and 4 of 8 larger-model trials." aria-hidden="true">
+              <img data-shot="editor" src="assets/swarm-editor.webp?v=f428979feb" width="1132" height="1340" loading="lazy" draggable="false" alt="A new teacher helped in 13 of 32 small-model trials and 4 of 8 larger-model trials." aria-hidden="true">
+            </div>
+            <div class="run-targets" aria-hidden="true">
+              <span data-pick="task"></span><span data-pick="agents"></span>
+              <span data-pick="planner"></span><span data-pick="critic"></span><span data-pick="editor"></span>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <div class="run-tabs glass-rail" role="group" aria-label="View recorded replies"></div>
+          <p>Recorded with Qwen2.5 Coder 14B.<span> Drag the top handle to move the swarm.</span></p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="showcase" id="demos" aria-labelledby="try-title">
+      <h2 id="try-title">Try DREN</h2>
+      <div class="gallery">
+        <figure class="demo" id="inspect" data-film="inspect">
+          <div class="media">
+            <video width="720" height="900" poster="assets/native/inspect-card.webp?v=4287b61e50" aria-labelledby="inspect-name" aria-description="Explore first-token probabilities and hidden states from three recorded Qwen3-4B responses." muted loop playsinline preload="none">
+              <source src="assets/native/inspect-card.webm?v=72128e6d4c" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/inspect-card.mp4?v=2e1cbe4839" type="video/mp4">
+            </video>
+            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+          </div>
+          <figcaption><h3 id="inspect-name">Model inspection</h3><p>Change one word and compare the model’s predictions.</p></figcaption>
+          <noscript><a href="assets/native/inspect-card.mp4?v=2e1cbe4839">Open the recording</a></noscript>
+        </figure>
+        <figure class="demo" id="tensors" data-film="tensors">
+          <div class="media">
+            <video width="720" height="900" poster="assets/native/tensors-card.webp?v=9f76a116ad" aria-labelledby="tensors-name" aria-description="Find tensors by name and inspect samples of decoded weights from the first layer." muted loop playsinline preload="none">
+              <source src="assets/native/tensors-card.webm?v=2f0828f929" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/tensors-card.mp4?v=44be1f32ef" type="video/mp4">
+            </video>
+            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+          </div>
+          <figcaption><h3 id="tensors-name">Tensor explorer</h3><p>Read individual weights from an attention layer.</p></figcaption>
+          <noscript><a href="assets/native/tensors-card.mp4?v=44be1f32ef">Open the recording</a></noscript>
+        </figure>
+        <figure class="demo" id="dataset-doctor" data-film="doctor">
+          <div class="media">
+            <video width="720" height="900" poster="assets/native/doctor-card.webp?v=590316f2e8" aria-labelledby="doctor-name" aria-description="Repair a malformed JSONL record and review a duplicate in a sample training dataset." muted loop playsinline preload="none">
+              <source src="assets/native/doctor-card.webm?v=c0142cbcfe" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/doctor-card.mp4?v=33a1bf9e59" type="video/mp4">
+            </video>
+            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+          </div>
+          <figcaption><h3 id="doctor-name">Dataset Doctor</h3><p>Repair a broken entry and remove a duplicate.</p></figcaption>
+          <noscript><a href="assets/native/doctor-card.mp4?v=33a1bf9e59">Open the recording</a></noscript>
+        </figure>
+        <figure class="demo" id="fine-tuning" data-film="tune">
+          <div class="media">
+            <video width="720" height="900" poster="assets/native/tune-card.webp?v=8f082ac4e5" aria-labelledby="tune-name" aria-description="Estimate adapter size and try an exact answer check on an illustrative response pair." muted loop playsinline preload="none">
+              <source src="assets/native/tune-card.webm?v=4353dafe50" type='video/webm; codecs="vp9"'>
+              <source src="assets/native/tune-card.mp4?v=7501d05558" type="video/mp4">
+            </video>
+            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+          </div>
+          <figcaption><h3 id="tune-name">LoRA fine-tuning</h3><p>See how rank changes the number of trainable parameters.</p></figcaption>
+          <noscript><a href="assets/native/tune-card.mp4?v=7501d05558">Open the recording</a></noscript>
+        </figure>
+      </div>
+    </section>
+
+    <dialog class="demo-window" aria-labelledby="demo-name">
+      <header>
+        <h2 id="demo-name"></h2>
+        <button type="button" class="back-to-film" autofocus>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16.5 10 6 16.5Z"/></svg>
+          Back to video
+        </button>
+      </header>
+      <div class="expanded-app" data-interactive></div>
+    </dialog>
+
+    <section class="tour" id="tour" aria-labelledby="tour-title" hidden>
+      <div class="tour-stage">
+        <div class="tour-copy">
+          <h2 id="tour-title">
+            <svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="4"/><path d="m10 7 5 3-5 3Z"/></svg>
+            Inside DREN <span aria-label="45 second film">0:45</span>
+          </h2>
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="tour-frame">
+          <div class="tour-plane" aria-hidden="true">
+            <div class="tour-screen"></div>
+            <svg class="tour-pointer" width="84" height="96" viewBox="0 0 28 32" fill="none">
+              <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" stroke="#130c20" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" fill="white" stroke="white" stroke-width=".75" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <button class="tour-toggle" type="button" aria-label="Pause feature film"></button>
+        </div>
+      </div>
+      <nav class="tour-chapters" aria-label="Film chapters"></nav>
+    </section>
 
     <section class="research" id="research" aria-labelledby="research-title">
       <header class="research-intro">
@@ -194,91 +322,6 @@
         </figure>
       </div>
     </section>
-
-    <section class="tour" id="tour" aria-labelledby="tour-title" hidden>
-      <div class="tour-stage">
-        <div class="tour-copy">
-          <h2 id="tour-title">
-            <svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="4"/><path d="m10 7 5 3-5 3Z"/></svg>
-            Inside DREN <span aria-label="45 second film">0:45</span>
-          </h2>
-          <h3></h3>
-          <p></p>
-        </div>
-        <div class="tour-frame">
-          <div class="tour-plane" aria-hidden="true">
-            <div class="tour-screen"></div>
-            <svg class="tour-pointer" width="84" height="96" viewBox="0 0 28 32" fill="none">
-              <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" stroke="#130c20" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M3 2.2 24.4 18l-10 .9 4.6 9.4-4.7 2.1-4.5-9.7L3 27Z" fill="white" stroke="white" stroke-width=".75" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <button class="tour-toggle" type="button" aria-label="Pause feature film"></button>
-        </div>
-      </div>
-      <nav class="tour-chapters" aria-label="Film chapters"></nav>
-    </section>
-
-    <section class="showcase" id="demos" aria-labelledby="try-title">
-      <h2 id="try-title">Try DREN</h2>
-      <div class="gallery">
-        <figure class="demo" id="inspect" data-film="inspect">
-          <div class="media">
-            <video width="720" height="900" poster="assets/native/inspect-card.webp?v=4287b61e50" aria-labelledby="inspect-name" aria-description="Explore first-token probabilities and hidden states from three recorded Qwen3-4B responses." muted loop playsinline preload="none">
-              <source src="assets/native/inspect-card.webm?v=72128e6d4c" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/inspect-card.mp4?v=2e1cbe4839" type="video/mp4">
-            </video>
-            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-          </div>
-          <figcaption><h3 id="inspect-name">Model inspection</h3></figcaption>
-          <noscript><a href="assets/native/inspect-card.mp4?v=2e1cbe4839">Open the recording</a></noscript>
-        </figure>
-        <figure class="demo" id="tensors" data-film="tensors">
-          <div class="media">
-            <video width="720" height="900" poster="assets/native/tensors-card.webp?v=9f76a116ad" aria-labelledby="tensors-name" aria-description="Find tensors by name and inspect samples of decoded weights from the first layer." muted loop playsinline preload="none">
-              <source src="assets/native/tensors-card.webm?v=2f0828f929" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/tensors-card.mp4?v=44be1f32ef" type="video/mp4">
-            </video>
-            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-          </div>
-          <figcaption><h3 id="tensors-name">Tensor explorer</h3></figcaption>
-          <noscript><a href="assets/native/tensors-card.mp4?v=44be1f32ef">Open the recording</a></noscript>
-        </figure>
-        <figure class="demo" id="dataset-doctor" data-film="doctor">
-          <div class="media">
-            <video width="720" height="900" poster="assets/native/doctor-card.webp?v=590316f2e8" aria-labelledby="doctor-name" aria-description="Repair a malformed JSONL record and review a duplicate in a sample training dataset." muted loop playsinline preload="none">
-              <source src="assets/native/doctor-card.webm?v=c0142cbcfe" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/doctor-card.mp4?v=33a1bf9e59" type="video/mp4">
-            </video>
-            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-          </div>
-          <figcaption><h3 id="doctor-name">Dataset Doctor</h3></figcaption>
-          <noscript><a href="assets/native/doctor-card.mp4?v=33a1bf9e59">Open the recording</a></noscript>
-        </figure>
-        <figure class="demo" id="fine-tuning" data-film="tune">
-          <div class="media">
-            <video width="720" height="900" poster="assets/native/tune-card.webp?v=8f082ac4e5" aria-labelledby="tune-name" aria-description="Estimate adapter size and try an exact answer check on an illustrative response pair." muted loop playsinline preload="none">
-              <source src="assets/native/tune-card.webm?v=4353dafe50" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/tune-card.mp4?v=7501d05558" type="video/mp4">
-            </video>
-            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-          </div>
-          <figcaption><h3 id="tune-name">LoRA fine-tuning</h3></figcaption>
-          <noscript><a href="assets/native/tune-card.mp4?v=7501d05558">Open the recording</a></noscript>
-        </figure>
-      </div>
-    </section>
-
-    <dialog class="demo-window" aria-labelledby="demo-name">
-      <header>
-        <h2 id="demo-name"></h2>
-        <button type="button" class="back-to-film" autofocus>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16.5 10 6 16.5Z"/></svg>
-          Back to video
-        </button>
-      </header>
-      <div class="expanded-app" data-interactive></div>
-    </dialog>
 
     <section class="behind" id="behind" aria-labelledby="behind-title">
       <header>
