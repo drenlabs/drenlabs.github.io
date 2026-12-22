@@ -2,29 +2,6 @@
 (() => {
   const section = document.getElementById('swarm');
   if (!section) return;
-  const rail = document.querySelector('.page-rail');
-  const links = [...rail.querySelectorAll('a[href^="#"]')];
-  const targets = links.map(link => document.querySelector(link.hash));
-  let queued = false;
-  const behind = document.getElementById('behind');
-  function markSection() {
-    queued = false;
-    const y = Math.min(innerHeight * .35, 260);
-    const active = behind.getBoundingClientRect().top > y
-      ? targets.findLastIndex(target => target.getBoundingClientRect().top < y) : -1;
-    links.forEach((link, i) => {
-      if (i === active && i > 0) {
-        link.setAttribute('aria-current','location');
-      } else link.removeAttribute('aria-current');
-    });
-  }
-  function schedule() {
-    if (!queued) requestAnimationFrame(markSection);
-    queued = true;
-  }
-  window.addEventListener('scroll', schedule, {passive:true});
-  window.addEventListener('resize', schedule);
-  markSection();
   const availability = document.querySelector('#download-info');
   availability.querySelector('a[href="#demos"]').addEventListener('click', () => availability.hidePopover?.());
 
