@@ -1,5 +1,5 @@
 // Recorded measurements and sample inputs only. No model or network is required.
-const {createDrenDemo} = (() => {
+const {createDrenDemo, glassSelector} = (() => {
   const number = n => n.toLocaleString('en-US');
   const MiB = 2 ** 20, GiB = 2 ** 30;
   function size(bytes) {
@@ -380,5 +380,5 @@ const {createDrenDemo} = (() => {
     builders[film](app);
     return app;
   }
-  return {createDrenDemo};
+  return {createDrenDemo, glassSelector};
 })();
