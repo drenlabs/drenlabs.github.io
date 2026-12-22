@@ -1,7 +1,9 @@
 // The held lens samples the same frame that is already on screen.
-for (const lens of document.querySelectorAll(".media > .glass-lens")) {
-  const media = lens.closest(".media");
-  const video = media.querySelector("video");
+for (const lens of document.querySelectorAll(".media > .glass-lens, .tour-frame > .glass-lens, .run-screen > .glass-lens")) {
+  const media = lens.parentElement;
+  const tour = media.classList.contains('tour-frame');
+  const trigger = media.querySelector(tour ? '.tour-toggle' : 'video');
+  let video;
   const canvas = lens.querySelector("canvas");
   const context = canvas.getContext("2d");
   const wideShot = !media.closest('.gallery');
@@ -61,6 +63,7 @@ for (const lens of document.querySelectorAll(".media > .glass-lens")) {
     if (!grip || grip.active) return;
     clearTimeout(holdTimer);
     grip.active = true;
+    if (tour) media.dispatchEvent(new Event('lenshold'));
     if (video.readyState < 2 && video.poster && poster?.src !== video.poster) {
       poster = new Image();
       poster.src = video.poster;
@@ -78,53 +81,56 @@ for (const lens of document.querySelectorAll(".media > .glass-lens")) {
     clearTimeout(holdTimer);
     cancelAnimationFrame(frame);
     lens.removeAttribute("data-held");
-    if (video.hasPointerCapture(id)) video.releasePointerCapture(id);
+    if (trigger.hasPointerCapture(id)) trigger.releasePointerCapture(id);
   }
 
-  video.addEventListener("pointerdown", event => {
+  trigger.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0 || grip) return;
     suppressClick = false;
+    video = media.querySelector('video:not([hidden])');
+    if (!video || !video.clientWidth) return;
     grip = {
       id: event.pointerId, touch: event.pointerType === "touch", active: false,
       startX: event.clientX, startY: event.clientY, x: event.clientX, y: event.clientY
     };
-    video.setPointerCapture(event.pointerId);
+    trigger.setPointerCapture(event.pointerId);
     holdTimer = setTimeout(lift, 175);
   });
 
-  video.addEventListener("pointermove", event => {
+  trigger.addEventListener("pointermove", event => {
     if (event.pointerId !== grip?.id) return;
     grip.x = event.clientX;
     grip.y = event.clientY;
     if (grip.active) {
       place();
     } else if (Math.hypot(grip.x - grip.startX, grip.y - grip.startY) >= 7) {
-      if (grip.touch) finish(true);
+      if (grip.touch || tour) finish(true);
       else lift();
     }
   });
   // An early swipe scrolls the page. A deliberate long hold
   // claims subsequent touch moves so the visitor can steer the raised lens.
-  video.addEventListener("touchmove", event => {
+  trigger.addEventListener("touchmove", event => {
     if (grip?.active && event.cancelable) event.preventDefault();
   }, {passive:false});
-  video.addEventListener("contextmenu", event => {
+  trigger.addEventListener("contextmenu", event => {
     if (grip?.active) event.preventDefault();
   });
-  video.addEventListener("pointerup", event => {
+  trigger.addEventListener("pointerup", event => {
     if (event.pointerId === grip?.id) finish(false);
   });
   for (const type of ["pointercancel", "lostpointercapture"]) {
-    video.addEventListener(type, event => {
+    trigger.addEventListener(type, event => {
       if (event.pointerId === grip?.id) finish(true);
     });
   }
-  video.addEventListener("keydown", event => {
+  trigger.addEventListener("keydown", event => {
     if (event.key === "Escape") finish(true);
   });
+  if (tour) media.addEventListener('chapterchange', () => finish(true));
   window.addEventListener("blur", () => finish(true));
   window.addEventListener("resize", () => finish(true));
-  video.addEventListener("click", event => {
+  trigger.addEventListener("click", event => {
     if (!suppressClick || event.detail === 0) return;
     suppressClick = false;
     event.stopImmediatePropagation();
