@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080B">
+  <title>When Pupils Become Teachers | DREN Labs</title>
+  <meta name="description" content="In 48 paired runs of a Portuguese intent task, recursive teaching helped a second pupil. See the recorded results, the 72-generation follow-up and the data.">
+  <link rel="canonical" href="https://drenlabs.github.io/when-pupils-become-teachers.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When Pupils Become Teachers">
+  <meta property="og:site_name" content="DREN Labs">
+  <meta property="og:url" content="https://drenlabs.github.io/when-pupils-become-teachers.html">
+  <meta property="og:description" content="What can a learner pass on to the next generation? Explore a recursive teaching experiment and its limits.">
+  <meta name="citation_title" content="When Pupils Become Teachers">
+  <meta name="citation_publication_date" content="2026/12/22">
+  <meta name="citation_pdf_url" content="https://drenlabs.github.io/assets/when-pupils-become-teachers.pdf">
+  <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
+  <link rel="alternate" type="application/pdf" href="assets/when-pupils-become-teachers.pdf">
+  <link rel="stylesheet" href="assets/native-gallery.css?v=3d5fbe7242">
+  <link rel="stylesheet" href="assets/teaching.css">
+  <script defer src="assets/teaching.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "When Pupils Become Teachers",
+    "url": "https://drenlabs.github.io/when-pupils-become-teachers.html",
+    "datePublished": "2026-12-22",
+    "publisher": {"@type": "Organization","name": "DREN Labs","url": "https://drenlabs.github.io/"},
+    "encoding": {"@type": "MediaObject","contentUrl": "https://drenlabs.github.io/assets/when-pupils-become-teachers.pdf","encodingFormat": "application/pdf"},
+    "hasPart": {
+      "@type": "Dataset",
+      "name": "When Pupils Become Teachers — experimental data",
+      "description": "Paired Portuguese intent scores at generations 48 and 72, training histories and recorded class predictions.",
+      "distribution": [
+        {"@type":"DataDownload","contentUrl":"https://drenlabs.github.io/assets/teaching-data.zip","encodingFormat":"application/zip"},
+        {"@type":"DataDownload","contentUrl":"https://drenlabs.github.io/assets/paired-results.csv","encodingFormat":"text/csv"}
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <a href="./#research"><img src="assets/dren-mark.svg" width="38" height="38" alt="">DREN Labs</a>
+    <a href="./#demos">Try DREN</a>
+  </header>
+  <article>
+    <header class="opening">
+      <div>
+        <time datetime="2026-12-22">December 22, 2026</time>
+        <h1>When Pupils <em>Become Teachers</em></h1>
+      </div>
+      <div class="abstract">
+        <p>Can a model become a better teacher? On a Portuguese language task, replacing the teacher with its pupil helped over 48 generations. By generation 72, further replacements showed no clear benefit.</p>
+        <nav class="evidence" aria-label="Study files">
+          <a href="assets/when-pupils-become-teachers.pdf">Read the paper (PDF)</a>
+          <a href="assets/teaching-data.zip" download>Experimental data (ZIP)</a>
+          <a href="assets/paired-results.csv" download>Paired results (CSV)</a>
+        </nav>
+        <p class="note">Internally evaluated, pending independent replication.</p>
+      </div>
+    </header>
+
+    <figure class="plot" id="results" hidden>
+      <div class="plot-heading">
+        <div>
+          <h2>Second pupil accuracy</h2>
+          <p>After 48 generations, across 48 paired runs</p>
+        </div>
+        <fieldset>
+          <legend>Keep the teacher from generation</legend>
+          <div class="switch">
+            <label><input type="radio" name="cutoff" value="0" checked><span>0</span></label>
+            <label><input type="radio" name="cutoff" value="4"><span>4</span></label>
+            <label><input type="radio" name="cutoff" value="16"><span>16</span></label>
+            <label><input type="radio" name="cutoff" value="32"><span>32</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="comparison" aria-live="polite" aria-atomic="true">
+        <span class="replaced">Replace every time <strong id="fresh"></strong></span>
+        <span class="held">Keep <span id="which"></span> <strong id="fixed"></strong></span>
+        <strong id="effect"></strong>
+      </div>
+      <div class="scale">
+        <div class="gridlines" aria-hidden="true">
+          <span>65%</span><span>60%</span><span>55%</span><span>50%</span>
+        </div>
+        <div class="trials" role="group" aria-label="Paired runs in recorded order" aria-describedby="read-chart"></div>
+        <div class="run-note" hidden></div>
+      </div>
+      <div class="ticks" aria-hidden="true"><span>Run 1</span><span>12</span><span>24</span><span>36</span><span>48</span></div>
+      <figcaption id="read-chart">Each line pairs the two scores from one run. Tap a line or use the arrow keys to inspect the counts.</figcaption>
+    </figure>
+
+    <section class="reading" id="design">
+      <h2>Two handoffs before the test</h2>
+      <p>Imagine asking a voice assistant to “wake me at six” or “set an alarm for six.” The wording changes, but the request is the same. In this experiment, a teacher matched requests like these in Portuguese. A new pupil learned from those matches and became the next teacher.</p>
+      <p>To see what survived, the final candidate taught a fresh pupil. That pupil alone taught a second pupil. The exam measured how accurately the second pupil recognized the intent of requests it had never seen.</p>
+      <p>With a new teacher every generation, the second pupil averaged <strong>62.79%</strong>. Keeping the original teacher in charge gave <strong>53.17%</strong> for the same practice budget. Replacement won all 48 comparisons. The advantage narrowed to 0.96 percentage points when the other branch kept the teacher from generation 32.</p>
+    </section>
+
+    <section class="records" aria-labelledby="scores">
+      <h2 id="scores">Which teacher stayed in charge?</h2>
+      <p>Every row compares two paths at the same endpoint. The first four rows share the same 48 replacement runs.</p>
+      <table>
+        <caption>Second pupil accuracy and paired differences by teacher cutoff</caption>
+        <thead>
+          <tr><th scope="col">Teacher kept</th><th scope="col">Replace</th><th scope="col">Keep</th><th scope="col">Gain in points <span>99.5% interval</span></th><th scope="col">Wins</th></tr>
+        </thead>
+        <tbody>
+          <tr class="phase"><th scope="rowgroup" colspan="5">Generation 48</th></tr>
+          <tr><th scope="row">Original</th><td>62.79%</td><td>53.17%</td><td>+9.63 <span>[+9.15, +10.10]</span></td><td>48/48</td></tr>
+          <tr><th scope="row">Gen 4</th><td>62.79%</td><td>58.11%</td><td>+4.68 <span>[+4.28, +5.08]</span></td><td>48/48</td></tr>
+          <tr><th scope="row">Gen 16</th><td>62.79%</td><td>59.00%</td><td>+3.79 <span>[+3.46, +4.12]</span></td><td>48/48</td></tr>
+          <tr><th scope="row">Gen 32</th><td>62.79%</td><td>61.83%</td><td>+0.96 <span>[+0.72, +1.20]</span></td><td>46/48</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="phase"><th scope="rowgroup" colspan="5">Generation 72, exploratory follow-up</th></tr>
+          <tr><th scope="row">Gen 48</th><td>62.82%</td><td>62.87%</td><td>−0.05 <span>[−0.32, +0.21]</span></td><td>14/32</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Each win means the pupil in the replacement branch scored higher. Differences use the original counts before rounding.</p>
+    </section>
+
+    <section class="reading" id="extension">
+      <h2>What happened after generation 48?</h2>
+      <p>The first 32 runs continued for 24 generations. Each branch received another 21,504 practice batches, four times the original budget. This time, continuing to replace the teacher won 14 comparisons, tied one and lost 17.</p>
+      <p>The second pupil scored <strong>62.82%</strong> with continued replacement and <strong>62.87%</strong> with the generation 48 teacher. The difference of −0.05 percentage points showed no clear benefit from further replacement. The follow-up reused test texts in new combinations, so it cannot establish a permanent ceiling.</p>
+      <p>Only a 16,384-parameter matching layer learned. Qwen3-4B supplied fixed representations throughout. Carrying earlier weights forward produced nearly the same second-pupil accuracy at generation 48 as starting fresh, 62.77% versus 62.79%.</p>
+      <p>Most of DREN Labs’ research remains private. We have not yet achieved scalable recursive self-improvement (RSI).</p>
+    </section>
+
+    <section class="reading files" id="data">
+      <h2>Experimental data</h2>
+      <p>The <a href="assets/paired-results.csv" download>paired results (CSV)</a> contain all 224 comparisons. The <a href="assets/teaching-data.zip" download>data archive (ZIP, 3.35 MB)</a> includes 7,667,712 recorded predictions, training histories, seeds, scores, a data dictionary and checksums.</p>
+      <p>These files let you recalculate the scores. Repeating training would require the private training implementation.</p>
+      <details id="methods">
+        <summary>Evaluation methodology</summary>
+        <p>The study used 32 familiar request categories from the European Portuguese portion of <a href="https://arxiv.org/abs/2204.08582">MASSIVE 1.1</a>. Each batch paired shuffled lists covering the same 24 intents. This provided weak supervision. Practice and exam texts were separate. <a href="https://huggingface.co/Qwen/Qwen3-4B">Qwen3-4B</a> stayed fixed, and the replacement branch started each new matching layer with fresh weights.</p>
+        <p>Each of 48 matched histories used the same ordered inputs across branches. In successive blocks of 16 generations, each candidate received 48, 96 and 192 practice batches respectively, totaling 5,376 per branch. After each cutoff, the selected teacher kept teaching fresh candidates. We evaluated the final trained candidate in each branch.</p>
+        <p>Each of the two new pupils received 96 batches. In each exam episode, the second pupil saw two labeled examples and classified four requests per intent. The primary exam used 16 episodes per run (2,048 decisions). The follow-up used 24 episodes (3,072 decisions). Its practice budget rose from 384 to 768 to 1,536 batches per candidate in three blocks of eight generations.</p>
+        <p>Subtract the two correct counts within each history, divide by the number of decisions per branch and multiply by 100. Average these differences across histories. The 99.5% paired Student’s t interval uses the sample standard error across histories. The primary study planned ten comparisons and set one percentage point as the minimum meaningful advantage. The extension interval is descriptive.</p>
+        <a href="assets/bounded-rsi.html#teaching-method">Controls, seeds and related studies</a>
+      </details>
+    </section>
+  </article>
+  <footer><a href="./#research">DREN Labs research</a><a href="./#demos">Try DREN</a></footer>
+</main>
+</body>
+</html>

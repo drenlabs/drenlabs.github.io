@@ -49,8 +49,7 @@
       td span { display: block; font-size: .95em; }
       header { padding: 16px 0; font-size: .83em; }
       .downloads { display: grid; }
-      .status time { display: block; margin-bottom: .25em; }
-      .status b { display: none; }
+      .status { line-height: 1.45; }
     }
     @media(forced-colors:active) { em { -webkit-text-fill-color: CanvasText; } }
   </style>
@@ -63,7 +62,8 @@
     </header>
     <h1>Experimental <em>Data</em></h1>
     <p class="introtext">We measured two bounded gains, one in routing support tickets and one in teaching students to match requests. When we trained entire language models, continuing to replace the teacher showed no clear benefit.</p>
-    <p class="status"><time datetime="2026-12-19">December 19, 2026</time> <b aria-hidden="true">·</b> Internally evaluated, pending independent replication.</p>
+    <p>Most of DREN Labs’ research remains private. We have not yet achieved scalable RSI.</p>
+    <p class="status">Updated <time datetime="2026-12-22">December 22, 2026</time> <br>Internally evaluated, pending independent replication.</p>
 
     <section class="study" aria-labelledby="routing">
       <h2 id="routing">Learning to route a ticket</h2>
@@ -94,6 +94,12 @@
       </table>
       <p>Replacement beat the original teacher in all 48 paired histories. Most of that advantage was already present by round 32. Carrying the previous weights forward while replacing the teacher gave almost the same score.</p>
       <div class="downloads"><a href="dren-matching.zip" download>Matching data and histories</a><small>ZIP · 1.0 MB</small></div>
+      <p>On <time datetime="2026-12-22">December 22, 2026</time>, DREN Labs published <a href="../when-pupils-become-teachers.html">When Pupils Become Teachers</a>. Its exploratory follow-up found no clear benefit from continuing replacement through generation 72 compared with keeping the generation 48 teacher.</p>
+      <div class="downloads">
+        <a href="when-pupils-become-teachers.pdf">Paper (PDF)</a>
+        <a href="paired-results.csv" download>Paired results (CSV)</a>
+        <a href="teaching-data.zip" download>Experimental data through generation 72 (ZIP)</a>
+      </div>
     </section>
 
     <section class="study" aria-labelledby="language">
@@ -114,7 +120,7 @@
     </section>
 
     <section id="methodology" aria-labelledby="methods-title">
-      <div class="jump"><a href="#data">↑ Experimental Data</a><time datetime="2026-12-19">December 19, 2026</time></div>
+      <div class="jump"><a href="#data">↑ Experimental Data</a><time datetime="2026-12-22">December 22, 2026</time></div>
       <h2 id="methods-title">Evaluation <em>Methodology</em></h2>
       <p class="introtext">Researchers chose the tasks, learning rules, budgets and tests. The experiments leave open whether a system can keep improving its ability to improve as the task or model grows.</p>
       <p class="status">All results are internally evaluated, pending independent replication.</p>
@@ -127,11 +133,12 @@
       <p><strong>Uncertainty.</strong> We resampled fits and shared organizations independently, drawing organizations within each original field. We kept arms and both later tests paired. We used 16,000 bootstrap draws with seeds 22380473 for the pilot and 29746111 for confirmation. The central 99.5% intervals give approximately 99% joint coverage for the two primary confirmation contrasts. The round-48 contrast weights the two tests equally.</p>
       <p><strong>History.</strong> The pilot includes scores at rounds 0, 1, 4, 8 and 12. The confirmation scored rounds 12 and 48. State fingerprints identify every generation across the 384 organizations. They cannot supply accuracy at untested rounds. We reconstructed individual correct or incorrect outcomes and checked every total against the saved counts.</p>
 
-      <h3>How we tested successive teachers</h3>
+      <h3 id="teaching-method">How we tested successive teachers</h3>
       <p><strong>Task.</strong> A trainable layer with 16,384 parameters used fixed Qwen3-4B representations of Portuguese requests from MASSIVE 1.1. The teacher paired two shuffled sets of 24 requests. Each intent had exactly one match. This structure supplied weak supervision. A fresh student learned the teacher’s proposed matches and became the next teacher.</p>
       <p><strong>Budget.</strong> We sampled 48 paired histories in three blocks of 16 with seeds 7192483–7192485 and split seed 141291. Each arm saw 5,376 batches across 48 rounds. Batches per round rose from 48 to 96 to 192 in groups of 16 rounds. An even schedule used 112 throughout. Other controls held the teacher at rounds 0, 4, 16 or 32, or let students inherit the prior weights.</p>
       <p><strong>Exam.</strong> Two fresh students learned in succession for 96 batches each on separate requests. We measured the second student’s intent accuracy over 16 episodes with 32 practiced intents. Each intent had two labeled examples and four test requests per episode. The resulting 2,048 decisions form one history’s score. Requests can recur across histories.</p>
       <p><strong>Uncertainty.</strong> We calculated two-sided 99.5% paired Student’s t intervals across histories for a family of ten planned comparisons. The download covers the six controls for this Portuguese configuration. The advantage over holding the teacher at round 32 fell below the planned one-point threshold on average. There was no clear advantage over inheriting weights. Generalization beyond these fixed features and task remains uncertain.</p>
+      <p><strong>Extension.</strong> The first 32 histories received 21,504 more batches per branch over 24 generations. The new exam used 24 episodes and reused test texts in new combinations. The <a href="../when-pupils-become-teachers.html#extension">exploratory comparison at generation 72</a> uses its own matched control and a descriptive 99.5% interval.</p>
 
       <h3>How we tested whole language models</h3>
       <p><strong>Correction.</strong> An earlier experiment used a randomly initialized model for part of its teaching feedback. That confounded its comparison with training without advice. We corrected the feedback before any completed trial or exam in this study. The tables include every assigned trial of the corrected study.</p>
