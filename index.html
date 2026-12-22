@@ -13,8 +13,8 @@
   <meta property="og:title" content="DREN Labs">
   <meta property="og:description" content="DREN Labs studies how language models learn. With DREN, you can inspect model weights, fine-tune with LoRA and run teams of AI agents on your desktop.">
   <meta property="og:url" content="https://drenlabs.github.io/">
-  <meta property="og:image" content="https://drenlabs.github.io/assets/native/desktop.webp">
-  <meta property="og:image:alt" content="DREN desktop with chat and model inspection">
+  <meta property="og:image" content="https://drenlabs.github.io/assets/native/night-sky.webp">
+  <meta property="og:image:alt" content="DREN reviewing the Night Sky Live announcement">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -93,15 +93,16 @@
   <link rel="icon" type="image/svg+xml" href="assets/dren-mark.svg">
   <link rel="stylesheet" href="assets/native-gallery.css?v=3d5fbe7242">
   <link rel="stylesheet" href="assets/explore.css?v=71dc702f05">
-  <link rel="stylesheet" href="assets/tour.css?v=53886bbc12">
-  <link rel="stylesheet" href="assets/spotlight.css?v=684dd39a74">
-  <script defer src="assets/tour.js?v=8d77a11b7b"></script>
+  <link rel="stylesheet" href="assets/tour.css?v=06380c6504">
+  <link rel="stylesheet" href="assets/showtime-base.css?v=0e970a1295">
+  <script defer src="assets/tour.js?v=33a8c1b6a3"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
   <script defer src="assets/measurements.js?v=ead0878119"></script>
   <script defer src="assets/explore.js?v=135e4bd8eb"></script>
-  <script defer src="assets/native-gallery.js?v=944a0676d4"></script>
+  <script defer src="assets/native-gallery.js?v=3bf0333a16"></script>
   <script defer src="assets/glass-controls.js?v=6786350d19"></script>
-  <script defer src="assets/spotlight.js?v=5cc5424ea3"></script>
+  <script defer src="assets/showtime.js?v=eff970ef68"></script>
+  <link rel="stylesheet" href="assets/showtime.css?v=b5454494a3">
 </head>
 <body>
   <main>
@@ -139,90 +140,97 @@
       </button>
     </div>
 
-    <figure class="desktop-preview demo" aria-label="DREN desktop preview">
+    <figure class="desktop-preview demo" id="swarm" aria-label="Check a livestream announcement">
       <div class="media">
-        <video width="2064" height="1212" poster="assets/native/desktop.webp?v=2bfa5094b6" muted loop playsinline preload="metadata" aria-label="DREN desktop workspace">
-          <source src="assets/native/desktop.webm?v=2edbf0577c" type='video/webm; codecs="vp9"'>
-          <source src="assets/native/desktop.mp4?v=6516294753" type="video/mp4">
-        </video>
-        <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-      </div>
-    </figure>
-
-    <section id="swarm" aria-labelledby="swarm-title">
-      <h2 id="swarm-title">Agent Swarm</h2>
-      <p class="swarm-lead">Four agents check which captioning system to use for a livestream.</p>
-      <figure class="swarm-run">
-        <div class="run-tabs glass-rail" role="group" aria-label="Watch the film or inspect the recorded run" hidden></div>
-        <div class="run-screen">
-          <video class="run-film" muted loop playsinline preload="none" width="1600" height="984"
-               poster="assets/native/caption-review.webp" aria-label="Watch the captioning decision" aria-describedby="run-description">
-          <source media="(max-width: 899px)" src="assets/native/caption-review-mobile.webm" type='video/webm; codecs="vp9"'>
-          <source media="(max-width: 899px)" src="assets/native/caption-review-mobile.mp4" type="video/mp4">
-          <source src="assets/native/caption-review.webm" type='video/webm; codecs="vp9"'>
-          <source src="assets/native/caption-review.mp4" type="video/mp4">
+          <video width="1600" height="960" poster="assets/native/night-sky.webp" data-recording="night-sky" data-max="660" muted loop playsinline preload="metadata" aria-label="Check a livestream announcement with Agent Swarm">
+            <source media="(max-width: 660px)" src="assets/native/night-sky-mobile.webm" type='video/webm; codecs="vp9"'>
+            <source media="(max-width: 660px)" src="assets/native/night-sky-mobile.mp4" type="video/mp4">
+            <source src="assets/native/night-sky.webm" type='video/webm; codecs="vp9"'>
+            <source src="assets/native/night-sky.mp4" type="video/mp4">
           </video>
           <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
         </div>
-        <span id="run-description" hidden>The synthetic report recommends B at 91% overall. A got 84%. A was five percentage points better in both rooms, but B got four times as many quiet studio lines. With the expected 20% studio and 80% noisy venue mix, A scores 84% and B scores 79%. The Lead chooses A and suggests a venue test.</span>
-        <div class="swarm-workspace" hidden>
-          <div class="trial-notes">
-            <img src="assets/native/review/swarm-notes.webp" width="1044" height="1972" loading="lazy" draggable="false"
-                 alt="Synthetic caption test. In the quiet studio A got 20 of 20 and B got 76 of 80. At the noisy venue A got 64 of 80 and B got 15 of 20. Tomorrow’s forecast is 20% studio and 80% venue.">
-            <div class="run-math">
-              <table>
-                <caption>Calculator results</caption>
-                <thead><tr><th scope="col">Studio / venue</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">50% / 50%</th><td data-result="agent2">90%</td><td data-result="agent3">85%</td></tr>
-                  <tr><th scope="row">20% / 80%</th><td data-result="agent4">84%</td><td data-result="agent5">79%</td></tr>
-                </tbody>
-              </table>
-              <p>B got four times as many quiet lines. With the same mix, A leads by five points.</p>
-            </div>
-          </div>
-          <div class="agent-pane" data-view="task">
-            <button class="pane-grip" hidden type="button" aria-label="Swap the swarm and notes" title="Drag or click to switch sides"></button>
-            <div class="run-shots">
-              <img data-shot="task" src="assets/native/review/swarm-task.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Which captioning system should we use for tomorrow’s livestream? The synthetic evaluation recommends B. Correctly transcribed caption lines out of lines tested: Quiet studio — A 20/20, B 76/80. Noisy venue — A 64/80, B 15/20. Tomorrow we expect 20% studio and 80% venue. Delegate four independent checks using the shared data: one per system for an illustrative 50% studio / 50% venue mix and one per system for tomorrow’s mix. Start each assignment with “Use Calculator” so DREN invokes the tool. Each worker should calculate a single weighted accuracy percentage with one expression and report that measurement. As lead, audit the recommendation using the measurements and both environments. Explain what matters, decide and propose the next test. Be concise. Four Calculator calls completed.">
-              <img data-shot="lead" src="assets/native/review/swarm-lead.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Lead — Based on the weighted accuracy percentages calculated by the workers: - System A with a 50% studio and 50% venue mix: 90% - System B with a 50% studio and 50% venue mix: 85% - System A with a 20% studio and 80% venue mix: 84% - System B with a 20% studio and 80% venue mix: 79% System A performs better in both environments. Therefore, we should use System A for tomorrow’s livestream. Next, we should test System A in a noisy venue to ensure it meets our requirements for tomorrow’s event.">
-              <img data-shot="leadassignment" src="assets/native/review/swarm-leadassignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Lead assignment — Which captioning system should we use for tomorrow’s livestream? The synthetic evaluation recommends B. Correctly transcribed caption lines out of lines tested: Quiet studio — A 20/20, B 76/80. Noisy venue — A 64/80, B 15/20. Tomorrow we expect 20% studio and 80% venue. Delegate four independent checks using the shared data: one per system for an illustrative 50% studio / 50% venue mix and one per system for tomorrow’s mix. Start each assignment with “Use Calculator” so DREN invokes the tool. Each worker should calculate a single weighted accuracy percentage with one expression and report that measurement. As lead, audit the recommendation using the measurements and both environments. Explain what matters, decide and propose the next test. Be concise.">
-              <img data-shot="agent2" src="assets/native/review/swarm-agent2.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 2 — The weighted accuracy percentage for System A with a 50% studio and 50% venue mix is 90%. The synthetic evaluation recommends System B. Let&#x27;s audit this recommendation using the measurements and both environments. For System A with a 20% studio and 80% venue mix, the expression is (0.2 * 20/20) + (0.8 * 64/80) = 0.88. For System B with a 50% studio and 50% venue mix, the expression is (0.5 * 76/80) + (0.5 * 15/20) = 0.535. For System B with a 20% studio and 80% venue mix, the expression is (0.2 * 76/80) + (0.8 * 15/20) = 0.37. System A performs better in both environments. Therefore, we should use System A for tomorrow’s livestream. Next, we should test System A in a noisy venue to ensure it meets our requirements for tomorrow’s event.">
-              <img data-shot="agent2assignment" src="assets/native/review/swarm-agent2assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 2 assignment — Use Calculator to determine the weighted accuracy percentage for System A with a 50% studio and 50% venue mix. Expression: (0.5 * 20/20) + (0.5 * 64/80)">
-              <img data-shot="agent3" src="assets/native/review/swarm-agent3.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 3 — The weighted accuracy percentage for System B with a 50% studio and 50% venue mix is 85%. Based on the measurements and both environments, System B appears to be the better choice for tomorrow’s livestream. It has a higher weighted accuracy percentage compared to System A in both the illustrative 50% studio / 50% venue mix and the expected 20% studio / 80% venue mix. Next, we should propose a test with System B in the actual expected environment to confirm its performance and make a final decision.">
-              <img data-shot="agent3assignment" src="assets/native/review/swarm-agent3assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 3 assignment — Use Calculator to determine the weighted accuracy percentage for System B with a 50% studio and 50% venue mix. Expression: (0.5 * 76/80) + (0.5 * 15/20)">
-              <img data-shot="agent4" src="assets/native/review/swarm-agent4.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 4 — The weighted accuracy percentage for System A with a 20% studio and 80% venue mix is 84%. The synthetic evaluation recommends System B. To audit this recommendation, we need the weighted accuracy percentage for System B with a 50% studio and 50% venue mix, as well as for tomorrow’s mix (20% studio and 80% venue). Next, we should request the weighted accuracy percentage for System A with the 50% studio / 50% venue mix and for System B with tomorrow’s mix.">
-              <img data-shot="agent4assignment" src="assets/native/review/swarm-agent4assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 4 assignment — Use Calculator to determine the weighted accuracy percentage for System A with a 20% studio and 80% venue mix. Expression: (0.2 * 20/20) + (0.8 * 64/80)">
-              <img data-shot="agent5" src="assets/native/review/swarm-agent5.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 5 — The weighted accuracy percentage for System B with a 20% studio and 80% venue mix is 79%. Based on the measurements and both environments, System B appears to be the better choice for tomorrow’s livestream. It has a higher weighted accuracy percentage in both the 50/50 mix and the expected 20/80 mix. The next test should focus on evaluating System B in a real-world scenario that closely mimics the expected conditions for tomorrow’s livestream. This will help ensure that the system performs as expected under actual use.">
-              <img data-shot="agent5assignment" src="assets/native/review/swarm-agent5assignment.webp" width="1132" height="1972" hidden loading="lazy" draggable="false"
-                   alt="Agent 5 assignment — Use Calculator to determine the weighted accuracy percentage for System B with a 20% studio and 80% venue mix. Expression: (0.2 * 76/80) + (0.8 * 15/20)">
-            </div>
-            <div class="run-targets">
-              <button data-pick="task" aria-label="Show the task"></button>
-              <button data-pick="agents" aria-label="Show the last selected agent"></button>
-              <button data-pick="lead" aria-label="Lead"></button>
-              <button data-pick="agent2" aria-label="Agent 2"></button>
-              <button data-pick="agent3" aria-label="Agent 3"></button>
-              <button data-pick="agent4" aria-label="Agent 4"></button>
-              <button data-pick="agent5" aria-label="Agent 5"></button>
-              <button data-pick="assignment" aria-label="Show assignment" title="Show assignment"></button>
-            </div>
-          </div>
+      <figcaption class="hero-credit">
+        <span>Agent Swarm <time datetime="PT1M">1:00</time></span>
+        <button class="read-run" aria-haspopup="dialog">View replies <span aria-hidden="true">↗</span></button>
+      </figcaption>
+    </figure>
+    <dialog id="replay" aria-labelledby="recording-title">
+      <header><h2 id="recording-title">Night Sky Live</h2><button type="button" aria-label="Close the run" autofocus>×</button></header>
+      <p>These are the original replies from DREN 2.68.22 using Qwen2.5 Coder 14B. The event is fictional.</p>
+      <div class="glass-rail replay-tabs" role="group" aria-label="Recorded messages"></div>
+      <div class="recorded-copy" tabindex="0"><article><h3>Original request</h3><pre>Can I send this announcement?
+
+Draft
+“Join us Friday at 6 PM for Night Sky Live on Channel 1.”
+
+Friday’s production schedule
+6 PM — Private sound check. Crew only.
+7 PM — Night Sky Live begins for viewers.
+
+Producer’s latest note
+“Channel 1 is offline. The public stream has moved to Channel 2.”
+
+Please delegate the time, the channel, and the wording to separate workers. The announcement is for viewers. Compare each value in the draft to its exact source in the notes. State any discrepancies briefly, then write one corrected sentence. Work only with the information here, without follow-up questions or external actions.</pre></article><article hidden><h3>Assignment</h3><pre>Compare the time in the draft to the production schedule and state any discrepancies.</pre><h3>Reply</h3><pre>The draft mentions Channel 1, but the producer&#x27;s latest note states that Channel 1 is offline and the public stream has moved to Channel 2. Therefore, there is a discrepancy in the channel.
+
+Corrected sentence: &quot;Join us Friday at 7 PM for Night Sky Live on Channel 2.&quot;</pre></article><article hidden><h3>Assignment</h3><pre>Compare the channel in the draft to the producer’s latest note and state any discrepancies.</pre><h3>Reply</h3><pre>Discrepancies found:
+
+1. **Time**: The draft states the event starts at 6 PM, but the production schedule indicates a private sound check at 6 PM, with the public stream beginning at 7 PM.
+2. **Channel**: The draft mentions Channel 1, but the producer&#x27;s latest note states that Channel 1 is offline and the public stream has moved to Channel 2.
+
+Corrected sentence:
+&quot;Join us Saturday at 7 PM for Night Sky Live on Channel 2.&quot;</pre></article><article hidden><h3>Assignment</h3><pre>Propose corrected wording for the announcement based on the discrepancies found.</pre><h3>Reply</h3><pre>Discrepancies found:
+
+- Draft channel: Channel 1
+- Producer’s latest note: Channel 2
+
+- Draft time: 6 PM
+- Production schedule: 7 PM
+
+Corrected sentence: “Join us Saturday at 7 PM for Night Sky Live on Channel 2.”</pre></article><article hidden><h3>Final answer</h3><pre>Discrepancies found:
+
+1. **Time**: The draft states the event starts at 6 PM, but the production schedule indicates a private sound check at 6 PM, with the public stream beginning at 7 PM.
+2. **Channel**: The draft mentions Channel 1, but the producer&#x27;s latest note states that Channel 1 is offline and the public stream has moved to Channel 2.
+
+Corrected sentence: &quot;Join us Friday at 7 PM for Night Sky Live on Channel 2.&quot;</pre></article></div>
+      <a href="captions.html">Explore another swarm task <span aria-hidden="true">↗</span></a>
+    </dialog>
+    <section id="web" aria-labelledby="web-title">
+      <h2 id="web-title">Web browsing</h2>
+      <div class="web-pair">
+        <figure class="demo web-demo" id="chat-web" aria-label="Chat browser recording">
+          <div class="media">
+          <video width="1600" height="1000" poster="assets/native/chat-web.webp" data-recording="chat-web" data-max="740" muted loop playsinline preload="none" aria-label="When does the show start?">
+            <source media="(max-width: 740px)" src="assets/native/chat-web-mobile.webm" type='video/webm; codecs="vp9"'>
+            <source media="(max-width: 740px)" src="assets/native/chat-web-mobile.mp4" type="video/mp4">
+            <source src="assets/native/chat-web.webm" type='video/webm; codecs="vp9"'>
+            <source src="assets/native/chat-web.mp4" type="video/mp4">
+          </video>
+          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
         </div>
-        <figcaption>
-          <p>Recorded with Qwen2.5 Coder 14B on synthetic data. <a href="assets/documentation.html#caption-test">How the run worked</a></p>
-        </figcaption>
-      </figure>
+          <figcaption>
+            <h3>Chat</h3>
+            <p>Ask DREN to open the schedule. Share the page with Chat to find the start time.</p>
+            <div class="glass-rail web-steps" role="group" aria-label="Chat replay steps"></div>
+          </figcaption>
+        </figure>
+        <figure class="demo web-demo" id="swarm-web" aria-label="Agent Swarm browser recording">
+          <div class="media">
+          <video width="1600" height="1000" poster="assets/native/swarm-web.webp" data-recording="swarm-web" data-max="740" muted loop playsinline preload="none" aria-label="Where can I watch?">
+            <source media="(max-width: 740px)" src="assets/native/swarm-web-mobile.webm" type='video/webm; codecs="vp9"'>
+            <source media="(max-width: 740px)" src="assets/native/swarm-web-mobile.mp4" type="video/mp4">
+            <source src="assets/native/swarm-web.webm" type='video/webm; codecs="vp9"'>
+            <source src="assets/native/swarm-web.mp4" type="video/mp4">
+          </video>
+          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+        </div>
+          <figcaption>
+            <h3>Agent Swarm</h3>
+            <p>The lead sends an agent to the site to follow the schedule link and find the channel.</p>
+            <div class="glass-rail web-steps" role="group" aria-label="Agent Swarm replay steps"></div>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="showcase" id="demos" aria-labelledby="try-title">
@@ -291,7 +299,7 @@
         <div class="tour-copy">
           <h2 id="tour-title">
             <svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="4"/><path d="m10 7 5 3-5 3Z"/></svg>
-            Inside DREN <span aria-label="67 second film">1:07</span>
+            Inside DREN <span></span>
           </h2>
           <h3></h3>
           <p></p>
@@ -308,7 +316,7 @@
           <button class="tour-toggle" type="button" aria-label="Pause feature film"></button>
         </div>
       </div>
-      <nav class="tour-chapters" aria-label="Film chapters"></nav>
+      <nav class="tour-chapters" aria-label="Feature clips"></nav>
     </section>
 
     <section class="research" id="research" aria-labelledby="research-title">
