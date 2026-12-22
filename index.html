@@ -267,6 +267,7 @@ Ask one worker to check the start time and a second worker to check the channel.
       <header class="research-intro">
         <h2 id="research-title">Can intelligence improve <em>its own ability to improve?</em></h2>
         <p>Our goal is to develop open-source methods for recursive self-improvement (RSI) that scale to larger models and harder tasks.</p>
+        <p>Most of DREN Labs’ research remains private. We have not yet achieved scalable RSI.</p>
       </header>
       <div class="lab-tour">
         <div class="lab-story">
@@ -292,11 +293,17 @@ Ask one worker to check the start time and a second worker to check the channel.
           </div>
         </figure>
 
-        <div class="lab-story">
-          <h3>Recursive teaching</h3>
-          <p>A model paired Portuguese requests with the same intent. A student learned from those matches and took over as teacher. We repeated this handoff 48 times.</p>
-          <p>We then let the final teacher train a new student, who trained a second student. That second student matched requests with 62.79% accuracy, compared with 53.17% when the original teacher started the chain.</p>
-          <p>We then trained entire language models. Replacing the teacher after round four helped in 13 of 32 small-model trials and 4 of 8 larger trials. Neither comparison showed a clear advantage.</p>
+        <div class="lab-story" id="recursive-teaching">
+          <h3>When Pupils Become Teachers</h3>
+          <p>Can a model get better at teaching its successors? For 48 generations, each student learned to match Portuguese requests and then took over as teacher.</p>
+          <p>After two more handoffs, the second pupil scored <strong>62.79%</strong> against <strong>53.17%</strong> when the original teacher stayed in charge. Continuing to generation 72 showed no clear advantage over keeping the generation 48 teacher.</p>
+          <nav class="evidence" aria-label="When Pupils Become Teachers">
+            <a href="when-pupils-become-teachers.html">Explore results</a>
+            <a href="assets/when-pupils-become-teachers.pdf">Paper (PDF)</a>
+            <a href="assets/teaching-data.zip" download>Experimental Data (ZIP)</a>
+          </nav>
+          <small><time datetime="2026-12-22">December 22, 2026</time><br>Internally evaluated, pending independent replication.</small>
+          <p>In separate tests on whole language models, teacher replacement helped in 13 of 32 small-model trials and 4 of 8 larger trials. Neither comparison showed a clear advantage.</p>
         </div>
         <figure class="lab-shot">
           <div class="demo">
