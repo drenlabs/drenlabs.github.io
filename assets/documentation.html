@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08080B">
   <title>DREN documentation | DREN Labs</title>
-  <meta name="description" content="Explore DREN’s feature clips and four interactive examples for model inspection, tensor values, dataset repair and LoRA settings.">
+  <meta name="description" content="Install the DREN public beta on Windows, macOS or Linux. Explore agent swarms, model inspection, dataset repair and LoRA fine-tuning.">
   <link rel="canonical" href="https://drenlabs.github.io/assets/documentation.html">
   <link rel="icon" href="dren-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="native-gallery.css">
@@ -32,6 +32,8 @@
     h2 a:is(:hover,:focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; }
     strong { color: #fff4fc; font-weight: 580; }
     p a, p strong { white-space: nowrap; }
+    #install { scroll-margin-top: 1em; }
+    #install code { overflow-wrap: anywhere; }
     code { font-size: .88em; color: #f1dcff; }
     kbd { font: inherit; font-weight: 570; color: #fff4fc; }
     footer { border-top: 1px solid #f1d6ff24; }
@@ -50,7 +52,19 @@
       <a href="roadmap.html">Roadmap</a>
     </header>
     <h1>DREN <span>documentation</span></h1>
-    <p>DREN is an experimental desktop app for inspecting language models, preparing training data and working with AI agents. The desktop download isn’t available yet.</p>
+    <p>DREN is an open-source desktop app for inspecting language models, preparing training data and working with AI agents.</p>
+    <section id="install">
+      <h2>Install DREN</h2>
+      <div>
+        <p>DREN 2.68.33 is an unsigned public beta. First install standard <a href="https://www.python.org/downloads/">Python 3.11–3.14</a> with pip and venv. Setup downloads the desktop libraries. You’ll need to add a local model or connect a provider.</p>
+        <p><a href="/downloads/DREN-2.68.33-windows-x64.zip" download>Windows x64 (ZIP)</a><br>Use 64-bit Python with the Python launcher. Extract the whole ZIP into a writable folder. Open <code>DREN.cmd</code> to install and launch. Use the same file to reopen DREN.</p>
+        <p><a href="/downloads/DREN-2.68.33-macos.zip" download>macOS 13+ (ZIP)</a><br>On Apple silicon, use native arm64 Python. Extract the ZIP and open <code>Install DREN.command</code>. After setup, open <code>~/Applications/DREN Public.app</code> in Finder.</p>
+        <p><a href="/downloads/DREN-2.68.33-linux-x86_64.tar.gz" download>Linux x86-64 (TAR.GZ)</a><br>Use a graphical desktop with glibc 2.34 or later. Extract to a permanent folder and run <code>./install-linux.sh</code> there. Open DREN (Public Beta) from your app menu or run <code>./run-linux.sh</code>.</p>
+        <p><strong>DREN Live</strong> supports view-only Guide on macOS. Screen sharing is unavailable on Windows. On Linux, use <code>./install-linux.sh --live</code> for optional desktop sharing with system PyGObject, GStreamer, PipeWire and a screen sharing portal.</p>
+        <p>These packages still need testing on Windows and macOS. If your system blocks setup, keep its protections enabled and report the message on <a href="https://discord.gg/EWHa7p6uqk">Discord</a>.</p>
+        <p><a href="/downloads/DREN-2.68.33-source.zip" download>Source code (ZIP)</a> under <a href="product-license.txt">GPL-3.0-only</a>. Use the <a href="/downloads/SHA256SUMS.txt">SHA-256 checksums</a> to verify your download.</p>
+      </div>
+    </section>
     <section>
       <h2>Getting started</h2>
       <div>
