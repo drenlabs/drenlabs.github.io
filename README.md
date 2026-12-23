@@ -2,7 +2,7 @@
 
 [DREN](https://drenlabs.github.io/) is an open-source desktop app for AI agents, model inspection and fine-tuning. The [DREN Labs demos](https://drenlabs.github.io/#demos) let you inspect Qwen3-4B, search its tensors, repair a JSONL dataset and configure LoRA adapters.
 
-[Download the 2.68.33 public beta](https://drenlabs.github.io/#downloads) for Windows x64, Apple silicon Macs or Linux x86-64. Setup requires Python 3.11–3.14 and internet access. Read the [setup guide](https://drenlabs.github.io/assets/documentation.html#install) or download the [GPL-3.0-only desktop source](https://drenlabs.github.io/downloads/DREN-2.68.33-source.zip).
+[Download the 2.68.33 public beta](https://drenlabs.github.io/#downloads) for Windows x64, Apple silicon Macs or Linux x86-64. Setup requires Python 3.11–3.14 and internet access. Read the [setup guide](https://drenlabs.github.io/assets/documentation.html#install) or download the [GPL-3.0-only desktop source](https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/DREN-2.68.33-source.zip).
 
 The previews glide continuously from left to right. Interact with a demo to hold it in place, or swipe to browse. Hover over a recording or tap **Try it** to explore its controls. Move away from the preview, press Escape or choose **Back to video** to resume. Use Enter to try a focused demo and Space to pause or resume its recording. With reduced motion enabled, all four demos appear in a static grid and the recordings start paused.
 
