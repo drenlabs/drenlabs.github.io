@@ -5,41 +5,69 @@
 #terminal code { overflow-wrap:anywhere }
 #terminal-install { color:#f4ecf9; font-size:16px; line-height:1.4; letter-spacing:-.01em; padding:16px 0; }
 #terminal #terminal-install { padding:20px 0 }
-#download-info #terminal-install { border-bottom:1px solid #e9dcff29 }
-#download-info .install-modes {
-  position:relative; isolation:isolate; display:flex; gap:4px;
-  padding:4px; margin:0 0 5px; border-radius:15px;
-  background:#0b08134d; box-shadow:inset 0 0 0 1px #fff1;
+/* Keep the switch under the pointer as Linux reveals its extra controls. */
+#download-info:has(.install-modes:not([hidden])) {
+  --top:max(16px, 50dvh - 306px);
+  margin-block:var(--top) auto;
+  max-height:calc(100dvh - var(--top) - 16px);
+  scrollbar-width:thin; scrollbar-color:#a990b971 transparent;
 }
-#download-info .install-modes[hidden] { display:none }
-.install-modes::before {
-  content:""; position:absolute; z-index:-1; inset:4px auto 4px 4px;
-  width:calc(50% - 6px); border-radius:11px;
-  box-shadow:inset 0 1px #fff3,inset 0 0 0 1px #f1deff24,0 1px 8px #0803114f;
-  background:linear-gradient(120deg,#f0d9ff21,#b89aea29);
+#download-info #terminal-install { border-bottom:1px solid #e9dcff29; padding:12px 0 }
+#download-info #terminal-install:has(#terminal-distro:not([hidden])) pre {
+  max-height:clamp(96px, 100dvh - var(--top) - 654px, 192px);
 }
-.install-modes:has(button:last-child[aria-pressed=true])::before {transform:translateX(calc(100% + 4px))}
-.install-modes button, .shell-copy {
-  cursor:pointer; color:#c7bbd0; border:0; background:transparent;
+.install-tabs {
+  --cols:2;
+  display:grid; grid-template-columns:repeat(var(--cols), minmax(0,1fr)); grid-auto-rows:1fr;
+  position:relative; isolation:isolate; border-radius:18px;
+  background:#0f0e14a0;
+  box-shadow:inset 0 0 0 1px #403c4e96,inset 0 1px 4px #05041157,0 1px 0 #ffffff0d;
+  touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+}
+#terminal-platform, #terminal-distro { --cols:3 }
+#terminal-distro { --rows:4; margin-top:8px }
+.install-tabs i {
+  position:absolute; left:0; top:0; z-index:-1; pointer-events:none;
+  width:calc(100% / var(--cols)); height:calc(100% / var(--rows, 1)); transform:translate(0,0);
+}
+.install-tabs i::before, .install-tabs i::after {
+  content:""; position:absolute; inset:3px; border-radius:15px;
+}
+.install-tabs i::before {
+  backdrop-filter:blur(8px) saturate(150%);
+  background:radial-gradient(ellipse 72% 18% at 28% 0%,#faf1ff35,transparent),
+    linear-gradient(145deg, #4e4371f7, #393056eb 48%, #322c48d2);
+  box-shadow:inset 0 1px 3px #eeeaff24,0 2px 5px #08031166;
+}
+.install-tabs i::after {
+  padding:1px;
+  background:linear-gradient(145deg,#f7f8ff91,#dfd6fc55 46%,#a994ef78);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+.install-tabs button, .shell-copy {
+  cursor:pointer; color:#bebacb; border:0; background:transparent;
   display:inline-flex; align-items:center; justify-content:center; gap:6px;
   font:inherit; font-weight:550; font-size:15px; letter-spacing:-.01em;
-  padding:0 8px; min-height:40px; border-radius:11px;
+  padding:0 8px; min-height:40px; border-radius:15px;
 }
-.install-modes button { flex:1; }
+.install-tabs button { padding:6px 3px; min-height:46px; line-height:1.15 }
+.install-tabs button small { display:block; font-size:12px; font-weight:450; color:#c9c1d9; margin-top:2px }
+#terminal-platform button { min-height:55px }
+#terminal-distro button { min-height:46px; font-size:14px }
+@media (max-width:500px) {
+  #download-info:has(.install-modes:not([hidden])) { --top:max(16px, 50dvh - 340px) }
+}
+@media (max-width:365px) {
+  #terminal-platform button { font-size:14px }
+  #terminal-distro { --cols:2; --rows:6 }
+}
 #download-info .install-modes svg { width:17px; height:17px }
-.install-modes button:is([aria-pressed=true],:hover) { color:white }
-#download-info .platforms {border-top:0}
-#terminal-install :is(button,pre,select,summary):focus-visible, .install-modes button:focus-visible { outline:2px solid #f7bbf4; outline-offset:2px }
-#terminal-install label { display:block; color:#dfd5e5; font-size:14px; margin-bottom:6px }
-.shell-picker { position:relative }
-.shell-picker select {
-  display:block; appearance:none; color-scheme:dark;
-  width:100%; min-height:44px; padding:9px 38px 9px 13px;
-  background:#ffffff0a; border:1px solid #f9defa38; border-radius:12px;
-  font:inherit; color:#fff; cursor:pointer; font-weight:520; text-overflow:ellipsis;
-}
-.shell-picker option, .shell-picker optgroup { background:#211c27; color:#fff }
-#terminal-install .shell-picker svg { position:absolute; width:18px; height:18px; top:calc(50% - 9px); right:12px; pointer-events:none }
+.install-tabs button:is([aria-pressed=true],:hover,.under-lens) { color:#f4f2fa }
+.install-tabs [aria-pressed=true] small { color:#e0d5f9 }
+.install-tabs.dragging button { cursor:grabbing }
+#download-info .platforms { border-top:0 }
+#terminal-install :is(button,pre,summary):focus-visible, .install-modes button:focus-visible { outline:2px solid #f7bbf4; outline-offset:-2px }
 #terminal-install svg { width:17px; height:17px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; fill:none }
 #terminal-install p { margin:9px 0 12px; font-size:14px; line-height:1.4; color:#d6cddd; text-wrap:pretty }
 .shell-block { position:relative; background:#07050b94; border:1px solid #eadcfa24; border-radius:15px; overflow:hidden }
@@ -63,9 +91,14 @@
 .shell-deps summary { font-size:15px; cursor:pointer; color:#f6c3ef; padding:8px 0 }
 #terminal-install .shell-deps p { margin:2px 0 8px }
 @media (prefers-reduced-motion:no-preference) {
-  .install-modes::before {transition:transform .32s cubic-bezier(.2,.76,.14,1)}
-  .install-modes button {transition:color .2s}
+  .install-tabs i::before, .install-tabs i::after, .install-tabs button span {
+    transition:inset .15s cubic-bezier(.333,1,.667,1), filter .15s, transform .15s ease-out;
+  }
+  .install-tabs.dragging i::before, .install-tabs.dragging i::after { inset:1.5px; filter:brightness(1.16) }
+  .install-tabs .under-lens span { transform:scale(1.08) }
+  #download-info :is(.platforms,#terminal-install), #terminal-distro { animation:install-reveal .16s ease-out }
+  @keyframes install-reveal { from { opacity:0 } }
 }
 @media (forced-colors:active) {
-  .install-modes button[aria-pressed=true] {outline:1px solid Highlight}
+  .install-tabs button[aria-pressed=true] {outline:2px solid Highlight; outline-offset:-3px}
 }

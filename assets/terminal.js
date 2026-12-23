@@ -70,28 +70,135 @@
       <pre tabindex="0" aria-label="${title} command"><code></code></pre>
       <div class="shell-status" role="status"></div>
     </div>`;
+  // DREN's Obsidian selector. The lens moves independently of the selection,
+  // so dragging across the grid never changes the command until release.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function glassTabs(rail, initial, change) {
+    const tabs = Array.from(rail.querySelectorAll('button'));
+    const lens = document.createElement('i');
+    lens.setAttribute('aria-hidden', 'true');
+    rail.prepend(lens);
+    let selected = initial, gesture, animation;
+    const columns = () => Math.round(rail.clientWidth / tabs[0].offsetWidth);
+    function align(animate) {
+      const button = tabs[selected];
+      if (!button.offsetWidth) return;
+      const x = button.offsetLeft, y = button.offsetTop;
+      const current = animate && !reduced.matches ? new DOMMatrix(getComputedStyle(lens).transform) : null;
+      animation?.cancel();
+      lens.style.transform = `translate(${x}px,${y}px)`;
+      if (!current) return;
+      const dx = x - current.e, dy = y - current.f;
+      if (!dx && !dy) return;
+      // Give the leading edge a head start, then let the far edge catch up.
+      const frames = [0, .25, .5, .75, 1].map(p => {
+        const lead = Math.min(9, Math.abs(dx) * .07) * 4 * p * (1 - p);
+        const left = current.e + dx * p + Math.sign(dx) * lead / 2;
+        const top = current.f + dy * p;
+        const width = 1 + (current.a - 1) * (1 - p) + lead / button.offsetWidth;
+        return {transform:`translate(${left}px,${top}px) scaleX(${width})`};
+      });
+      animation = lens.animate(frames, {duration:190, easing:'cubic-bezier(.333,1,.667,1)'});
+    }
+    function select(index, initialize = false) {
+      selected = index;
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-pressed', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+      align(!initialize);
+      if (!initialize) change(tabs[index]);
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { if (i !== selected) select(i); });
+      tab.addEventListener('keydown', e => {
+        const cols = columns();
+        const step = cols === tabs.length ? 1 : cols;
+        const next = {ArrowLeft:i-1, ArrowRight:i+1, ArrowUp:i-step, ArrowDown:i+step,
+                      Home:0, End:tabs.length-1}[e.key];
+        if (next == null || gesture) return;
+        e.preventDefault();
+        select((next + tabs.length) % tabs.length);
+        tabs[selected].focus({preventScroll:true});
+      });
+    });
+    rail.addEventListener('pointerdown', e => {
+      const tab = e.target.closest('button');
+      if (!tab || gesture || e.button !== 0 || !e.isPrimary) return;
+      rail.setPointerCapture(e.pointerId);
+      gesture = {id:e.pointerId, tab, x:e.clientX, y:e.clientY};
+    });
+    const hit = e => document.elementFromPoint(e.clientX, e.clientY)?.closest('button');
+    rail.addEventListener('pointermove', e => {
+      if (gesture?.id !== e.pointerId) return;
+      const {tab} = gesture;
+      const dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
+      if (!gesture.moving && Math.hypot(dx, dy) < 9) return;
+      gesture.moving = true;
+      animation?.cancel();
+      const x = Math.max(0, Math.min(rail.clientWidth - tab.offsetWidth, tab.offsetLeft + dx));
+      const y = Math.max(0, Math.min(rail.clientHeight - tab.offsetHeight, tab.offsetTop + dy));
+      rail.classList.add('dragging');
+      lens.style.transform = `translate(${x}px,${y}px)`;
+      const over = hit(e);
+      tabs.forEach(t => t.classList.toggle('under-lens', t === over));
+    });
+    function end(e, apply = false) {
+      if (!gesture || (e.pointerId != null && gesture.id !== e.pointerId)) return;
+      const id = gesture.id;
+      gesture = null;
+      if (rail.hasPointerCapture(id)) rail.releasePointerCapture(id);
+      rail.classList.remove('dragging');
+      tabs.forEach(t => t.classList.remove('under-lens'));
+      const next = apply ? tabs.indexOf(hit(e)) : -1;
+      if (next >= 0 && next !== selected) select(next);
+      else align(true);
+      if (next >= 0) tabs[selected].focus({preventScroll:true});
+    }
+    rail.addEventListener('pointerup', e => end(e, true));
+    rail.addEventListener('pointercancel', end);
+    rail.addEventListener('lostpointercapture', end);
+    window.addEventListener('blur', end);
+    window.addEventListener('keydown', e => {
+      if (gesture && e.key === 'Escape') {
+        e.preventDefault();
+        end(e);
+      }
+    });
+    new ResizeObserver(() => align(false)).observe(rail);
+    select(initial, true);
+    return select;
+  }
+
+  const systems = [
+    ['windows', 'Windows', 'x64'],
+    ['macos', 'macOS', 'Apple silicon'],
+    ['linux', 'Linux', 'x86-64'],
+  ];
+  const distributions = [
+    ['linux', 'Generic'],
+    ['ubuntu', 'Ubuntu', '24.04 / 26.04', 'apt'],
+    ['debian', 'Debian', '12 / 13', 'apt'],
+    ['mint', 'Linux Mint', '22', 'apt'],
+    ['pop', 'Pop!_OS', '24.04', 'apt'],
+    ['zorin', 'Zorin OS', '18', 'apt'],
+    ['fedora', 'Fedora', '43 / 44', 'fedora'],
+    ['fedora45', 'Fedora', '45', 'fedora45'],
+    ['arch', 'Arch Linux', '', 'pacman'],
+    ['manjaro', 'Manjaro', '', 'pacman'],
+    ['endeavour', 'EndeavourOS', '', 'pacman'],
+    ['opensuse', 'openSUSE', 'Tumbleweed', 'zypper'],
+  ];
+  const options = list => list.map(([key, name, detail, deps]) => `
+    <button type="button" value="${key}" data-deps="${deps || ''}">
+      <span>${name}${detail ? ` <small>${detail}</small>` : ''}</span>
+    </button>`).join('');
   mount.innerHTML = `
-    <label for="terminal-platform">System or Linux distribution</label>
-    <div class="shell-picker">
-      <select id="terminal-platform">
-        <option value="windows">Windows x64</option>
-        <option value="macos">macOS (Apple silicon)</option>
-        <option value="linux">Linux x86-64</option>
-        <optgroup label="Linux distributions">
-          <option value="ubuntu" data-deps="apt">Ubuntu 24.04 / 26.04</option>
-          <option value="debian" data-deps="apt">Debian 12 / 13</option>
-          <option value="mint" data-deps="apt">Linux Mint 22</option>
-          <option value="pop" data-deps="apt">Pop!_OS 24.04</option>
-          <option value="zorin" data-deps="apt">Zorin OS 18</option>
-          <option value="fedora" data-deps="fedora">Fedora 43 / 44</option>
-          <option value="fedora45" data-deps="fedora45">Fedora 45</option>
-          <option value="arch" data-deps="pacman">Arch Linux</option>
-          <option value="manjaro" data-deps="pacman">Manjaro</option>
-          <option value="endeavour" data-deps="pacman">EndeavourOS</option>
-          <option value="opensuse" data-deps="zypper">openSUSE Tumbleweed</option>
-        </optgroup>
-      </select>
-      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+    <div id="terminal-platform" class="install-tabs" role="group" aria-label="Operating system">
+      ${options(systems)}
+    </div>
+    <div id="terminal-distro" class="install-tabs" role="group" aria-label="Linux distribution" hidden>
+      ${options(distributions)}
     </div>
     <p class="shell-guide"></p>
     <details class="shell-deps" hidden>
@@ -100,12 +207,13 @@
       ${block('shell-packages', 'Prerequisites')}
     </details>
     ${block('shell-main', 'Install')}`;
-  const picker = mount.querySelector('select');
+  const picker = mount.querySelector('#terminal-platform');
+  const distros = mount.querySelector('#terminal-distro');
   const main = mount.querySelector('#shell-main');
   const deps = mount.querySelector('details');
   const hint = mount.querySelector('.shell-guide');
   const platform = navigator.userAgentData?.platform || navigator.platform || '';
-  picker.value = /Win/i.test(platform) ? 'windows' : /Mac/i.test(platform) ? 'macos' : 'linux';
+  const defaultSystem = /Win/i.test(platform) ? 0 : /Mac/i.test(platform) ? 1 : 2;
 
   function reset(box) {
     clearTimeout(box.timer);
@@ -114,20 +222,20 @@
     box.querySelector('pre').scrollTo(0, 0);
   }
   function showCommands() {
-    const family = picker.selectedOptions[0].dataset.deps;
-    const target = family ? 'linux' : picker.value;
+    const target = picker.querySelector('[aria-pressed=true]').value;
+    distros.hidden = target !== 'linux';
+    const family = distros.hidden ? '' : distros.querySelector('[aria-pressed=true]').dataset.deps;
     const python314 = family === 'fedora45' || family === 'zypper';
     const shell = {windows:'PowerShell',macos:'Terminal',linux:'Bash'}[target];
     const advice = {
       windows: 'Use 64-bit Python and the Python launcher.',
       macos: 'Use native arm64 Python on macOS 13 or later.',
-      linux: 'Choose your distro above for package commands.',
+      linux: 'Requires glibc 2.34 or newer.',
     };
     let message = advice[target];
-    if (family) message = 'Requires x86-64 and glibc 2.34 or newer.';
     if (python314) message = 'Setup uses Python 3.14 on x86-64.';
     if (family === 'pacman') message = 'Check that python3 is version 3.11–3.14 first.';
-    hint.textContent = message + ' Paste the full block into ' + shell + '.';
+    hint.textContent = message;
     deps.open = false;
     deps.hidden = !family;
     deps.querySelector('code').textContent = prerequisites[family] || '';
@@ -137,7 +245,8 @@
       : commands[target];
     mount.querySelectorAll('.shell-block').forEach(reset);
   }
-  picker.addEventListener('change', showCommands);
+  glassTabs(picker, defaultSystem, showCommands);
+  glassTabs(distros, 0, showCommands);
   showCommands();
 
   for (const box of mount.querySelectorAll('.shell-block')) {
@@ -178,24 +287,20 @@
   }
   if (!dialog?.showModal) return;
   const modes = dialog.querySelector('.install-modes');
-  const [files, terminal] = modes.querySelectorAll('button');
-  function switchMode(useTerminal) {
-    files.setAttribute('aria-pressed', String(!useTerminal));
-    terminal.setAttribute('aria-pressed', String(useTerminal));
+  modes.hidden = false;
+  const switchMode = glassTabs(modes, 0, button => {
+    const useTerminal = button.getAttribute('aria-controls') === mount.id;
     dialog.querySelector('.platforms').hidden = useTerminal;
     mount.hidden = !useTerminal;
     dialog.scrollTop = 0;
-  }
-  modes.hidden = false;
-  files.addEventListener('click', () => switchMode(false));
-  terminal.addEventListener('click', () => switchMode(true));
+  });
   dialog.addEventListener('close', () => {
-    switchMode(false);
+    switchMode(0);
     if (location.hash === '#terminal') history.replaceState(null, '', location.pathname + location.search);
   });
   function openTerminal() {
     if (location.hash !== '#terminal') return;
-    switchMode(true);
+    switchMode(1);
     if (!dialog.open) dialog.showModal();
   }
   window.addEventListener('hashchange', openTerminal);
