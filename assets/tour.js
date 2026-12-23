@@ -21,9 +21,9 @@
     {
       "title": "Swarm Capacity",
       "text": "Set the agent limit to fit your model and available memory.",
-      "duration": 13.633,
-      "mp4": "assets/native/agent-swarm.mp4?v=a267e49151",
-      "webm": "assets/native/agent-swarm.webm?v=e40d602bbd",
+      "duration": 14.733,
+      "mp4": "assets/native/agent-swarm.mp4?v=0c1808850f",
+      "webm": "assets/native/agent-swarm.webm?v=226151e8ce",
       "webp": "assets/native/agent-swarm.webp?v=132b1bd686"
     },
     {
