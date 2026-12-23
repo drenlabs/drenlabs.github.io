@@ -99,10 +99,10 @@
   <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
   <script defer src="assets/measurements.js?v=ead0878119"></script>
   <script defer src="assets/explore.js?v=ec8dbb6b72"></script>
-  <script defer src="assets/native-gallery.js?v=543e7ab7e9"></script>
+  <script defer src="assets/native-gallery.js?v=b5e82d05ca"></script>
   <script defer src="assets/glass-controls.js?v=6786350d19"></script>
   <script defer src="assets/showtime.js?v=0ab788cef9"></script>
-  <link rel="stylesheet" href="assets/showtime.css?v=d0f8dd9335">
+  <link rel="stylesheet" href="assets/showtime.css?v=ff2e083073">
 </head>
 <body>
   <main>
@@ -166,26 +166,10 @@ Night Sky Live | Friday | 7 PM | Channel 2
 Ask one worker to check the start time and a second worker to check the channel. Compare the draft against the official listing. Return the corrected announcement in one sentence using the listing exactly. Use only the information above. No questions or external actions.</pre></article><article hidden><h3>Assignment</h3><pre>Check the start time of the Night Sky Live event.</pre><h3>Reply</h3><pre>Watch Night Sky Live on Friday at 7 PM on Channel 2.</pre></article><article hidden><h3>Assignment</h3><pre>Check the channel number for the Night Sky Live event.</pre><h3>Reply</h3><pre>Watch Night Sky Live on Friday at 7 PM on Channel 2.</pre></article><article hidden><h3>Assignment</h3><pre>Check the start time of the Night Sky Live event.</pre><h3>Reply</h3><pre>Watch Night Sky Live on Friday at 7 PM on Channel 2.</pre></article><article hidden><h3>Final answer</h3><pre>Watch Night Sky Live on Friday at 7 PM on Channel 2.</pre></article></div>
       <a href="captions.html">See the illustrated caption study <span aria-hidden="true">↗</span></a>
     </dialog>
-    <section id="web" aria-labelledby="web-title">
-      <h2 id="web-title">Web browsing</h2>
-      <p class="web-intro">Chat and Agent Swarm can both open websites and follow links.</p>
-      <figure class="demo web-demo" id="swarm-web" aria-label="Agent Swarm browser recording">
-        <div class="media">
-          <video width="1980" height="1200" poster="assets/native/swarm-web.webp?v=ce82f675b9" data-recording="swarm-web" muted loop playsinline preload="none" aria-label="An agent follows the schedule link to find the livestream channel">
-            <source src="assets/native/swarm-web.webm?v=d2a40e0a26" type='video/webm; codecs="vp9"'>
-            <source src="assets/native/swarm-web.mp4?v=03e356bd1a" type="video/mp4">
-          </video>
-          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-        </div>
-        <figcaption>
-          <p>Where can I watch Night Sky Live?</p>
-          <div class="glass-rail web-steps" role="group" aria-label="Web browsing replay steps"></div>
-        </figcaption>
-      </figure>
-    </section>
 
     <section class="showcase" id="demos" aria-labelledby="try-title">
       <h2 id="try-title">Try DREN</h2>
+      <p class="demo-intro">All four demos run in your browser with sample data.</p>
       <div class="gallery" role="group" aria-label="Interactive demos" aria-roledescription="carousel">
         <figure class="demo" id="inspect" data-film="inspect">
           <div class="media">
@@ -195,7 +179,7 @@ Ask one worker to check the start time and a second worker to check the channel.
             </video>
             <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
           </div>
-          <figcaption><h3 id="inspect-name">Model inspection</h3><p>Change one word and compare predictions.</p></figcaption>
+          <figcaption><h3 id="inspect-name">Model inspection</h3><p>Change one word and see what the model predicts next.</p></figcaption>
           <noscript><a href="assets/native/inspect-card.mp4?v=764b43f80d">Open the recording</a></noscript>
         </figure>
         <figure class="demo" id="tensors" data-film="tensors">
@@ -206,7 +190,7 @@ Ask one worker to check the start time and a second worker to check the channel.
             </video>
             <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
           </div>
-          <figcaption><h3 id="tensors-name">Tensor explorer</h3><p>Read individual weights from an attention layer.</p></figcaption>
+          <figcaption><h3 id="tensors-name">Tensor explorer</h3><p>Search by layer and inspect individual weights.</p></figcaption>
           <noscript><a href="assets/native/tensors-card.mp4?v=13f32a7f63">Open the recording</a></noscript>
         </figure>
         <figure class="demo" id="dataset-doctor" data-film="doctor">
@@ -217,7 +201,7 @@ Ask one worker to check the start time and a second worker to check the channel.
             </video>
             <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
           </div>
-          <figcaption><h3 id="doctor-name">Dataset Doctor</h3><p>Repair a broken entry and remove a duplicate.</p></figcaption>
+          <figcaption><h3 id="doctor-name">Dataset Doctor</h3><p>Fix a broken training example and remove a duplicate.</p></figcaption>
           <noscript><a href="assets/native/doctor-card.mp4?v=91cc4c7d07">Open the recording</a></noscript>
         </figure>
         <figure class="demo" id="fine-tuning" data-film="tune">
@@ -228,7 +212,7 @@ Ask one worker to check the start time and a second worker to check the channel.
             </video>
             <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
           </div>
-          <figcaption><h3 id="tune-name">LoRA fine-tuning</h3><p>See how rank affects trainable parameters.</p></figcaption>
+          <figcaption><h3 id="tune-name">LoRA fine-tuning</h3><p>Adjust the rank to see how many weights you’d train.</p></figcaption>
           <noscript><a href="assets/native/tune-card.mp4?v=79693a60f9">Open the recording</a></noscript>
         </figure>
       </div>
@@ -244,6 +228,24 @@ Ask one worker to check the start time and a second worker to check the channel.
       </header>
       <div class="expanded-app" data-interactive></div>
     </dialog>
+
+    <section id="web" aria-labelledby="web-title">
+      <h2 id="web-title">Web browsing</h2>
+      <p class="web-intro">Chat and Agent Swarm can open websites and follow links to check a livestream schedule.</p>
+      <figure class="demo web-demo" id="swarm-web" aria-label="Agent Swarm browser recording">
+        <div class="media">
+          <video width="1980" height="1200" poster="assets/native/swarm-web.webp?v=ce82f675b9" data-recording="swarm-web" muted loop playsinline preload="none" aria-label="An agent follows the schedule link to find the livestream channel">
+            <source src="assets/native/swarm-web.webm?v=d2a40e0a26" type='video/webm; codecs="vp9"'>
+            <source src="assets/native/swarm-web.mp4?v=03e356bd1a" type="video/mp4">
+          </video>
+          <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+        </div>
+        <figcaption>
+          <p>Where can I watch Night Sky Live?</p>
+          <div class="glass-rail web-steps" role="group" aria-label="Web browsing replay steps"></div>
+        </figcaption>
+      </figure>
+    </section>
 
     <section class="tour" id="tour" aria-labelledby="tour-title" hidden>
       <div class="tour-stage">
@@ -341,7 +343,7 @@ Ask one worker to check the start time and a second worker to check the channel.
       <a href="assets/documentation.html">Documentation</a>
       <a href="#research">Research</a>
       <a href="assets/roadmap.html">Roadmap</a>
-      <a href="https://discord.gg/EWHa7p6uqk" aria-label="Community on Discord">Community</a>
+      <a href="https://discord.gg/EWHa7p6uqk" aria-label="Join the DREN community on Discord">Discord</a>
       <a href="https://www.youtube.com/@DRENLabsAI">YouTube</a>
       <a href="assets/product-license.txt" aria-label="Licensing for DREN">Licensing</a>
     </nav>
