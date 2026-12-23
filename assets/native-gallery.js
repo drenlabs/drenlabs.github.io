@@ -337,40 +337,41 @@ for (const card of cards) {
   syncCard(card);
 }
 
-// Move one complete demo at a time. Native snapping also handles swipes and
-// trackpads. At the end, recycle only a card already outside the viewport.
+// Bring one complete demo in from the left. Keep native snapping for swipes.
 function installDemoCarousel() {
   let timer;
   let visible = false;
-  let hovering = false;
+  let overAction = false;
   let touching = false;
-  const dwell = 5500;
+  let dwell = 2200;
+  gallery.dataset.rotate = '';
   function ready() {
     return visible && !reducedMotion.matches && !document.hidden && pageActive &&
-      !hovering && !touching && !activeDemo && !document.querySelector('dialog[open]') &&
-      !gallery.matches(':focus-within') && !gallery.querySelector(':target');
+      !overAction && !touching && !activeDemo && !document.querySelector('dialog[open]') &&
+      !gallery.matches(':focus-visible') && !gallery.querySelector(':focus-visible, :target');
   }
-  function schedule(delay = dwell) {
+  function schedule() {
     clearTimeout(timer);
-    if (ready()) timer = setTimeout(advance, delay);
+    if (ready()) timer = setTimeout(advance, dwell);
   }
   function advance() {
     if (!ready()) return;
     const [first, second] = gallery.children;
     const stride = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    const max = gallery.scrollWidth - gallery.clientWidth;
-    if (max < stride - 1) return;
-    const end = gallery.scrollLeft >= max - 1;
-    if (end) {
-      // Preserve focus, demo edits and playheads. No duplicate controls or videos.
-      if (gallery.moveBefore) gallery.moveBefore(first, null);
+    if (gallery.scrollWidth - gallery.clientWidth < stride - 1) return;
+    dwell = 4600;
+    const next = Math.max(0, gallery.scrollLeft - stride);
+    if (gallery.scrollLeft <= 1) {
+      // Place the offscreen card just left of the viewport without moving the
+      // visible cards. Reuse the original controls, edits and video playheads.
+      const last = gallery.lastElementChild;
+      if (gallery.moveBefore) gallery.moveBefore(last, first);
       else {
-        gallery.append(first);
+        gallery.prepend(last);
         updateCards();
       }
-      gallery.scrollLeft = max - stride;
+      gallery.scrollLeft = stride;
     }
-    const next = end ? max : gallery.scrollLeft + stride;
     requestAnimationFrame(() => {
       if (ready()) gallery.scrollTo({left: next, behavior: 'smooth'});
     });
@@ -378,12 +379,16 @@ function installDemoCarousel() {
   }
   new IntersectionObserver(entries => {
     visible = entries.at(-1).intersectionRatio >= .32;
+    if (visible) dwell = 2200;
     schedule();
   }, {threshold:[0, .32]}).observe(gallery);
-  gallery.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'touch' && !hovering) { hovering = true; schedule(); }
-  }, {passive:true});
-  gallery.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+  // Leave time to click the action even after leaving the live preview.
+  for (const action of gallery.querySelectorAll('.demo-action')) {
+    action.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') { overAction = true; schedule(); }
+    });
+    action.addEventListener('pointerleave', () => { overAction = false; schedule(); });
+  }
   gallery.addEventListener('pointerdown', () => { touching = true; schedule(); }, {passive:true});
   function release() {
     if (!touching) return;
