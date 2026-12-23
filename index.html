@@ -99,10 +99,10 @@
   <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
   <script defer src="assets/measurements.js?v=ead0878119"></script>
   <script defer src="assets/explore.js?v=ec8dbb6b72"></script>
-  <script defer src="assets/native-gallery.js?v=b5e82d05ca"></script>
+  <script defer src="assets/native-gallery.js?v=7dbf850452"></script>
   <script defer src="assets/glass-controls.js?v=6786350d19"></script>
   <script defer src="assets/showtime.js?v=0ab788cef9"></script>
-  <link rel="stylesheet" href="assets/showtime.css?v=ff2e083073">
+  <link rel="stylesheet" href="assets/showtime.css?v=8eb6b69cab">
 </head>
 <body>
   <main>
@@ -171,50 +171,52 @@ Ask one worker to check the start time and a second worker to check the channel.
       <h2 id="try-title">Try DREN</h2>
       <p class="demo-intro">All four demos run in your browser with sample data.</p>
       <div class="gallery" role="group" aria-label="Interactive demos" aria-roledescription="carousel">
-        <figure class="demo" id="inspect" data-film="inspect">
-          <div class="media">
-            <video width="1440" height="900" poster="assets/native/inspect-card.webp?v=30b0eef454" aria-labelledby="inspect-name" aria-description="Inspect token probabilities and layers for a recorded Qwen3-4B response." muted loop playsinline preload="none">
-              <source src="assets/native/inspect-card.webm?v=4551cd9130" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/inspect-card.mp4?v=764b43f80d" type="video/mp4">
-            </video>
-            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-          </div>
-          <figcaption><h3 id="inspect-name">Model inspection</h3><p>Change one word and see what the model predicts next.</p></figcaption>
-          <noscript><a href="assets/native/inspect-card.mp4?v=764b43f80d">Open the recording</a></noscript>
-        </figure>
-        <figure class="demo" id="tensors" data-film="tensors">
-          <div class="media">
-            <video width="1440" height="900" poster="assets/native/tensors-card.webp?v=13dd6357be" aria-labelledby="tensors-name" aria-description="Find tensors by name and inspect samples of decoded weights from the first layer." muted loop playsinline preload="none">
-              <source src="assets/native/tensors-card.webm?v=fcf9f9d3fd" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/tensors-card.mp4?v=13f32a7f63" type="video/mp4">
-            </video>
-            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-          </div>
-          <figcaption><h3 id="tensors-name">Tensor explorer</h3><p>Search by layer and inspect individual weights.</p></figcaption>
-          <noscript><a href="assets/native/tensors-card.mp4?v=13f32a7f63">Open the recording</a></noscript>
-        </figure>
-        <figure class="demo" id="dataset-doctor" data-film="doctor">
-          <div class="media">
-            <video width="1440" height="900" poster="assets/native/doctor-card.webp?v=1b9bbdfca5" aria-labelledby="doctor-name" aria-description="Repair a malformed JSONL record and review a duplicate in a sample training dataset." muted loop playsinline preload="none">
-              <source src="assets/native/doctor-card.webm?v=badc92c1c3" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/doctor-card.mp4?v=91cc4c7d07" type="video/mp4">
-            </video>
-            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-          </div>
-          <figcaption><h3 id="doctor-name">Dataset Doctor</h3><p>Fix a broken training example and remove a duplicate.</p></figcaption>
-          <noscript><a href="assets/native/doctor-card.mp4?v=91cc4c7d07">Open the recording</a></noscript>
-        </figure>
-        <figure class="demo" id="fine-tuning" data-film="tune">
-          <div class="media">
-            <video width="1440" height="900" poster="assets/native/tune-card.webp?v=de3928f0c5" aria-labelledby="tune-name" aria-description="Change the adapter rank and compare the trainable parameter counts." muted loop playsinline preload="none">
-              <source src="assets/native/tune-card.webm?v=fc2b6e8dd4" type='video/webm; codecs="vp9"'>
-              <source src="assets/native/tune-card.mp4?v=79693a60f9" type="video/mp4">
-            </video>
-            <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
-          </div>
-          <figcaption><h3 id="tune-name">LoRA fine-tuning</h3><p>Adjust the rank to see how many weights you’d train.</p></figcaption>
-          <noscript><a href="assets/native/tune-card.mp4?v=79693a60f9">Open the recording</a></noscript>
-        </figure>
+        <div class="demo-track">
+          <figure class="demo" id="inspect" data-film="inspect">
+            <div class="media">
+              <video width="1440" height="900" poster="assets/native/inspect-card.webp?v=30b0eef454" aria-labelledby="inspect-name" aria-description="Inspect token probabilities and layers for a recorded Qwen3-4B response." muted loop playsinline preload="none">
+                <source src="assets/native/inspect-card.webm?v=4551cd9130" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/inspect-card.mp4?v=764b43f80d" type="video/mp4">
+              </video>
+              <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+            </div>
+            <figcaption><h3 id="inspect-name">Model inspection</h3><p>Change one word and see what the model predicts next.</p></figcaption>
+            <noscript><a href="assets/native/inspect-card.mp4?v=764b43f80d">Open the recording</a></noscript>
+          </figure>
+          <figure class="demo" id="tensors" data-film="tensors">
+            <div class="media">
+              <video width="1440" height="900" poster="assets/native/tensors-card.webp?v=13dd6357be" aria-labelledby="tensors-name" aria-description="Find tensors by name and inspect samples of decoded weights from the first layer." muted loop playsinline preload="none">
+                <source src="assets/native/tensors-card.webm?v=fcf9f9d3fd" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/tensors-card.mp4?v=13f32a7f63" type="video/mp4">
+              </video>
+              <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+            </div>
+            <figcaption><h3 id="tensors-name">Tensor explorer</h3><p>Search by layer and inspect individual weights.</p></figcaption>
+            <noscript><a href="assets/native/tensors-card.mp4?v=13f32a7f63">Open the recording</a></noscript>
+          </figure>
+          <figure class="demo" id="dataset-doctor" data-film="doctor">
+            <div class="media">
+              <video width="1440" height="900" poster="assets/native/doctor-card.webp?v=1b9bbdfca5" aria-labelledby="doctor-name" aria-description="Repair a malformed JSONL record and review a duplicate in a sample training dataset." muted loop playsinline preload="none">
+                <source src="assets/native/doctor-card.webm?v=badc92c1c3" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/doctor-card.mp4?v=91cc4c7d07" type="video/mp4">
+              </video>
+              <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+            </div>
+            <figcaption><h3 id="doctor-name">Dataset Doctor</h3><p>Fix a broken training example and remove a duplicate.</p></figcaption>
+            <noscript><a href="assets/native/doctor-card.mp4?v=91cc4c7d07">Open the recording</a></noscript>
+          </figure>
+          <figure class="demo" id="fine-tuning" data-film="tune">
+            <div class="media">
+              <video width="1440" height="900" poster="assets/native/tune-card.webp?v=de3928f0c5" aria-labelledby="tune-name" aria-description="Change the adapter rank and compare the trainable parameter counts." muted loop playsinline preload="none">
+                <source src="assets/native/tune-card.webm?v=fc2b6e8dd4" type='video/webm; codecs="vp9"'>
+                <source src="assets/native/tune-card.mp4?v=79693a60f9" type="video/mp4">
+              </video>
+              <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
+            </div>
+            <figcaption><h3 id="tune-name">LoRA fine-tuning</h3><p>Adjust the rank to see how many weights you’d train.</p></figcaption>
+            <noscript><a href="assets/native/tune-card.mp4?v=79693a60f9">Open the recording</a></noscript>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -230,8 +232,6 @@ Ask one worker to check the start time and a second worker to check the channel.
     </dialog>
 
     <section id="web" aria-labelledby="web-title">
-      <h2 id="web-title">Web browsing</h2>
-      <p class="web-intro">Chat and Agent Swarm can open websites and follow links to check a livestream schedule.</p>
       <figure class="demo web-demo" id="swarm-web" aria-label="Agent Swarm browser recording">
         <div class="media">
           <video width="1980" height="1200" poster="assets/native/swarm-web.webp?v=ce82f675b9" data-recording="swarm-web" muted loop playsinline preload="none" aria-label="An agent follows the schedule link to find the livestream channel">
@@ -241,7 +241,8 @@ Ask one worker to check the start time and a second worker to check the channel.
           <span class="glass-lens" aria-hidden="true"><canvas></canvas></span>
         </div>
         <figcaption>
-          <p>Where can I watch Night Sky Live?</p>
+          <h2 id="web-title">Web browsing</h2>
+          <p>Chat and Agent Swarm can open websites and follow links. Here, an agent finds the channel for Night Sky Live.</p>
           <div class="glass-rail web-steps" role="group" aria-label="Web browsing replay steps"></div>
         </figcaption>
       </figure>
