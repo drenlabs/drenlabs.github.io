@@ -1,7 +1,33 @@
+// The same links open the setup guide when dialogs or scripts are unavailable.
+(() => {
+  const panel = document.getElementById('download-info');
+  if (!panel?.showModal) return;
+  for (const link of document.querySelectorAll('[data-download]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      panel.showModal();
+    });
+  }
+  panel.querySelector('button').addEventListener('click', () => panel.close());
+  panel.addEventListener('click', event => {
+    if (event.target !== panel) return;
+    const b = panel.getBoundingClientRect();
+    if (event.clientX < b.left || event.clientX > b.right ||
+        event.clientY < b.top || event.clientY > b.bottom) panel.close();
+  });
+  function openDownloads() {
+    if (location.hash === '#downloads' && !panel.open) panel.showModal();
+  }
+  openDownloads();
+  window.addEventListener('hashchange', openDownloads);
+  panel.addEventListener('close', () => {
+    if (location.hash === '#downloads') history.replaceState(null, '', location.pathname + location.search);
+  });
+})();
+
 // A recording can be inspected at a stable frame, without running a model here.
 (() => {
-  const availability = document.querySelector('#download-info');
-  availability.querySelector('a[href="#demos"]').addEventListener('click', () => availability.hidePopover?.());
   const transcript = document.querySelector('#replay');
   const articles = [...transcript.querySelectorAll('article')];
   const scroller = transcript.querySelector('.recorded-copy');
@@ -55,6 +81,13 @@
       }
     }
     const selectStep=glassSelector(rail,['Watch','Site','Schedule','Answer'],change);
+    // Clicking Watch on the already-selected tab resumes a paused video.
+    rail.addEventListener('click', () => {
+      if (step || !video.paused || card.failed) return;
+      card.preference='play';
+      card.blocked=false;
+      updateCard(card);
+    });
     card.shot.addEventListener('keydown',event=>{
       if(event.key==='Escape' && step) { selectStep(0); video.focus({preventScroll:true}); }
     });
