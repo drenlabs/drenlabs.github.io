@@ -206,6 +206,7 @@ function installDemo(card) {
     if (!card.exploring) {
       activeDemo?.close();
       activeDemo = {figure, close};
+      gallery.dispatchEvent(new CustomEvent('demostart', {detail:figure}));
       card.exploring = true;
       pauseCard(card);
       video.tabIndex = -1;
@@ -337,75 +338,103 @@ for (const card of cards) {
   syncCard(card);
 }
 
-// Bring one complete demo in from the left. Keep native snapping for swipes.
+// Move the real demos together. Hand the current position back to the native
+// scroller whenever someone interacts, so swiping and focus still work.
 function installDemoCarousel() {
-  let timer;
-  let visible = false;
-  let overAction = false;
-  let touching = false;
-  let dwell = 2200;
+  const track = gallery.querySelector('.demo-track');
+  if (!track.animate) return;
   gallery.dataset.rotate = '';
-  function ready() {
-    return visible && !reducedMotion.matches && !document.hidden && pageActive &&
-      !overAction && !touching && !activeDemo && !document.querySelector('dialog[open]') &&
-      !gallery.matches(':focus-visible') && !gallery.querySelector(':focus-visible, :target');
+  let motion, resume;
+  let visible = false, touching = false, overAction = false;
+
+  function stop() {
+    clearTimeout(resume);
+    if (!motion) return;
+    const offset = gallery.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    motion.cancel();
+    motion = null;
+    gallery.scrollLeft = offset;
   }
-  function schedule() {
-    clearTimeout(timer);
-    if (ready()) timer = setTimeout(advance, dwell);
-  }
-  function advance() {
-    if (!ready()) return;
-    const [first, second] = gallery.children;
+
+  function glide() {
+    if (!visible || reducedMotion.matches || document.hidden || !pageActive ||
+        touching || overAction || activeDemo || document.querySelector('dialog[open]') ||
+        gallery.matches(':focus-visible') || gallery.querySelector(':focus-visible, :target')) {
+      stop();
+      return;
+    }
+    if (motion) return;
+    const [first, second] = track.children;
     const stride = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    if (gallery.scrollWidth - gallery.clientWidth < stride - 1) return;
-    dwell = 4600;
-    const next = Math.max(0, gallery.scrollLeft - stride);
-    if (gallery.scrollLeft <= 1) {
-      // Place the offscreen card just left of the viewport without moving the
-      // visible cards. Reuse the original controls, edits and video playheads.
-      const last = gallery.lastElementChild;
-      if (gallery.moveBefore) gallery.moveBefore(last, first);
+    if (!stride || gallery.scrollWidth - gallery.clientWidth < stride - 1) return;
+    let distance = gallery.scrollLeft;
+    if (distance < 1) {
+      // The last card is offscreen. Bring it around without cloning any
+      // working controls, restarting the other videos or showing a seam.
+      const last = track.lastElementChild;
+      if (track.moveBefore) track.moveBefore(last, first);
       else {
-        gallery.prepend(last);
+        track.prepend(last);
         updateCards();
       }
-      gallery.scrollLeft = stride;
+      distance = stride;
     }
-    requestAnimationFrame(() => {
-      if (ready()) gallery.scrollTo({left: next, behavior: 'smooth'});
-    });
-    schedule();
+    gallery.scrollLeft = 0;
+    motion = track.animate([
+      {transform: 'translate3d(-' + distance + 'px,0,0)'},
+      {transform: 'translate3d(0,0,0)'}
+    ], {duration: 16000 * distance / stride, easing: 'linear'});
+    motion.onfinish = () => {
+      motion = null;
+      glide();
+    };
   }
-  new IntersectionObserver(entries => {
-    visible = entries.at(-1).intersectionRatio >= .32;
-    if (visible) dwell = 2200;
-    schedule();
-  }, {threshold:[0, .32]}).observe(gallery);
-  // Leave time to click the action even after leaving the live preview.
+
+  function reveal(figure) {
+    stop();
+    const frame = gallery.getBoundingClientRect();
+    const card = figure.getBoundingClientRect();
+    const delta = Math.min(0, card.left - frame.left) + Math.max(0, card.right - frame.right);
+    if (Math.abs(delta) > 1) gallery.scrollBy({left:delta, behavior:'smooth'});
+  }
+  gallery.addEventListener('demostart', event => reveal(event.detail));
+  gallery.addEventListener('democlosed', glide);
   for (const action of gallery.querySelectorAll('.demo-action')) {
-    action.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') { overAction = true; schedule(); }
+    action.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'touch' && !overAction) {
+        overAction = true;
+        stop();
+      }
     });
-    action.addEventListener('pointerleave', () => { overAction = false; schedule(); });
+    action.addEventListener('pointerleave', () => { overAction = false; glide(); });
   }
-  gallery.addEventListener('pointerdown', () => { touching = true; schedule(); }, {passive:true});
+  gallery.addEventListener('pointerdown', () => { touching = true; stop(); }, {passive:true});
   function release() {
     if (!touching) return;
     touching = false;
-    schedule();
+    resume = setTimeout(glide, 650);
   }
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
-  gallery.addEventListener('scroll', () => schedule(), {passive:true});
-  gallery.addEventListener('focusin', () => schedule());
-  gallery.addEventListener('focusout', () => requestAnimationFrame(() => schedule()));
-  gallery.addEventListener('democlosed', () => schedule());
-  for (const modal of document.querySelectorAll('dialog')) modal.addEventListener('close', () => schedule());
-  document.addEventListener('visibilitychange', () => schedule());
-  reducedMotion.addEventListener('change', () => schedule());
-  window.addEventListener('pageshow', () => schedule());
-  window.addEventListener('hashchange', () => schedule());
+  gallery.addEventListener('scroll', () => {
+    if (motion && !gallery.scrollLeft) return;
+    stop();
+    resume = setTimeout(glide, 650);
+  }, {passive:true});
+  gallery.addEventListener('focusin', glide, true);
+  gallery.addEventListener('focusout', () => requestAnimationFrame(glide));
+  for (const modal of document.querySelectorAll('dialog')) {
+    new MutationObserver(glide).observe(modal,{attributes:true,attributeFilter:['open']});
+  }
+  new IntersectionObserver(entries => {
+    visible = entries.at(-1).isIntersecting;
+    glide();
+  }).observe(gallery);
+  new ResizeObserver(() => { stop(); glide(); }).observe(track);
+  document.addEventListener('visibilitychange', glide);
+  reducedMotion.addEventListener('change', glide);
+  window.addEventListener('pageshow', glide);
+  window.addEventListener('hashchange', glide);
 }
 installDemoCarousel();
 
