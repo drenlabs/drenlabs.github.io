@@ -45,7 +45,8 @@
     @media (forced-colors: active) { h1 span { -webkit-text-fill-color: CanvasText; } }
   </style>
   <link rel="stylesheet" href="terminal.css?v=41ddd94919">
-  <script defer src="terminal.js?v=1c29db7db9"></script>
+  <script defer src="terminal.js?v=58c3d0e019"></script>
+  <script defer src="counts.js?v=999411d3f8" data-endpoint="https://script.google.com/macros/s/AKfycbztQ5XiMtONh3VZb-3g_fvraIfPZvc-jVTvn6MuRulkCzkxqw9azZT8Ff5nlnhNYfmG9Q/exec"></script>
 </head>
 <body>
   <main>
@@ -60,12 +61,12 @@
       <div>
         <p>DREN 2.68.33 is an unsigned public beta. First install standard <a href="https://www.python.org/downloads/">Python 3.11–3.14</a> with pip and venv. Setup downloads the desktop libraries. You’ll need to add a local model or connect a provider.</p>
         <p data-terminal-link hidden>Prefer the command line? <a href="#terminal">Install from a terminal</a>.</p>
-        <p><a href="/downloads/DREN-2.68.33-windows-x64.zip" download>Windows x64 (ZIP)</a><br>Use 64-bit Python with the Python launcher. Extract the whole ZIP into a writable folder. Open <code>DREN.cmd</code> to install and launch. Use the same file to reopen DREN.</p>
-        <p><a href="/downloads/DREN-2.68.33-macos.zip" download>macOS 13+ (ZIP)</a><br>On Apple silicon, use native arm64 Python. Extract the ZIP and open <code>Install DREN.command</code>. After setup, open <code>~/Applications/DREN Public.app</code> in Finder.</p>
-        <p><a href="/downloads/DREN-2.68.33-linux-x86_64.tar.gz" download>Linux x86-64 (TAR.GZ)</a><br>Use a graphical desktop with glibc 2.34 or later. Extract to a permanent folder and run <code>./install-linux.sh</code> there. Open DREN (Public Beta) from your app menu or run <code>./run-linux.sh</code>.</p>
+        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/DREN-2.68.33-windows-x64.zip" download>Windows x64 (ZIP)</a><br>Use 64-bit Python with the Python launcher. Extract the whole ZIP into a writable folder. Open <code>DREN.cmd</code> to install and launch. Use the same file to reopen DREN.</p>
+        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/DREN-2.68.33-macos.zip" download>macOS 13+ (ZIP)</a><br>On Apple silicon, use native arm64 Python. Extract the ZIP and open <code>Install DREN.command</code>. After setup, open <code>~/Applications/DREN Public.app</code> in Finder.</p>
+        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/DREN-2.68.33-linux-x86_64.tar.gz" download>Linux x86-64 (TAR.GZ)</a><br>Use a graphical desktop with glibc 2.34 or later. Extract to a permanent folder and run <code>./install-linux.sh</code> there. Open DREN (Public Beta) from your app menu or run <code>./run-linux.sh</code>.</p>
         <p><strong>DREN Live</strong> supports view-only Guide on macOS. Screen sharing is unavailable on Windows. On Linux, use <code>./install-linux.sh --live</code> for optional desktop sharing with system PyGObject, GStreamer, PipeWire and a screen sharing portal.</p>
         <p>These packages still need testing on Windows and macOS. If your system blocks setup, keep its protections enabled and report the message on <a href="https://discord.gg/EWHa7p6uqk">Discord</a>.</p>
-        <p><a href="/downloads/DREN-2.68.33-source.zip" download>Source code (ZIP)</a> under <a href="product-license.txt">GPL-3.0-only</a>. Use the <a href="/downloads/SHA256SUMS.txt">SHA-256 checksums</a> to verify your download.</p>
+        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/DREN-2.68.33-source.zip" download>Source code (ZIP)</a> under <a href="product-license.txt">GPL-3.0-only</a>. Use the <a href="/downloads/SHA256SUMS.txt">SHA-256 checksums</a> to verify your download.</p>
       </div>
     </section>
     <section id="terminal" hidden>
@@ -135,6 +136,14 @@
     <section>
       <h2><a href="../#fine-tuning">LoRA fine-tuning <span aria-hidden="true">↗</span></a></h2>
       <p>Change the rank, target modules or block range to see the adapter’s parameter count. In <strong>Comparison</strong>, test an expected answer against two sample replies. The demo doesn’t train a model.</p>
+    </section>
+    <section id="website-counts">
+      <h2>Site privacy</h2>
+      <div>
+        <p>We use Google Apps Script to count daily page views, download clicks and copies of install commands. We estimate visits by counting arrivals from outside the site, including direct visits.</p>
+        <p>Our counter uses no cookies or visitor IDs and stores no URLs. It stays off when your browser signals Do Not Track or Global Privacy Control.</p>
+        <p>GitHub separately counts requests for release files, including terminal downloads. Google and GitHub can see standard request details such as IP addresses. The DREN desktop app sends no usage reports.</p>
+      </div>
     </section>
     <footer>
       <a href="bounded-rsi.html#data">Experimental Data</a>

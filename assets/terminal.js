@@ -10,7 +10,7 @@
   if (Test-Path -LiteralPath $dir) { throw "Folder already exists at $dir" }
   $zip = Join-Path $env:TEMP "$([guid]::NewGuid()).zip"
   try {
-    Invoke-WebRequest -UseBasicParsing "https://drenlabs.github.io/downloads/$name.zip" -OutFile $zip
+    Invoke-WebRequest -UseBasicParsing "https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/$name.zip" -OutFile $zip
     $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
     if ($hash -ne '322bb014a26a4fa3c924221a9f5ef7463ff4a05ca7ed7602fedb291d3543f9ae') { throw 'Checksum mismatch' }
     Expand-Archive -LiteralPath $zip -DestinationPath $env:LOCALAPPDATA
@@ -22,7 +22,7 @@
     macos: `(
   set -eu
   name=DREN-2.68.33-macos
-  url="https://drenlabs.github.io/downloads/$name.zip"
+  url="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/$name.zip"
   dir=$(mktemp -d "\${TMPDIR:-/tmp}/dren.XXXXXXXX")
   cd "$dir"
   curl -fSL "$url" -o DREN.zip
@@ -33,7 +33,7 @@
     linux: `(
   set -eu
   name=DREN-2.68.33-linux-x86_64
-  url="https://drenlabs.github.io/downloads/$name.tar.gz"
+  url="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/$name.tar.gz"
   dir="$HOME/.local/opt/$name"
   if [ -e "$dir" ]; then
     echo "Folder already exists at $dir"
@@ -263,6 +263,10 @@
         btn.querySelector('span').textContent = 'Copied';
         status.classList.add('confirmed');
         status.textContent = 'Command copied.';
+        if (box === main) {
+          const system = picker.querySelector('[aria-pressed=true]').value;
+          document.dispatchEvent(new CustomEvent('dren:install-copy', {detail: system}));
+        }
         box.timer = setTimeout(() => {
           btn.querySelector('span').textContent = 'Copy';
           status.textContent = '';
