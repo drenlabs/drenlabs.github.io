@@ -11,16 +11,18 @@
 .read-run {padding:0;min-height:44px;background:none;border:0;font:inherit;cursor:pointer;}
 .read-run:hover,.home-link:hover,#replay a:hover {color:white}
 .read-run span {margin-inline-start:.24em;}
-#web {margin:clamp(60px,8vw,126px) auto clamp(74px,8vw,128px);scroll-margin-top:5vh;}
+.showcase {margin-top:clamp(60px,8vw,126px)}
+#web {margin:clamp(46px,6vw,104px) auto clamp(50px,6vw,104px);scroll-margin-top:5vh;}
 #web h2, .case-page #swarm h1 {
  text-align:center;font-size:clamp(39px,4.75vw,76px);font-weight:555;line-height:1.07;
  letter-spacing:-.06em;margin:0 auto clamp(28px,3.4vw,54px);
 }
-#web h2 {margin-bottom:14px}
-.web-intro {
+#web h2, .showcase h2 {margin-bottom:14px}
+.web-intro, .demo-intro {
   margin:0 auto clamp(24px,3vw,40px);width:90%;text-align:center;text-wrap:balance;
   font-size:clamp(17px,1.64vw,23px);letter-spacing:-.022em;line-height:1.34;color:#d8d2e0;
 }
+.web-intro {max-width:58ch}
 .web-demo {
   width:min(94%,1000px,max(740px,105svh));margin-inline:auto;
   --corner:clamp(16px,2.1vw,28px);--pad:clamp(4px,.6vw,9px);
@@ -86,7 +88,7 @@ html:has(#replay[open]){overflow:hidden;}
   gap: var(--gap);
   width: min(calc(100% - 2 * var(--gutter)), 1480px);
   margin-inline: auto;
-  padding: 3px 0 22px;
+  padding: 3px 0 10px;
   scroll-padding-inline: 0;
   overflow-x: auto;
   overflow-anchor: none;
@@ -96,8 +98,17 @@ html:has(#replay[open]){overflow:hidden;}
 @media (max-width: 899px) {
   .gallery { width: min(calc(100% - 2 * var(--gutter)), 655px); grid-auto-columns: 100%; }
 }
-@media (pointer:coarse) {
-  .gallery { scrollbar-width: none; }
+.gallery[data-rotate]:not(:has(:target)) { scrollbar-width: none; }
+.gallery[data-rotate]:not(:has(:target))::-webkit-scrollbar { display:none; }
+@media (prefers-reduced-motion:reduce) {
+  .gallery {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    overflow: visible;
+  }
+  @media (max-width:899px) {
+    .gallery { grid-template-columns: minmax(0,1fr); }
+  }
 }
 .gallery .media .dren-app {
   --s:.48em;
