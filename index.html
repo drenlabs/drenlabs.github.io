@@ -94,14 +94,14 @@
   <link rel="stylesheet" href="assets/native-gallery.css?v=bc35d87263">
   <link rel="stylesheet" href="assets/explore.css?v=71dc702f05">
   <link rel="stylesheet" href="assets/tour.css?v=5611a84261">
-  <link rel="stylesheet" href="assets/showtime-base.css?v=0e970a1295">
+  <link rel="stylesheet" href="assets/showtime-base.css?v=200020ba6a">
   <script defer src="assets/tour.js?v=6bf845414b"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
   <script defer src="assets/measurements.js?v=ead0878119"></script>
   <script defer src="assets/explore.js?v=ec8dbb6b72"></script>
   <script defer src="assets/native-gallery.js?v=7dbf850452"></script>
   <script defer src="assets/glass-controls.js?v=6786350d19"></script>
-  <script defer src="assets/showtime.js?v=0ab788cef9"></script>
+  <script defer src="assets/showtime.js?v=70ff5a74e4"></script>
   <link rel="stylesheet" href="assets/showtime.css?v=8eb6b69cab">
 </head>
 <body>
@@ -117,11 +117,11 @@
       <h2>Meet DREN</h2>
       <p>Run AI agents and study the language models behind them in one desktop app.</p>
       <div class="intro-links" data-nosnippet>
-        <a class="download" href="#demos">Try DREN</a>
-        <button class="availability" type="button" popovertarget="download-info" aria-haspopup="dialog" aria-describedby="download-title">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15v3.5A2.5 2.5 0 0 0 6 21h12a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
-          Download
-        </button>
+        <a class="download" data-download href="assets/documentation.html#install" aria-haspopup="dialog" aria-controls="download-info">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="download-arrow" d="M12 3v12m-5-5 5 5 5-5M3.5 15v3.5A2.5 2.5 0 0 0 6 21h12a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
+          Download DREN
+        </a>
+        <a href="#demos">Try demos</a>
         <a class="research-link" href="#research">Explore Research</a>
         <a class="discord" href="https://discord.gg/EWHa7p6uqk">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6 7.3 4A17 17 0 0 0 4 5.4C2 8.6 1 12 1.4 16.3A15 15 0 0 0 7 19l1.3-2.1M16 5.6l.7-1.6A17 17 0 0 1 20 5.4c2 3.2 3 6.6 2.6 10.9A15 15 0 0 1 17 19l-1.3-2.1M6.2 6.1a20 20 0 0 1 11.6 0M6.2 16a15 15 0 0 0 11.6 0"/><g fill="currentColor" stroke="none"><ellipse cx="8.4" cy="11.6" rx="1.55" ry="1.9"/><ellipse cx="15.6" cy="11.6" rx="1.55" ry="1.9"/></g></svg>
@@ -130,15 +130,37 @@
       </div>
     </div>
 
-    <div id="download-info" class="intro-panel" data-nosnippet popover role="dialog" aria-labelledby="download-title" aria-describedby="download-copy">
-      <h2 id="download-title">Downloads aren’t available yet</h2>
-      <p id="download-copy">You can try the demos in your browser without installing DREN.</p>
-      <a href="#demos">Try the demos</a>
-      <a href="assets/roadmap.html">Development roadmap</a>
-      <button type="button" popovertarget="download-info" popovertargetaction="hide" aria-label="Close" autofocus>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
-      </button>
-    </div>
+    <dialog id="download-info" aria-labelledby="download-title" aria-describedby="download-copy">
+      <header>
+        <h2 id="download-title">Download DREN</h2>
+        <button type="button" aria-label="Close downloads" autofocus>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+        </button>
+      </header>
+      <p id="download-copy">Version 2.68.33 is an unsigned public beta. Setup requires Python 3.11–3.14 and an internet connection.</p>
+      <div class="platforms">
+        <a href="/downloads/DREN-2.68.33-windows-x64.zip" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></svg>
+          <span>Windows <small>x64</small></span>
+          <span class="archive">ZIP <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-arrow"/></svg></span>
+        </a>
+        <a href="/downloads/DREN-2.68.33-macos.zip" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 6c-.2-2.5 2-5.1 4.7-5.4.2 2.6-2 5.4-4.7 5.4ZM21.3 17c-.9 2.5-2.9 6-5.1 6-1.2 0-2.3-.9-4.1-.9-1.5 0-2.9.9-4 .9-2.6 0-5.9-5.7-5.9-10.4 0-3.7 2.5-6.5 5.8-6.5 1.4 0 3.1 1 4.1 1 1.1 0 2.8-1.1 4.6-1.1 1.6 0 3.4.8 4.3 2.1-3.8 2.1-3.8 7 .3 8.9Z"/></svg>
+          <span>macOS <small>Apple silicon, macOS 13+</small></span>
+          <span class="archive">ZIP <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-arrow"/></svg></span>
+        </a>
+        <a href="/downloads/DREN-2.68.33-linux-x86_64.tar.gz" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
+          <span>Linux <small>x86-64, glibc 2.34+</small></span>
+          <span class="archive">TAR.GZ <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-arrow"/></svg></span>
+        </a>
+      </div>
+      <footer>
+        <a href="assets/documentation.html#install">Setup guide</a>
+        <a href="/downloads/DREN-2.68.33-source.zip" download aria-label="Download DREN source code under GPL-3.0-only">Source code</a>
+        <a href="/downloads/SHA256SUMS.txt" aria-label="SHA-256 checksums">SHA-256</a>
+      </footer>
+    </dialog>
 
     <figure class="desktop-preview demo" id="swarm" aria-label="Check a livestream announcement">
       <div class="media">
@@ -339,7 +361,7 @@ Ask one worker to check the start time and a second worker to check the channel.
   </main>
   <footer id="community" class="site-footer">
     <nav aria-label="DREN resources">
-      <button type="button" popovertarget="download-info" aria-haspopup="dialog" aria-describedby="download-title">Downloads</button>
+      <a data-download href="assets/documentation.html#install" aria-haspopup="dialog" aria-controls="download-info">Downloads</a>
       <a href="https://github.com/drenlabs/drenlabs.github.io" aria-label="GitHub for the DREN website">GitHub</a>
       <a href="assets/documentation.html">Documentation</a>
       <a href="#research">Research</a>
