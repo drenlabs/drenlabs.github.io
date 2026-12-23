@@ -47,7 +47,7 @@ html:has(#download-info[open]) { overflow:hidden }
   stroke-linecap:round;
   stroke-width:1.7;
 }
-#download-info button {
+#download-info header button {
   flex:none;
   display:grid;
   place-items:center;
@@ -60,7 +60,7 @@ html:has(#download-info[open]) { overflow:hidden }
   color:#e7dde9;
   cursor:pointer;
 }
-#download-info button:hover { background:#fff1; color:white }
+#download-info header button:hover { background:#fff1; color:white }
 #download-copy {
   margin:12px 0 20px;
   color:#d8d0de;

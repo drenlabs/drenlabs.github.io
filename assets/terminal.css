@@ -1,0 +1,71 @@
+/* The dialog and the standalone setup guide share the same command UI. */
+#download-info [hidden], #terminal[hidden], #terminal-install [hidden] { display:none }
+#terminal { scroll-margin-top:1em }
+#terminal > div, #terminal-install { min-width:0 }
+#terminal code { overflow-wrap:anywhere }
+#terminal-install { color:#f4ecf9; font-size:16px; line-height:1.4; letter-spacing:-.01em; padding:16px 0; }
+#terminal #terminal-install { padding:20px 0 }
+#download-info #terminal-install { border-bottom:1px solid #e9dcff29 }
+#download-info .install-modes {
+  position:relative; isolation:isolate; display:flex; gap:4px;
+  padding:4px; margin:0 0 5px; border-radius:15px;
+  background:#0b08134d; box-shadow:inset 0 0 0 1px #fff1;
+}
+#download-info .install-modes[hidden] { display:none }
+.install-modes::before {
+  content:""; position:absolute; z-index:-1; inset:4px auto 4px 4px;
+  width:calc(50% - 6px); border-radius:11px;
+  box-shadow:inset 0 1px #fff3,inset 0 0 0 1px #f1deff24,0 1px 8px #0803114f;
+  background:linear-gradient(120deg,#f0d9ff21,#b89aea29);
+}
+.install-modes:has(button:last-child[aria-pressed=true])::before {transform:translateX(calc(100% + 4px))}
+.install-modes button, .shell-copy {
+  cursor:pointer; color:#c7bbd0; border:0; background:transparent;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  font:inherit; font-weight:550; font-size:15px; letter-spacing:-.01em;
+  padding:0 8px; min-height:40px; border-radius:11px;
+}
+.install-modes button { flex:1; }
+#download-info .install-modes svg { width:17px; height:17px }
+.install-modes button:is([aria-pressed=true],:hover) { color:white }
+#download-info .platforms {border-top:0}
+#terminal-install :is(button,pre,select,summary):focus-visible, .install-modes button:focus-visible { outline:2px solid #f7bbf4; outline-offset:2px }
+#terminal-install label { display:block; color:#dfd5e5; font-size:14px; margin-bottom:6px }
+.shell-picker { position:relative }
+.shell-picker select {
+  display:block; appearance:none; color-scheme:dark;
+  width:100%; min-height:44px; padding:9px 38px 9px 13px;
+  background:#ffffff0a; border:1px solid #f9defa38; border-radius:12px;
+  font:inherit; color:#fff; cursor:pointer; font-weight:520; text-overflow:ellipsis;
+}
+.shell-picker option, .shell-picker optgroup { background:#211c27; color:#fff }
+#terminal-install .shell-picker svg { position:absolute; width:18px; height:18px; top:calc(50% - 9px); right:12px; pointer-events:none }
+#terminal-install svg { width:17px; height:17px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; fill:none }
+#terminal-install p { margin:9px 0 12px; font-size:14px; line-height:1.4; color:#d6cddd; text-wrap:pretty }
+.shell-block { position:relative; background:#07050b94; border:1px solid #eadcfa24; border-radius:15px; overflow:hidden }
+.shell-head { display:flex; align-items:center; justify-content:space-between; gap:5px; padding:3px 5px 3px 14px; border-bottom:1px solid #e9dcff1c; }
+.shell-head strong { font-weight:530; font-size:14px; color:#eae0f2; letter-spacing:0; white-space:normal }
+#terminal-install .shell-copy { color:#f6bee9; font-size:14px; padding:0 10px; }
+.shell-copy:hover { background:#ffffff0d }
+#terminal-install pre {
+  margin:0; max-height:min(192px, 30dvh); min-height:80px; scrollbar-color:#a990b971 transparent; scrollbar-width:thin;
+  overflow:auto; padding:12px 14px 14px; text-align:left; white-space:pre-wrap; word-break:break-all; overflow-wrap:anywhere;
+  color:#ece4f1; font:13px/1.58 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; letter-spacing:0;
+  user-select:text;
+}
+#terminal-install pre:focus-visible { outline-offset:-3px }
+#terminal-install pre code { color:inherit; font:inherit; padding:0 }
+#terminal #terminal-install pre { max-height:340px }
+.shell-status { color:#efcae9; font-size:14px; padding:0 14px 12px }
+.shell-status:empty { display:none }
+.shell-status.confirmed { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); padding:0 }
+.shell-deps { margin:0 0 10px }
+.shell-deps summary { font-size:15px; cursor:pointer; color:#f6c3ef; padding:8px 0 }
+#terminal-install .shell-deps p { margin:2px 0 8px }
+@media (prefers-reduced-motion:no-preference) {
+  .install-modes::before {transition:transform .32s cubic-bezier(.2,.76,.14,1)}
+  .install-modes button {transition:color .2s}
+}
+@media (forced-colors:active) {
+  .install-modes button[aria-pressed=true] {outline:1px solid Highlight}
+}
