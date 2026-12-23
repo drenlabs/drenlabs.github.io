@@ -94,7 +94,8 @@
   <link rel="stylesheet" href="assets/native-gallery.css?v=bc35d87263">
   <link rel="stylesheet" href="assets/explore.css?v=71dc702f05">
   <link rel="stylesheet" href="assets/tour.css?v=5611a84261">
-  <link rel="stylesheet" href="assets/showtime-base.css?v=200020ba6a">
+  <link rel="stylesheet" href="assets/showtime-base.css?v=928e31d6bb">
+  <link rel="stylesheet" href="assets/terminal.css?v=c12711562f">
   <script defer src="assets/tour.js?v=6bf845414b"></script>
   <script defer src="assets/tensor-data.js?v=5da4870c4a"></script>
   <script defer src="assets/measurements.js?v=ead0878119"></script>
@@ -102,6 +103,7 @@
   <script defer src="assets/native-gallery.js?v=7dbf850452"></script>
   <script defer src="assets/glass-controls.js?v=6786350d19"></script>
   <script defer src="assets/showtime.js?v=70ff5a74e4"></script>
+  <script defer src="assets/terminal.js?v=4fd4592f4c"></script>
   <link rel="stylesheet" href="assets/showtime.css?v=8eb6b69cab">
 </head>
 <body>
@@ -138,7 +140,13 @@
         </button>
       </header>
       <p id="download-copy">Version 2.68.33 is an unsigned public beta. Setup requires Python 3.11–3.14 and an internet connection.</p>
-      <div class="platforms">
+      <div class="install-modes" role="group" aria-label="Installation method" hidden>
+        <button type="button" aria-pressed="true" aria-controls="desktop-files">Files</button>
+        <button type="button" aria-pressed="false" aria-controls="terminal-install">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 5 5-5 5m7 0h7"/></svg>Terminal
+        </button>
+      </div>
+      <div id="desktop-files" class="platforms">
         <a href="/downloads/DREN-2.68.33-windows-x64.zip" download>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></svg>
           <span>Windows <small>x64</small></span>
@@ -155,6 +163,7 @@
           <span class="archive">TAR.GZ <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-arrow"/></svg></span>
         </a>
       </div>
+      <div id="terminal-install" hidden></div>
       <footer>
         <a href="assets/documentation.html#install">Setup guide</a>
         <a href="/downloads/DREN-2.68.33-source.zip" download aria-label="Download DREN source code under GPL-3.0-only">Source code</a>
