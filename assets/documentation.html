@@ -45,7 +45,7 @@
     @media (forced-colors: active) { h1 span { -webkit-text-fill-color: CanvasText; } }
   </style>
   <link rel="stylesheet" href="terminal.css?v=41ddd94919">
-  <script defer src="terminal.js?v=58c3d0e019"></script>
+  <script defer src="terminal.js?v=5e5ae112cf"></script>
   <script defer src="counts.js?v=999411d3f8" data-endpoint="https://script.google.com/macros/s/AKfycbztQ5XiMtONh3VZb-3g_fvraIfPZvc-jVTvn6MuRulkCzkxqw9azZT8Ff5nlnhNYfmG9Q/exec"></script>
 </head>
 <body>
@@ -59,14 +59,14 @@
     <section id="install">
       <h2>Install DREN</h2>
       <div>
-        <p>DREN 2.68.33 is an unsigned public beta. First install standard <a href="https://www.python.org/downloads/">Python 3.11–3.14</a> with pip and venv. Setup downloads the desktop libraries. You’ll need to add a local model or connect a provider.</p>
+        <p>DREN 2.68.38 is an unsigned public beta. First install standard <a href="https://www.python.org/downloads/">Python 3.11–3.14</a> with pip and venv. Setup downloads the desktop libraries. You’ll need to add a local model or connect a provider.</p>
         <p data-terminal-link hidden>Prefer the command line? <a href="#terminal">Install from a terminal</a>.</p>
-        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/DREN-2.68.33-windows-x64.zip" download>Windows x64 (ZIP)</a><br>Use 64-bit Python with the Python launcher. Extract the whole ZIP into a writable folder. Open <code>DREN.cmd</code> to install and launch. Use the same file to reopen DREN.</p>
-        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/DREN-2.68.33-macos.zip" download>macOS 13+ (ZIP)</a><br>On Apple silicon, use native arm64 Python. Extract the ZIP and open <code>Install DREN.command</code>. After setup, open <code>~/Applications/DREN Public.app</code> in Finder.</p>
-        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/DREN-2.68.33-linux-x86_64.tar.gz" download>Linux x86-64 (TAR.GZ)</a><br>Use a graphical desktop with glibc 2.34 or later. Extract to a permanent folder and run <code>./install-linux.sh</code> there. Open DREN (Public Beta) from your app menu or run <code>./run-linux.sh</code>.</p>
+        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.38-beta.1/DREN-2.68.38-windows-x64.zip" download>Windows x64 (ZIP)</a><br>Use 64-bit Python with the Python launcher. Extract the whole ZIP into a writable folder. Open <code>DREN.cmd</code> to install and launch. Use the same file to reopen DREN.</p>
+        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.38-beta.1/DREN-2.68.38-macos.zip" download>macOS 13+ (ZIP)</a><br>On Apple silicon, use native arm64 Python. Extract the ZIP and open <code>Install DREN.command</code>. After setup, open <code>~/Applications/DREN Public.app</code> in Finder.</p>
+        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.38-beta.1/DREN-2.68.38-linux-x86_64.tar.gz" download>Linux x86-64 (TAR.GZ)</a><br>Use a graphical desktop with glibc 2.34 or later. Extract to a permanent folder and run <code>./install-linux.sh</code> there. Open DREN (Public Beta) from your app menu or run <code>./run-linux.sh</code>.</p>
         <p><strong>DREN Live</strong> supports view-only Guide on macOS. Screen sharing is unavailable on Windows. On Linux, use <code>./install-linux.sh --live</code> for optional desktop sharing with system PyGObject, GStreamer, PipeWire and a screen sharing portal.</p>
         <p>These packages still need testing on Windows and macOS. If your system blocks setup, keep its protections enabled and report the message on <a href="https://discord.gg/EWHa7p6uqk">Discord</a>.</p>
-        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.33-beta.1/DREN-2.68.33-source.zip" download>Source code (ZIP)</a> under <a href="product-license.txt">GPL-3.0-only</a>. Use the <a href="/downloads/SHA256SUMS.txt">SHA-256 checksums</a> to verify your download.</p>
+        <p><a href="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.38-beta.1/DREN-2.68.38-source.zip" download>Source code (ZIP)</a> under <a href="product-license.txt">GPL-3.0-only</a>. Use the <a href="/downloads/SHA256SUMS.txt">SHA-256 checksums</a> to verify your download.</p>
       </div>
     </section>
     <section id="terminal" hidden>
@@ -74,7 +74,7 @@
       <div>
         <p>Choose your system and review the commands before pasting. The installer checks the archive against its SHA-256 checksum, then sets up and opens DREN. Run it as your regular user.</p>
         <div id="terminal-install"></div>
-        <p>Windows and Linux setup stop if the target folder already exists. To open DREN again, use <code>DREN.cmd</code> in <code>%LOCALAPPDATA%&#92;DREN-2.68.33-windows-x64</code> on Windows, <code>DREN Public.app</code> on macOS, or <code>~/.local/bin/dren-public</code> on Linux.</p>
+        <p>Windows and Linux setup stop if the target folder already exists. To open DREN again, use <code>DREN.cmd</code> in <code>%LOCALAPPDATA%&#92;DREN-2.68.38-windows-x64</code> on Windows, <code>DREN Public.app</code> on macOS, or <code>~/.local/bin/dren-public</code> on Linux.</p>
         <p>Linux requires an x86-64 graphical desktop with glibc 2.34 or newer and standard Python 3.11–3.14. Fedora 44 was tested. Other distributions have package instructions only. Check <code>python3 --version</code> on rolling releases. ARM and musl systems are outside this build.</p>
       </div>
     </section>
@@ -116,8 +116,8 @@
         <p>Select a chapter to start there. Click the video to pause or resume. Swipe or use the arrow keys to change chapters.</p>
         <p><strong>Harness Inspector</strong> compares two recorded local Qwen3 4B runs with the same prompt and seed. At a 512-token limit the model reached the cap with no visible answer. At a 3,072-token limit it finished after 2,636 generated tokens. Generated tokens can include internal reasoning.</p>
         <p><strong>Agent Harness</strong> sets read-only access for a scheduling task. <strong>Document Sources</strong> attaches two files to a draft.</p>
-        <p><strong>Swarm Capacity</strong> shows the Agent Swarm settings in Goal loop for a local Qwen3 4B model. Swarm capacity estimates how many agents can run at once from the model and available memory. Watch the estimate change as the agent limit goes from four to five. The clip ends with a switch to the Concurrent workflow.</p>
-        <p><strong>Model Controls</strong> shows an unsent draft. Answer detail sets the requested response length. Agent effort sets the scope of permitted research. The menu demonstration did not send a web request.</p>
+        <p>In Chat, choose <strong>+ → Subagents</strong> to set a shared limit or choose which models can receive assignments. A worker can request a second opinion from another worker. Expand <strong>Worked for</strong> to inspect their assignments and status.</p>\n        <p><strong>Swarm Capacity</strong> shows the Agent Swarm settings in Goal loop for a local Qwen3 4B model. Swarm capacity estimates how many agents can run at once from the model and available memory. Watch the estimate change as the agent limit goes from four to five. The clip ends with a switch to the Concurrent workflow.</p>
+        <p><strong>Model Controls</strong> shows an unsent draft. Answer detail sets the requested response length. The recording shows an older Agent effort slider. In this beta, the model decides when to request public sources, subject to your search permissions. The demo sent no web request.</p>
         <p>We used automated mouse and keyboard input on an isolated desktop. The inspection views replay earlier measurements. DREN Live is an experimental voice feature in development. Its chapter shows setup only. The research videos show the built-in example and protocol controls. They do not reproduce the reported studies.</p>
       </div>
     </section>
@@ -142,7 +142,7 @@
       <div>
         <p>We use Google Apps Script to count daily page views, download clicks and copies of install commands. We estimate visits by counting arrivals from outside the site, including direct visits.</p>
         <p>Our counter uses no cookies or visitor IDs and stores no URLs. It stays off when your browser signals Do Not Track or Global Privacy Control.</p>
-        <p>GitHub separately counts requests for release files, including terminal downloads. Google and GitHub can see standard request details such as IP addresses. The DREN desktop app sends no usage reports.</p>
+        <p>GitHub separately counts requests for release files, including terminal downloads. Google and GitHub can see standard request details such as IP addresses. Desktop activity sharing is off by default.</p>\n        <p>Turn on <strong>Settings → Share daily activity</strong> to count this profile on days you use DREN. DREN sends only <code>app_active</code> to Google Apps Script, at most once per UTC day. It sends no identifier, model name, chat, file or tool activity. The total estimates participating profiles. One person can use several profiles.</p>
       </div>
     </section>
     <footer>
