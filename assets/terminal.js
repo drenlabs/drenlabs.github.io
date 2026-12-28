@@ -5,14 +5,14 @@
   const commands = {
     windows: `& {
   $ErrorActionPreference = 'Stop'
-  $name = 'DREN-2.68.38-windows-x64'
+  $name = 'DREN-2.68.39-windows-x64'
   $dir = Join-Path $env:LOCALAPPDATA $name
   if (Test-Path -LiteralPath $dir) { throw "Folder already exists at $dir" }
   $zip = Join-Path $env:TEMP "$([guid]::NewGuid()).zip"
   try {
-    Invoke-WebRequest -UseBasicParsing "https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.38-beta.1/$name.zip" -OutFile $zip
+    Invoke-WebRequest -UseBasicParsing "https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.39-beta.1/$name.zip" -OutFile $zip
     $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
-    if ($hash -ne 'f4294640007b8bb569df544d376a99b617b980f555bcdedb4b0abcd354279287') { throw 'Checksum mismatch' }
+    if ($hash -ne '7fffd6ea5d8c4e012face9ec50e4ebda5455655c3acee2c0c1ae8036960418ca') { throw 'Checksum mismatch' }
     Expand-Archive -LiteralPath $zip -DestinationPath $env:LOCALAPPDATA
   } finally {
     if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }
@@ -21,19 +21,19 @@
 }`,
     macos: `(
   set -eu
-  name=DREN-2.68.38-macos
-  url="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.38-beta.1/$name.zip"
+  name=DREN-2.68.39-macos
+  url="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.39-beta.1/$name.zip"
   dir=$(mktemp -d "\${TMPDIR:-/tmp}/dren.XXXXXXXX")
   cd "$dir"
   curl -fSL "$url" -o DREN.zip
-  echo 'f505c94ba7ac0711391f3e674e89f738694dc92ded6cd71a02ad545350feea70  DREN.zip' | shasum -a 256 -c -
+  echo '20a480cf716342caf243b5ca1195e632fda311d0516a1f13878049c7db78d495  DREN.zip' | shasum -a 256 -c -
   ditto -x -k DREN.zip .
   "./$name/Install DREN.command"
 )`,
     linux: `(
   set -eu
-  name=DREN-2.68.38-linux-x86_64
-  url="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.38-beta.1/$name.tar.gz"
+  name=DREN-2.68.39-linux-x86_64
+  url="https://github.com/drenlabs/drenlabs.github.io/releases/download/v2.68.39-beta.1/$name.tar.gz"
   dir="$HOME/.local/opt/$name"
   if [ -e "$dir" ]; then
     echo "Folder already exists at $dir"
@@ -42,7 +42,7 @@
   pkg=$(mktemp)
   trap 'rm -f "$pkg"' EXIT
   curl -fSL "$url" -o "$pkg"
-  echo "fd96dcddcde6d26229639b4885e8f655deb5afd8e59035cd7d7d069c653740e0  $pkg" | sha256sum -c -
+  echo "49c8caeaed9e7cb0dd95184c8a9e039de3881acb456de2a7d3aead3772b78338  $pkg" | sha256sum -c -
   mkdir -p "$HOME/.local/opt"
   mkdir "$dir"
   tar -xzf "$pkg" -C "$dir" --strip-components=1
