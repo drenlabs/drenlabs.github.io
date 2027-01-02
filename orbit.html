@@ -1,0 +1,660 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0910">
+<meta property="og:title" content="One AI agent or four?">
+<meta property="og:description" content="The same local 4B model takes on three broken buttons. Replay each repair, then try your own.">
+<meta property="og:image" content="https://drenlabs.github.io/orbit-preview.png">
+<meta property="og:image:alt" content="The Orbit planet gallery with three broken button bindings">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drenlabs.github.io/orbit.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>One AI agent or four? Repair Orbit with DREN</title>
+<meta name="description" content="Try a broken planet gallery, replay one local Qwen3 4B agent and a team of four fixing it, then test your own model’s repair.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#faf7ff;--sub:#c1bacd;--faint:#a6a0b7;--line:#ffffff20;--pink:#ff98d3;--pass:#8dedce;--focus:#e9b0ff}
+body{margin:0;background:radial-gradient(ellipse 77% 84% at 15% 12%,#2918305f,transparent 83%),#0a0910;color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,a,summary{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+a{color:var(--pink);text-underline-offset:.22em}
+button{background:none;border:none;padding:0}
+a:hover,button:hover{color:#fff}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+svg{width:1.28em;height:1.28em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+h1,h2,p{margin:0}
+h1,h2,.world-name,.wordmark{font-weight:600;letter-spacing:-.052em;line-height:1.1}
+body>header,main,body>footer{width:min(1170px,90%);margin:auto}
+body>header,.line,.actions,.world-info,body>footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+body>header{padding:19px 0;min-height:72px}
+.wordmark{display:inline-flex;align-items:center;gap:9px;letter-spacing:.05em;font-weight:750;font-size:18px;text-decoration:none;color:var(--fg)}
+.wordmark svg{width:35px;height:35px;stroke:none}
+header nav{display:flex;align-items:center;gap:25px;font-size:14px}
+header nav button{color:var(--sub);padding:10px 0}
+.pill,.primary{display:inline-flex;align-items:center;justify-content:center;gap:.55em;border-radius:99px;min-height:40px;padding:.54em 1.12em;color:#fff;text-decoration:none;background:#ffffff0c;border:1px solid #ffffff29;font-weight:550;line-height:1.3;transition:background .16s,border-color .16s}
+.pill:hover{background:#ffffff18;border-color:#ffffff47}
+.pill svg{width:1.04em;height:1.04em}
+main{padding:clamp(7px,2vh,32px) 0 10px}
+h1{font-size:clamp(38px,5.2vw,75px);letter-spacing:-.062em}
+.intro{color:var(--sub);font-size:clamp(16px,1.6vw,21px);letter-spacing:-.018em;margin:13px 0 clamp(19px,3.2vh,37px);text-wrap:pretty}
+.stage{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(342px,1fr);gap:clamp(26px,4vw,64px);align-items:center}
+.gallery{--tint:#f2a1da;position:relative;isolation:isolate;overflow:hidden;border-radius:26px;box-shadow:0 25px 70px #0005,0 2px 5px #0005;background:#0b0915;min-height:422px;aspect-ratio:1.38;width:100%;align-self:stretch;max-height:620px}
+.gallery::after{content:"";position:absolute;inset:0;border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff1a;border-radius:inherit;pointer-events:none}
+.gallery canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.gallery::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080613ee 0%,#08061366 17%,transparent 34%,transparent 82%,#06051355);z-index:-1}
+.gal-top,.world-info{position:absolute;inset-inline:clamp(19px,2.35vw,34px)}
+.gal-top{top:23px;display:flex;align-items:center;justify-content:space-between}
+.gal-top strong{display:flex;align-items:center;gap:8px;letter-spacing:-.035em;font-size:20px;font-weight:590}
+.gal-top svg{width:27px;height:27px;stroke:var(--tint);stroke-width:1.25}
+#counter{color:#e9e3f3;font-size:14px;font-variant-numeric:tabular-nums}
+.world-info{bottom:clamp(18px,2.45vw,34px);align-items:flex-end}
+.world-name{font-size:clamp(32px,3.8vw,57px);font-weight:520;text-shadow:0 2px 14px #0006}
+#dots{display:flex;gap:6px;margin:14px 0 4px}
+#dots span{width:7px;height:7px;border-radius:8px;background:#ffffff55;transition:width .22s}
+#dots .here{width:25px;background:var(--tint)}
+.actions{gap:8px}
+.actions button,.close,.play-icon{display:grid;place-items:center;border:1px solid #ffffff3b;border-radius:50%;color:white;width:clamp(43px,4vw,54px);height:clamp(43px,4vw,54px);background:linear-gradient(130deg,#fff2,#fff1),#15122577;box-shadow:inset 0 .5px .2px #fff2,0 5px 16px #0002;backdrop-filter:blur(10px);transition:background .2s,transform .16s}
+.actions button:hover,.close:hover,.play-icon:hover{background:#584166a8}
+button:active{transform:scale(.97)}
+.actions button:active{transform:scale(.92)}
+#save{margin-left:5px}
+#save[aria-pressed="true"] svg{fill:var(--tint);stroke:var(--tint)}
+#result{position:absolute;bottom:28%;left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:18px;background:#090814d9;color:#fff;font-size:14px;white-space:nowrap}
+#result:empty{display:none}
+.controls{min-width:0}
+.choices{display:flex;gap:4px;padding:4px;border:1px solid var(--line);background:#17151f;border-radius:28px}
+.choices button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:24px;min-height:41px;font-weight:530;color:var(--sub);font-size:15px;white-space:nowrap;transition:color .18s,background .18s}
+.choices button:hover{background:#ffffff08;color:white}
+.choices button[aria-pressed="true"]{color:white;background:linear-gradient(110deg,#6838699c,#453c708f);box-shadow:inset 0 0 0 1px #ffffff20,inset 0 1px 0 #ffffff20,0 3px 9px #0003}
+.choices svg{width:13px;height:13px;fill:currentColor;stroke:none}
+.score-line{margin:24px 0 6px;min-height:36px;flex-wrap:wrap}
+h2{font-size:clamp(24px,2.3vw,31px);letter-spacing:-.04em;font-weight:560}
+#live-source{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+ul{padding:0;margin:0;list-style:none}
+#checks li{display:flex;align-items:center;gap:12px;min-height:49px;border-bottom:1px solid var(--line);font-weight:500}
+#checks li>span{display:flex;color:#ffa7bc;width:18px}
+#checks li.pass>span{color:var(--pass)}
+#checks code{margin-left:auto;color:var(--sub);font-size:14px;letter-spacing:-.02em}
+#checks del{color:#a69aab;font-size:.93em}
+#checks b{font-weight:500;color:var(--pass)}
+#checks li:not(.pass) b{color:#ffacc7}
+.playback{margin:20px 0 16px;min-height:76px}
+#label{font-weight:600;font-size:16px;letter-spacing:-.018em}
+#detail,.help{font-size:14px;color:var(--sub);line-height:1.48;margin-top:5px}
+#detail{font-variant-numeric:tabular-nums}
+#detail code{color:var(--pink)}
+.play-icon,.close{width:34px;height:34px;flex-shrink:0}
+.play-icon svg{width:17px;height:17px}
+.track{display:flex;gap:4px;height:4px;margin:8px 0 7px}
+.track i{flex:1;background:#ffffff16;border-radius:4px}
+.track i.on{background:linear-gradient(90deg,#9c7eff,#fc99cb)}
+.primary{min-height:46px;color:#1d0d25;border:1px solid #ffdbf194;background:linear-gradient(106deg,#ffabd3,#d0adff);font-weight:620;letter-spacing:-.015em}
+.primary:hover{color:#100d19;background:linear-gradient(110deg,#ffc3e6,#dfc2ff)}
+#own{width:100%}
+.ctas{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#export{min-height:45px;white-space:nowrap;font-size:14px}
+.ctas #own{flex:1;white-space:nowrap}
+body>footer{margin:clamp(12px,2.5vh,32px) auto 0;padding:13px 0 18px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;flex-wrap:wrap}
+footer button{color:var(--pink);padding:6px 0}
+dialog{color:inherit;width:min(620px,94vw);padding:clamp(18px,3vw,30px);border-radius:24px;box-shadow:0 20px 110px #000b;background:linear-gradient(145deg,#221d2e,#14121c 65%);border:1px solid #ffffff2e;max-height:88dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#050410bf;backdrop-filter:blur(9px)}
+dialog p{color:var(--sub);margin:13px 0;font-size:15px}
+dialog h3{margin:22px 0 8px;font-size:18px;letter-spacing:-.025em}
+pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;background:#0807119e;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.52 ui-monospace,monospace;color:#e4d7f2;max-height:190px;overflow:auto;user-select:text}
+summary{color:var(--pink);padding:8px 0}
+table{border-collapse:collapse;font-size:14px;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:10px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{color:var(--sub)}
+textarea{width:100%;resize:vertical;font-size:15px;min-height:96px;display:block}
+label{display:block;font-weight:550;margin:19px 0 8px}
+#error{color:#ffabc3}
+#apply{margin-top:14px;width:100%}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(100%);overflow:hidden}
+.desktop body>header,.desktop footer,.desktop .ctas{display:none}
+.desktop main{padding:18px 0;width:94%;margin-block:auto}.desktop body{display:flex;flex-direction:column}
+.desktop h1{font-size:34px}
+.desktop .intro{font-size:16px;margin:7px 0 15px}
+.desktop .gallery{min-height:384px}
+.desktop .stage{gap:29px}
+.desktop .playback{margin-bottom:0}
+@media(max-width:920px){.stage{grid-template-columns:minmax(0,1.25fr) minmax(310px,1fr);gap:22px}.gallery{min-height:400px}.gal-top,.world-info{inset-inline:18px}.actions{gap:5px}#save{margin-left:0}.ctas{gap:5px}.ctas button{padding-inline:12px}}
+@media(max-width:760px){
+ body>header,main,body>footer,.desktop main{width:min(92%,540px)}body>header{padding:12px 0;min-height:60px}
+ .stage{display:flex;flex-direction:column;align-items:stretch;gap:15px}
+ .gallery,.desktop .gallery{min-height:232px;max-height:360px;aspect-ratio:1.36;border-radius:19px}
+ main{padding-top:3px}.gal-top{top:14px}.gal-top strong{font-size:17px}.gal-top svg{width:21px;height:21px}.wordmark{font-size:16px;gap:5px}
+ header nav{gap:14px;font-size:13px}.intro,.desktop .intro{margin:7px 0 13px;font-size:15px}.score-line{margin:12px 0 0}
+ h2{font-size:24px}#checks li{min-height:41px}.playback{min-height:0;margin:15px 0}.actions button{width:43px;height:43px}.world-name{font-size:30px}
+ #dots{margin-top:8px}.gal-top,.world-info{inset-inline:15px}.world-info{bottom:15px}body>footer{gap:4px;margin-top:16px}#checks code{font-size:13px}
+ .desktop .stage{gap:14px}.desktop .gallery{max-height:295px}
+}
+@media(max-width:380px){.wordmark{font-size:15px}.wordmark svg{width:28px}header nav{gap:10px}.world-name{font-size:26px}.choices button{font-size:14px}.actions button{width:40px;height:40px}.ctas #own{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="wordmark" href="https://drenlabs.github.io/" aria-label="DREN Labs"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-labelledby="d-title">
+  <title id="d-title">DREN — open ribbon D in neon pink and electric violet</title>
+  <defs>
+    <linearGradient id="ribbon" x1="113" y1="42" x2="128" y2="216" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff3eb5"/><stop offset=".24" stop-color="#fc42bc"/><stop offset=".52" stop-color="#ce36ec"/><stop offset=".72" stop-color="#a340ff"/><stop offset="1" stop-color="#8646ff"/>
+    </linearGradient>
+    <linearGradient id="polish" x1="168" y1="66" x2="229" y2="164" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff1ff" stop-opacity="0"/><stop offset=".42" stop-color="#ffb4f9" stop-opacity=".42"/><stop offset=".63" stop-color="#fff1ff" stop-opacity=".75"/><stop offset=".85" stop-color="#dfadff" stop-opacity=".38"/><stop offset="1" stop-color="#cca5ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rail" x1="32" y1="113" x2="169" y2="144" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff55ca"/><stop offset=".52" stop-color="#de49e9"/><stop offset="1" stop-color="#a263ff"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="47" y1="55" x2="180" y2="208" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd2ef"/><stop offset=".3" stop-color="#ff83d8"/><stop offset=".57" stop-color="#ffe7ff"/><stop offset=".83" stop-color="#ce95ff"/><stop offset="1" stop-color="#a179ff"/>
+    </linearGradient>
+    <filter id="halo" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.3"/></filter>
+    <path id="sweep" d="M24 45H145C194 45 232 79 232 125C232 174 193 211 143 211H24L45 183H141C177 183 202 158 202 126C202 95 177 74 143 74H49Z"/>
+    <path id="blade" fill-rule="evenodd" d="M26 114H174L155 140H26ZM133 121H137L129 132H125ZM143 121H147L139 132H135Z"/>
+  </defs>
+  <!-- Colored bloom follows the silhouette; the exterior and counter stay transparent. -->
+  <g opacity=".34" filter="url(#halo)"><use xlink:href="#sweep" fill="url(#ribbon)"/><use xlink:href="#blade" fill="url(#rail)"/></g>
+  <use xlink:href="#sweep" fill="url(#ribbon)"/>
+  <!-- A narrow turning face, cut from the same continuous outer curve. -->
+  <path d="M145 45C194 45 232 79 232 125C232 174 193 211 143 211H24L32 201H144C189 201 222 166 222 126C222 87 192 53 145 45Z" fill="#4816aa" opacity=".48"/>
+  <path d="M145 45C194 45 232 79 232 125C232 174 193 211 143 211H24L32 201H144C189 201 222 166 222 126C222 87 192 53 145 45Z" fill="url(#polish)"/>
+  <path d="M24 45H145C158 45 173 48 183 53C167 49 155 49 143 49H34L49 74Z" fill="#ff9edc" opacity=".7"/>
+  <path d="M49 74H143C178 74 202 96 202 126C202 140 198 151 191 160C198 144 198 138 198 128C198 104 177 80 142 80H54Z" fill="#8d238f" opacity=".8"/>
+  <path d="M24 211L45 183H141C157 183 172 177 183 168C172 182 157 189 141 189H49Z" fill="#d799ff" opacity=".76"/>
+  <path d="M26 45.8H145C193 45.8 231 80 231 125C231 172.5 194 210 144 210H26" stroke="url(#edge)" stroke-width="1.4"/>
+  <use xlink:href="#blade" fill="url(#rail)"/>
+  <path d="M26 114H174L170 119H36Z" fill="#ffb2e6" opacity=".85"/>
+  <path d="M26 140H155L174 114L153 135H32Z" fill="#67229f" opacity=".75"/>
+  <path d="M27 114.7H172M46 183.6H140" stroke="#ffdbfa" stroke-opacity=".65" stroke-width="1.15"/>
+</svg>DREN</a>
+<nav><button id="method">Run details</button><a class="pill" href="https://drenlabs.github.io/#downloads">Get DREN <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></nav>
+</header>
+<main>
+<h1>One agent or four?</h1>
+<p class="intro">Can one local 4B model fix three broken buttons? Try it solo and with a team.</p>
+<div class="stage">
+<section class="gallery" aria-label="Orbit gallery">
+  <canvas id="cosmos" aria-hidden="true"></canvas>
+  <div class="gal-top"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><ellipse cx="12" cy="12" rx="12.5" ry="3.6" transform="rotate(-32 12 12)"/></svg>Orbit</strong><span id="counter"></span></div>
+  <div class="world-info">
+    <div><div aria-live="polite" class="world-name" id="name"></div><div id="dots" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <div class="actions">
+      <button id="previous" title="Previous planet" aria-label="Previous planet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+      <button id="next" title="Next planet" aria-label="Next planet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+      <button id="save" title="Save planet" aria-label="Save planet" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16L12 16.5 5.5 21Z"/></svg></button>
+    </div>
+  </div>
+  <div id="result" role="status"></div>
+</section>
+<section class="controls" aria-label="Repair comparison">
+  <div class="choices" role="group" aria-label="Choose a version">
+    <button id="original" aria-pressed="true">Broken</button>
+    <button id="solo" aria-pressed="false" title="Replay one agent"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6L3 14Z"/></svg>1 agent</button>
+    <button id="team" aria-pressed="false" title="Replay four agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6L3 14Z"/></svg>4 agents</button>
+  </div>
+  <div class="line score-line"><h2 id="score"></h2><span id="live-source"></span></div>
+  <ul id="checks"></ul>
+  <div class="playback" role="status" aria-atomic="true">
+    <div class="line"><div id="label"></div><button class="play-icon" id="replay" hidden aria-label="Replay repair" title="Replay repair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button></div>
+    <div class="track" hidden></div>
+    <p id="detail"></p>
+  </div>
+  <div class="ctas"><button id="own" class="primary">Try your own model</button><button class="pill" id="export" hidden>Save HTML</button></div>
+</section>
+</div>
+</main>
+<footer><span>Recorded in DREN with local Qwen3 4B. No model runs in this browser.</span><button id="compare">Compare the runs</button></footer>
+<dialog id="runs" aria-labelledby="runs-title">
+<div class="line"><h2 id="runs-title">The recorded runs</h2><button class="close" aria-label="Close details">✕</button></div>
+<p>Both fixed all three buttons. On this small task, the single agent used fewer tokens and finished first.</p>
+<table><thead><tr><th>Run</th><th>Input</th><th>Output</th><th>Time</th></tr></thead><tbody id="stats"></tbody></table>
+<p>Input and output are token counts. Each side had a total allowance of 1,024 output tokens. The team made four sequential requests to one model. Three specialists each got 192 tokens to propose one change. The lead got 448 to check their proposals and return the final repair.</p>
+<p>One recorded pair on an RTX 5080 Laptop GPU with Qwen3 4B (Q4_K_M), Ollama 0.24.0 and DREN’s Ollama client. Each call used a 4,096-token context, temperature 0 and seed 42. Times include local request overhead. The replay slows down each step. Results on other tasks and hardware will vary.</p>
+<details><summary>View the task</summary><pre id="task"></pre></details>
+<details><summary>View all five responses</summary><pre id="steps"></pre></details>
+<p>Each response had to select existing handlers in JSON. The gallery checks all 24 combinations of planet and saved state for each button. Only the final response in each run changes the page.</p>
+<button class="pill" id="data">Save run data</button>
+</dialog>
+<dialog id="manual" aria-labelledby="manual-title">
+<div class="line"><h2 id="manual-title">Try it in DREN Chat</h2><button class="close" aria-label="Close instructions">✕</button></div>
+<p>Copy the task into a new DREN chat with a local model. Leave tools off. Paste the JSON reply below to test its repair. Nothing here connects to your model or uploads the reply.</p>
+<details id="copy-help"><summary>View the task</summary><pre tabindex="0" id="copy-text"></pre></details>
+<button class="pill" id="copy">Copy task</button>
+<label for="answer">Model reply</label>
+<textarea id="answer" maxlength="4096" placeholder="Paste the JSON here" spellcheck="false"></textarea>
+<p role="alert" id="error" hidden></p>
+<button id="apply" class="primary">Test the repair</button>
+</dialog>
+<script id="brief" type="text/plain">
+Repair this three-planet gallery. Previous and Next must cycle through the planets in opposite directions, wrapping at both ends. Save must toggle only the current planet in the saved set, without moving or clearing other planets.
+The button bindings are broken:
+{"previous":"forward","next":"back","save":"clear"}
+The existing JavaScript handlers are:
+back()    { index = (index + 2) % 3 }
+forward() { index = (index + 1) % 3 }
+flip()    { if (saved.has(index)) saved.delete(index); else saved.add(index) }
+clear()   { saved.clear() }
+home()    { index = 0 }
+Return only a JSON object mapping previous, next and save to existing handler names, with no parentheses or other keys.
+</script>
+<script id="receipt" type="application/json">{
+  "engine": "0.24.0",
+  "model": "qwen3:4b",
+  "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "quantization": "Q4_K_M",
+  "seed": 42,
+  "budget": 1024,
+  "1": {
+    "model": "qwen3:4b",
+    "seconds": 0.745,
+    "steps": [
+      {
+        "input": 169,
+        "limit": 1024,
+        "output": 21,
+        "patch": {
+          "next": "forward",
+          "previous": "back",
+          "save": "flip"
+        },
+        "role": "Solo",
+        "seconds": 0.745
+      }
+    ]
+  },
+  "4": {
+    "model": "qwen3:4b",
+    "seconds": 1.581,
+    "steps": [
+      {
+        "input": 184,
+        "limit": 192,
+        "output": 9,
+        "patch": {
+          "previous": "back"
+        },
+        "role": "Previous",
+        "seconds": 0.374
+      },
+      {
+        "input": 184,
+        "limit": 192,
+        "output": 10,
+        "patch": {
+          "next": "forward"
+        },
+        "role": "Next",
+        "seconds": 0.414
+      },
+      {
+        "input": 184,
+        "limit": 192,
+        "output": 9,
+        "patch": {
+          "save": "flip"
+        },
+        "role": "Save",
+        "seconds": 0.313
+      },
+      {
+        "input": 202,
+        "limit": 448,
+        "output": 24,
+        "patch": {
+          "next": "forward",
+          "previous": "back",
+          "save": "flip"
+        },
+        "role": "Lead",
+        "seconds": 0.48
+      }
+    ]
+  }
+}</script>
+<script id="gallery-js">
+'use strict';
+const $ = id => document.getElementById(id);
+function galleryState(index = 0, saved = new Set()) {
+  return {
+    back()    { index = (index + 2) % 3 },
+    forward() { index = (index + 1) % 3 },
+    flip()    { if (saved.has(index)) saved.delete(index); else saved.add(index) },
+    clear()   { saved.clear() },
+    home()    { index = 0 },
+    read() { return [index, [...saved].sort().join('')]; }
+  };
+}
+const worlds = ['Vesper','Neris','Solan'];
+const tints = ['#ffacd8','#7be6ff','#ffc285'];
+let state = galleryState(), toastTimer;
+function display() {
+  const [index, pins] = state.read();
+  const pinned = pins.includes(String(index));
+  $('name').textContent = worlds[index];
+  $('counter').textContent = '0' + (index+1) + ' / 03';
+  $('save').setAttribute('aria-pressed', String(pinned));
+  $('save').title = pinned ? 'Unsave planet' : 'Save planet';
+  document.querySelector('.gallery').style.setProperty('--tint', tints[index]);
+  [...$('dots').children].forEach((dot,i)=>dot.classList.toggle('here',i===index));
+  renderSky(index);
+}
+function wire(patch) {
+  state = galleryState();
+  clearTimeout(toastTimer);
+  $('result').textContent = '';
+  for (const [id, name] of Object.entries(patch)) {
+    $(id).dataset.handler = name;
+    $(id).onclick = () => {
+      const before = state.read();
+      state[name]();
+      const after = state.read();
+      display();
+      clearTimeout(toastTimer);
+      $('result').textContent = id !== 'save' ? '' :
+        before[1] === after[1] ? 'Nothing saved' :
+        after[1].includes(String(after[0])) ? 'Saved ' + worlds[after[0]] :
+        after[1].length + ' saved';
+      toastTimer = setTimeout(()=>$('result').textContent='',1800);
+    };
+  }
+  display();
+}
+// A small deterministic planet renderer. Only re-render on resize or navigation.
+function paint(canvas, id) {
+  const ctx=canvas.getContext('2d'), W=canvas.width, H=canvas.height;
+  const r=Math.min(H*.297,W*.215)*(id===0?1:1.07);
+  const cx=W*.503, cy=H*.461, tilt=[-.36,.28,-.22][id];
+  let seed=139357+id*327;
+  const rand=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+  const glow=(x,y,r,color,alpha=1)=>{
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,color); g.addColorStop(1,'transparent');
+    ctx.globalAlpha=alpha; ctx.fillStyle=g; ctx.fillRect(x-r,y-r,r*2,r*2); ctx.globalAlpha=1;
+  };
+  ctx.fillStyle='#080817'; ctx.fillRect(0,0,W,H);
+  const haze=['#933c81','#255c9e','#ad4b36'][id];
+  glow(cx-r*.5,cy-r*.4,2.75*r,haze,.64);
+  glow(cx+r*1.34,cy+.2*r,r*2.5,['#3e3796','#098c97','#874053'][id],.58);
+  for(let i=0;i<950;i++){
+    const x=rand()*W, y=rand()*H, size=rand()**6*r*.005+r*.0016;
+    ctx.fillStyle=rand()<.66?'#f9eeff':'#b0d3ff';
+    ctx.globalAlpha=rand()*.7+.15;
+    ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();
+    if (i%71===0) {
+      glow(x,y,size*13,'#c3adff',.55);
+      ctx.fillStyle='#fff9'; ctx.fillRect(x-size*.3,y-size*4,size*.6,size*8);
+    }
+  }
+  ctx.globalAlpha=1;
+  function moon(x,y,s) {
+    glow(x-s*.4,y-s*.4,s*2,tints[id],.2);
+    const g=ctx.createRadialGradient(x-s*.69,y-s*.72,0,x-s*.55,y-s*.52,s*1.55);
+    for(const [p,c] of [[0,'#fffbe7'],[.28,tints[id]],[.59,'#554360'],[.8,'#181327'],[1,'#100e20']]) g.addColorStop(p,c);
+    ctx.fillStyle=g; ctx.beginPath();ctx.arc(x,y,s,0,Math.PI*2);ctx.fill();
+  }
+  moon(cx-r*1.52,cy-r*.68,r*.083);
+  moon(cx+r*1.46,cy+r*.61,r*.044);
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+  function rings(front) {
+    if(id===1)return;
+    const start=front ? 0:Math.PI;
+    const count=id===0 ? 345:44;
+    for(let i=0;i<count;i++){
+      const u=i/count, dist=1.22+.91*u;
+      if(u>.585&&u<.65 || u>.79&&u<.805 || u>.128&&u<.145)continue;
+      const color= u>.84?'#e7bafe':(u>.25 && u<.58 ? '#ffe4c6':tints[id]);
+      ctx.strokeStyle=color;
+      ctx.lineWidth=id===0 ? r*.0045:r*.0025;
+      ctx.globalAlpha=(.16+.69*rand())*(.77+.2*Math.cos(80*u))*(u<.22?.45:1)*(u>.85?.38:1);
+      ctx.beginPath();ctx.ellipse(0,0,r*dist,r*dist*.242,0,start,start+Math.PI);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  rings(false);
+  glow(-.29*r,-.38*r,1.22*r,tints[id],.88);
+  const size=Math.ceil(r)*2+2, layer=document.createElement('canvas');
+  layer.width=layer.height=size;
+  const surface=layer.getContext('2d'), pixels=surface.createImageData(size,size);
+  const colors=[
+    [[50,23,95],[130,61,136],[207,104,146],[250,169,165],[255,233,202]],
+    [[21,43,104],[36,104,176],[31,160,202],[113,215,217],[239,251,255]],
+    [[98,35,57],[172,58,43],[225,108,55],[248,160,87],[255,224,149]]
+  ][id];
+  const {sin,cos,sqrt,min,max,pow}=Math;
+  for (let j=0;j<size;j++)for (let i=0;i<size;i++){
+    const x=(i-size/2)/r, y=(j-size/2)/r, rr=x*x+y*y;
+    if (rr>1)continue;
+    const z=sqrt(1-rr);
+    const lat=y*.97-z*.242, lon=Math.atan2(x,z);
+    const flow=.025*sin(lon*5+lat*16)+.009*cos(lon*17+lat*27)+.014*sin(10*lat+6*lon);
+    const spot=Math.hypot((lon+.42)*.65,(lat-.14)*1.6);
+    const band=lat+.32*flow+.02*sin(53*spot)*Math.exp(-23*spot*spot);
+    let v=.5+.19*sin(band*18+id)+.1*cos(32*band)+.1*sin(58*band+2)+.06*sin(170*band+flow*21)
+         +.043*cos(424*band+lon)+.037*sin(680*band)+.075*(rand()-.5);
+    if(id===1) v=.45+.21*cos(10*lat+2*lon)+.16*sin(25*(lat+flow))+.085*cos(150*flow+78*band)+.14*(rand()-.5);
+    if(id===2) v=.54+.14*cos(19*lon+64*flow)+.19*sin(150*flow+sin(lat*17))+.084*cos(77*band)+.19*(rand()-.5);
+    v=max(.001,min(3.999,v*4));
+    const s=Math.floor(v), f=v-s;
+    const light=max(0,-.43*x-.77*y+.39*z);
+    const rim=pow(1-z,3.3), shade=.063+.996*pow(light,.72);
+    const shadow=(id===0 && y>.04 && y<.21 && z>.28 && Math.abs(x)<.97) ? .67:1;
+    const pos=(j*size+i)*4;
+    for(let k=0;k<3;k++){
+      const albedo=colors[s][k]*(1-f)+colors[s+1][k]*f;
+      pixels.data[pos+k]=[6,4,19][k]+albedo*shade*shadow+rim*[132,108,177][k]*(light+.3)+32*pow(light,8);
+    }
+    pixels.data[pos+3]=255*min(1,(1-rr)*r);
+  }
+  surface.putImageData(pixels,0,0);ctx.drawImage(layer,-size/2,-size/2);
+  rings(true);ctx.restore();
+}
+const skies=new Map();
+let last='';
+function renderSky(id) {
+  const canvas=$('cosmos');
+  const scale=Math.min(window.devicePixelRatio||1, 1.65, 1250/Math.max(1,canvas.clientWidth));
+  const w=Math.round(canvas.clientWidth*scale), h=Math.round(canvas.clientHeight*scale);
+  const key=[id,w,h].join('/');
+  if(!w||!h||last===key)return;
+  if(canvas.width!==w||canvas.height!==h){skies.clear();canvas.width=w;canvas.height=h}
+  if(!skies.has(key)){
+    const c=document.createElement('canvas');c.width=w;c.height=h;paint(c,id);skies.set(key,c);
+  }
+  canvas.getContext('2d').drawImage(skies.get(key),0,0);
+  if(last && !matchMedia('(prefers-reduced-motion: reduce)').matches && canvas.animate)
+    canvas.animate([{opacity:.6},{opacity:1}],{duration:220});
+  last=key;
+}
+new ResizeObserver(()=>renderSky(state.read()[0])).observe($('cosmos'));
+</script>
+<script>
+'use strict';
+const task=$('brief').textContent.trim(), runs=JSON.parse($('receipt').textContent);
+const broken=JSON.parse(task.split('\n')[2]), buttons=Object.keys(broken);
+const steps=$('steps'), track=document.querySelector('.track');
+$('task').textContent=$('copy-text').textContent=task;
+const sum=(run,prop)=>run.steps.some(s=>s[prop]==null)?'—':run.steps.reduce((a,b)=>a+b[prop],0);
+const caption=role=>role==='Solo'?'1 agent':'4 agents';
+for(const count of [1,4]){
+  const run=runs[count], row=$('stats').insertRow();
+  for(const text of [caption(run.steps[0].role),sum(run,'input'),sum(run,'output'),run.seconds+' s'])row.insertCell().textContent=text;
+  for(const step of run.steps){
+    steps.textContent+=step.role+'  ('+step.input+' in, '+step.output+' out)\n'+JSON.stringify(step.patch,null,2)+'\n\n';
+  }
+}
+function passes(key, action) {
+  for(let start=0;start<3;start++)for(let mask=0;mask<8;mask++){
+    const initial=[0,1,2].filter(i=>mask&(1<<i));
+    const test=galleryState(start,new Set(initial));
+    test[action]();
+    const [position,pins]=test.read();
+    const target=key==='save'?start:(start+(key==='next'?1:2))%3;
+    const expected=key==='save'?mask^(1<<start):mask;
+    if(position!==target || pins!==[0,1,2].filter(i=>expected&(1<<i)).join(''))return false;
+  }
+  return true;
+}
+let applied=broken, timer, active=0, paused=false, position=0, playing=false;
+const icon=(pass)=>'<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="'+(pass?'M7 12l3 3 7-7':'m8.5 8.5 7 7m0-7-7 7')+'"/></svg>';
+function testPatch(patch,source) {
+  if(!patch||typeof patch!=='object'||Object.keys(patch).length!==buttons.length ||
+      !buttons.every(key=>['back','forward','flip','clear','home'].includes(patch[key])))throw Error('Invalid mapping');
+  const list=$('checks');
+  list.replaceChildren();
+  wire(patch);
+  let passed=0;
+  for(const key of buttons){
+    const next=$(key).dataset.handler, okay=passes(key,next);
+    const entry=document.createElement('li'), value=document.createElement('code');
+    const status=document.createElement('span');
+    status.innerHTML=icon(okay);
+    const alt=document.createElement('span');alt.className='sr';alt.textContent=okay?'Working: ':'Broken: ';
+    entry.append(status,alt,key[0].toUpperCase()+key.slice(1),value);
+    if(okay){entry.className='pass';passed++}
+    if(broken[key]!==next){
+      const before=document.createElement('del');before.textContent=broken[key];
+      const now=document.createElement('b');now.textContent=next;
+      value.append(before,' → ',now);
+    }else value.textContent=next;
+    list.append(entry);
+  }
+  $('score').textContent=passed+' of 3 working';
+  $('live-source').textContent=source;
+  $('export').hidden=passed!==3;
+  applied=patch;
+}
+function setStatus(title,detail) {
+  $('label').textContent=title;$('detail').textContent=detail;
+}
+function select(id) {
+  for(const b of document.querySelectorAll('.choices button'))b.setAttribute('aria-pressed',String(b.id===id));
+}
+function endPlayback() {
+  clearTimeout(timer);playing=paused=false;
+  track.hidden=$('replay').hidden=true;
+}
+function reset() {
+  endPlayback();select('original');testPatch(broken,'');
+  setStatus('Try the buttons', 'Next goes backwards. Save clears all bookmarks. Choose a replay to fix them.');
+}
+function result(run,source) {
+  testPatch(run.steps.at(-1).patch,source);
+  const n=run.steps.length;
+  setStatus((n===1?'One agent':'Four agents')+' finished in '+run.seconds+' s',
+    sum(run,'input')+' input tokens, '+sum(run,'output')+' generated across '+(n===1?'one request.':'four requests.'));
+}
+function setPlay(mode) {
+  const b=$('replay');
+  b.hidden=false;
+  b.title=mode+' repair';
+  b.setAttribute('aria-label',b.title);
+  b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+
+    ({Pause:'M8 5v14M16 5v14',Resume:'M6 4l13 8L6 20Z',Replay:'M3 11a9 9 0 1 1 2 7M3 4v7h7'})[mode]+'"/></svg>';
+}
+function playStep() {
+  const run=runs[active];
+  if(position===run.steps.length){
+    playing=false;
+    result(run,'Recorded');
+    setPlay('Replay');
+    return;
+  }
+  const step=run.steps[position];
+  [...track.children].forEach((item,i)=>item.classList.toggle('on',i<=position));
+  const info=Object.entries(step.patch).map(([key,value])=>key+' → '+value).join(', ');
+  setStatus(Object.keys(step.patch).length===1?step.role+' specialist':step.role+' repair',info);
+  timer=setTimeout(()=>{ position++;playStep() }, Math.max(1180,step.seconds*1800));
+}
+function start(count) {
+  endPlayback();active=count;position=0;
+  select(count===1?'solo':'team');
+  testPatch(broken,'Slow replay');
+  track.replaceChildren(...runs[count].steps.map(()=>document.createElement('i')));
+  track.hidden=false;playing=true;setPlay('Pause');playStep();
+}
+$('replay').onclick=()=>{
+  if(!playing){start(active);return}
+  if(paused){paused=false;setPlay('Pause');playStep()}
+  else {clearTimeout(timer);paused=true;setPlay('Resume')}
+};
+$('solo').onclick=()=>start(1);$('team').onclick=()=>start(4);$('original').onclick=reset;
+$('own').onclick=()=>{$('manual').showModal()};
+$('method').onclick=$('compare').onclick=()=>{$('runs').showModal()};
+for(const button of document.querySelectorAll('.close'))button.onclick=()=>button.closest('dialog').close();
+for(const dialog of document.querySelectorAll('dialog')){
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+  });
+}
+$('copy').onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(task);
+    $('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy task',1700);
+  } catch {
+    $('copy-help').open=true;$('copy-text').focus();
+    const range=document.createRange();range.selectNodeContents($('copy-text'));
+    getSelection().removeAllRanges();getSelection().addRange(range);$('copy').textContent='Copy the selected text';
+  }
+};
+$('apply').onclick=()=>{
+  try {
+    const raw=$('answer').value.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i,'$1');
+    if(raw.length>4096||raw.split(':').length!==4)throw Error();
+    const patch=JSON.parse(raw);
+    testPatch(patch,'Your model');
+    endPlayback();select('');
+    setStatus('Your repair', $('export').hidden?'Some checks still fail. Try another reply.':'Try the buttons or save your working gallery.');
+    $('error').hidden=true;$('manual').close();
+  }catch{
+    $('error').textContent='Paste one JSON object with previous, next and save. Use only back, forward, flip, home or clear.';
+    $('error').hidden=false;
+  }
+};
+function download(name,text,type){
+  const href=URL.createObjectURL(new Blob([text],{type})), a=document.createElement('a');
+  a.href=href;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),30000);
+}
+$('data').onclick=()=>download('dren-orbit-runs.json',JSON.stringify({...runs,prompt:task},null,2)+'\n','application/json');
+$('export').onclick=()=>{
+  const gallery=document.querySelector('.gallery').cloneNode(true);
+  gallery.querySelector('#result').textContent='';
+  const page='<!doctype html><html lang="en"><head><meta charset="utf-8">'+
+    document.querySelector('meta[name=viewport]').outerHTML+document.querySelector('meta[http-equiv]').outerHTML+
+    '<title>Orbit</title>'+document.querySelector('style').outerHTML+
+    '<style>body{display:grid;place-items:center}.gallery{align-self:center;width:min(94vw,900px)}</style></head><body>'+
+    gallery.outerHTML+'<script>'+ $('gallery-js').textContent+'\nwire('+JSON.stringify(applied)+');<\/script></body></html>';
+  download('Orbit.html',page,'text/html;charset=utf-8');
+};
+// DREN injects only validated data, never a model-supplied program.
+function fromDesktop(kind, data) {
+  if (kind==='desktop') {
+    document.documentElement.classList.add('desktop');
+    $('method').hidden=true;
+    $('solo').title='Replay the recorded solo run';
+    $('team').title='Replay the recorded team run';
+    document.querySelector('.intro').textContent=data;
+    return;
+  }
+  endPlayback();select('');
+  for(const button of document.querySelectorAll('.choices button'))button.disabled=kind==='progress';
+  if(kind==='progress') {
+    testPatch(broken,'Local run');
+    setStatus('Working on the repair…',data);
+  }else if(kind==='done')result(data,'Your model');
+  else {
+    reset();setStatus('Run stopped',data);
+  }
+}
+reset();
+</script>
+</body>
+</html>
